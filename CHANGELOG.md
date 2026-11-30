@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-30
+
+### Added
+
+- `github-upstream-contributor`: Git recovery reference (`references/git-recovery.md`) covering reflog branch recovery, accidental commits on `main`, force-push undo, interactive rebase recovery, commit splitting, and detached submodules.
+
+### Changed
+
+- `github-profile-optimizer`: Replaced unmaintained `anuraghazra/github-readme-stats` in `references/contributions.md` with maintained self-hosted GitHub Actions (`stats-organization/github-readme-stats-action` and `github-stats-extended`).
+
 ## [0.3.0] - 2026-11-18
 
 ### Added
@@ -68,7 +78,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OpenSSF Scorecard workflow for this repository.
 - REUSE licensing: MIT for the package, CC0-1.0 for `skills/*/templates/`, CC-BY-SA-4.0 for `CODE_OF_CONDUCT.md`.
 
-[Unreleased]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.2.0...v0.2.1

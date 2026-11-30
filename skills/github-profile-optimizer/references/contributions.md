@@ -63,7 +63,7 @@ If the user wants them:
 
 | Option | How it works | Caveats |
 |---|---|---|
-| [github-readme-stats](https://github.com/anuraghazra/github-readme-stats) through its GitHub Actions workflow or a self-hosted instance | Generates SVG cards | The project's README says the public instance is best-effort and can be unreliable under rate limits and traffic, and it recommends self-hosting or the Actions workflow. Do not use the public instance URL. |
+| [stats-organization/github-readme-stats-action](https://github.com/stats-organization/github-readme-stats-action) and [stats-organization/github-stats-extended](https://github.com/stats-organization/github-stats-extended) | GitHub Actions workflows that generate and commit static SVG stats cards to the profile repository | Actively maintained Actions replacements for the unmaintained `anuraghazra/github-readme-stats` public endpoint (never use the old `vercel.app` public URL, which fails under rate limits). |
 | [lowlighter/metrics](https://github.com/lowlighter/metrics) | An Actions workflow that commits a generated SVG to the profile repository | Needs a token secret in the profile repository. Many plugins: pick one or two. |
 | [Platane/snk](https://github.com/Platane/snk) | An Actions workflow that generates a contribution-graph "snake" animation | Decorative only |
 | [github-readme-streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats) | Streak card | Rewards daily activity rather than meaningful work. Recommend against it for `job-search`. |
