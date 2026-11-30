@@ -295,18 +295,40 @@ def main(sync: bool = False) -> int:
             f"version mismatch: plugin.json {plugin.get('version')} vs marketplace.json {entry.get('version')}"
         )
 
-    agy_path = ROOT / ".antigravity-plugin" / "plugin.json"
-    if not agy_path.is_file():
-        problems.append(".antigravity-plugin/plugin.json: file is missing")
+    for manifest_rel in (
+        ".antigravity-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+    ):
+        manifest_path = ROOT / manifest_rel
+        if not manifest_path.is_file():
+            problems.append(f"{manifest_rel}: file is missing")
+            continue
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for field in ("name", "version"):
+            if manifest.get(field) != plugin.get(field):
+                problems.append(
+                    f"{field} mismatch: plugin.json {plugin.get(field)} vs {manifest_rel} {manifest.get(field)}"
+                )
+
+    codex_mkt_path = ROOT / ".agents" / "plugins" / "marketplace.json"
+    if not codex_mkt_path.is_file():
+        problems.append(".agents/plugins/marketplace.json: file is missing")
     else:
-        agy = json.loads(agy_path.read_text(encoding="utf-8"))
-        if agy.get("name") != plugin.get("name"):
+        codex_mkt = json.loads(codex_mkt_path.read_text(encoding="utf-8"))
+        codex_entry = next(
+            (p for p in codex_mkt.get("plugins", []) if p.get("name") == plugin["name"]),
+            None,
+        )
+        if codex_entry is None:
             problems.append(
-                f"name mismatch: plugin.json {plugin.get('name')} vs .antigravity-plugin/plugin.json {agy.get('name')}"
+                ".agents/plugins/marketplace.json: no entry named like plugin.json"
             )
-        if agy.get("version") != plugin.get("version"):
+        elif (
+            "version" in codex_entry
+            and codex_entry.get("version") != plugin.get("version")
+        ):
             problems.append(
-                f"version mismatch: plugin.json {plugin.get('version')} vs .antigravity-plugin/plugin.json {agy.get('version')}"
+                f"version mismatch: plugin.json {plugin.get('version')} vs .agents/plugins/marketplace.json {codex_entry.get('version')}"
             )
 
     for p in problems:

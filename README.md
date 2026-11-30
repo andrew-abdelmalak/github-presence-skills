@@ -41,6 +41,15 @@ agy plugin install https://github.com/andrew-abdelmalak/github-presence-skills
 
 Its skills appear as slash commands in the interactive session, such as `/github-repo-audit`.
 
+### In OpenAI Codex
+
+Add this repository as a local marketplace and install the plugin:
+
+```bash
+codex plugin marketplace add https://github.com/andrew-abdelmalak/github-presence-skills
+codex plugin add github-presence-skills@github-presence-skills
+```
+
 ### Any agent that reads SKILL.md
 
 The [skills CLI](https://github.com/vercel-labs/skills) installs the same skills into other agents. Claude Code is the tested target; Antigravity loads the skills through its own manifest.

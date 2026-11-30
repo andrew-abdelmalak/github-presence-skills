@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-30
+
+### Added
+
+- Native OpenAI Codex plugin support via `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`, plus OpenAI Codex install instructions in `README.md`.
+- `scripts/check_skills.py`: validates `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json` against `.claude-plugin/plugin.json`.
+
 ## [0.4.0] - 2026-11-30
 
 ### Added
