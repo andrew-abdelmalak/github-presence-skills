@@ -113,8 +113,8 @@ def lint(text: str, root: Path | None) -> tuple[list[str], list[str]]:
                 f"line {n}: hype word '{m.group(0)}': replace it with a specific fact"
             )
         for tag in HTML_IMG.findall(clean):
-            alt = re.search(r'\balt\s*=\s*"([^"]*)"', tag, re.IGNORECASE)
-            if not alt or not alt.group(1).strip():
+            # alt="" is allowed: writing-style.md marks decorative images that way
+            if not re.search(r"(?<![\w-])alt\s*=", tag, re.IGNORECASE):
                 warnings.append(f"line {n}: <img> without alt text")
         for bang, label, target in MD_LINK.findall(clean):
             if bang and not label.strip():
@@ -157,6 +157,8 @@ def self_test() -> None:
     assert any("{{NAME}}" in e for e in errors) and any(
         "blazing fast" in w for w in warnings
     )
+    _, warnings = lint('# T\n\nOne line.\n\n<img src="x.png" alt="">\n', None)
+    assert not any("alt text" in w for w in warnings), warnings
     print("self-test passed")
 
 
@@ -172,7 +174,11 @@ def main(argv: list[str]) -> int:
     if "--self-test" in argv:
         self_test()
         return 0
-    args = [a for a in argv if not a.startswith("--")]
+    value_of = {i + 1 for i, a in enumerate(argv) if a == "--repo-root"}
+    if any(i >= len(argv) or argv[i].startswith("--") for i in value_of):
+        print("--repo-root needs a directory", file=sys.stderr)
+        return 2
+    args = [a for i, a in enumerate(argv) if not a.startswith("--") and i not in value_of]
     if not args:
         print(__doc__.strip().splitlines()[-2].strip(), file=sys.stderr)
         return 2

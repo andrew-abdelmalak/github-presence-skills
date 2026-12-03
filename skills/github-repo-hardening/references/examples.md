@@ -58,6 +58,8 @@ gh api -X PATCH repos/acme-labs/tinyqueue -f "security_and_analysis[secret_scann
 gh api -X PUT repos/acme-labs/tinyqueue/automated-security-fixes
 gh api -X PUT repos/acme-labs/tinyqueue/private-vulnerability-reporting
 gh api -X PATCH repos/acme-labs/tinyqueue/code-scanning/default-setup -f state=configured
+git push -u origin chore/harden-actions
+gh pr create --repo acme-labs/tinyqueue --head chore/harden-actions --title "ci: pin actions and add dependabot.yml" --body "Pins actions to commit SHAs, sets read-only workflow permissions, and adds grouped Dependabot updates."
 ```
 The two file changes (`dependabot.yml`, `tests.yml`) go through a pull request, so the new ruleset applies to them too.
 
@@ -74,7 +76,7 @@ The skill runs the commands, opens the pull request for the file changes, and ru
 | Control | Status |
 |---|---|
 | Default-branch ruleset | Not available on this plan: private repositories need GitHub Pro, Team, or Enterprise Cloud |
-| Secret scanning | Not available on this plan: user-owned private repositories need GitHub Secret Protection |
+| Secret scanning | Not available on this plan: GitHub Secret Protection covers organization-owned private repositories only, not user-owned ones |
 | Dependabot alerts and updates | Available. Plan below. |
 | Private vulnerability reporting | Not offered for private repositories |
 

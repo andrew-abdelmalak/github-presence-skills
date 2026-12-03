@@ -8,7 +8,7 @@
 - [Recovering a lost commit or reset branch](#recovering-a-lost-commit-or-reset-branch)
 - [Removing tracked secrets or large binaries before going public](#removing-tracked-secrets-or-large-binaries-before-going-public)
 
-Every history-rewriting command (`reset`, `rebase`, `amend`, `filter-repo`) applies safely to **unpushed local branches** or a **private repository before its first public push**. Never rewrite commits already merged into an upstream project's default branch, and always show the exact command and wait for user approval before force-pushing (`git push --force-with-lease`).
+Run a history-rewriting command (`reset`, `rebase`, `amend`, `filter-repo`) only when the user asked for that fix, and show it first. These commands apply safely to **unpushed local branches** or a **private repository before its first public push**. Never rewrite commits already merged into an upstream project's default branch, and always show the exact command and wait for user approval before force-pushing (`git push --force-with-lease`).
 
 ## Committed on main instead of a feature branch
 
@@ -40,11 +40,11 @@ git log origin/HEAD..HEAD --format='%h %an <%ae>%n%B'
 
 ## Syncing a stale fork branch with upstream
 
-Check whether the upstream project prefers merge commits or rebases in `CONTRIBUTING.md`. When rebasing is expected:
+Check whether the upstream project prefers merge commits or rebases in `CONTRIBUTING.md`. When rebasing is expected, use the remote that points at the upstream project: `origin` when the clone came from `gh repo clone OWNER/REPO` as in `SKILL.md` (the fork is the `fork` remote), or `upstream` when the clone came from the fork:
 
 ```bash
-git fetch upstream
-git rebase upstream/main
+git fetch origin
+git rebase origin/main
 ```
 
 If a rebase hits repeated conflicts and the user wants to abort cleanly:
@@ -67,7 +67,7 @@ git branch recovered-work <commit-sha>
 Deleting a secret or a `>50 MiB` file in a new commit leaves it inside `.git/objects/` where anyone cloning the public repository can read it.
 
 1. **If a secret ever touched a public remote:** rotate or revoke the credential first. History rewriting does not invalidate cached clones or forks.
-2. **Purge the path from all commits in a fresh backup copy using `git-filter-repo`:**
+2. **Purge the path from all commits in a fresh backup copy using `git-filter-repo`** (a separate tool: check `command -v git-filter-repo`, and do not install it without the user's approval):
    ```bash
    git filter-repo --invert-paths --path path/to/leaked-or-large-file
    ```

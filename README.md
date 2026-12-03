@@ -4,19 +4,19 @@
 
 # github-presence-skills
 
-Agent skills for Claude Code and Antigravity that audit and improve how your GitHub repositories and profile present your work. Nine skills cover READMEs, community files, topics, releases, security settings, profiles, and contributions to other projects.
+Agent skills for Claude Code, Antigravity, and OpenAI Codex that audit and improve how your GitHub repositories and profile present your work. Nine skills cover READMEs, community files, topics, releases, security settings, profiles, and contributions to other projects.
 
 [![validate](https://github.com/andrew-abdelmalak/github-presence-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/andrew-abdelmalak/github-presence-skills/actions/workflows/validate.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/andrew-abdelmalak/github-presence-skills/badge)](https://scorecard.dev/viewer/?uri=github.com/andrew-abdelmalak/github-presence-skills)
 [![License: MIT](https://img.shields.io/github/license/andrew-abdelmalak/github-presence-skills)](LICENSE)
 ![Claude Code skills](https://img.shields.io/badge/Claude_Code-skills-D97757)
 
-Ask Claude Code or Antigravity to "audit this repo" or "write a README", and the matching skill takes over. Each skill reads your repository and GitHub's own data before writing anything. It checks platform limits against a verified facts file instead of memory, and it shows you every remote change (topics, releases, pull requests) as an exact command that runs only after you say yes.
+Ask Claude Code, Antigravity, or Codex to "audit this repo" or "write a README", and the matching skill takes over. Each skill reads your repository and GitHub's own data before writing anything. It checks platform limits against a verified facts file instead of memory, and it shows you every remote change (topics, releases, pull requests) as an exact command that runs only after you say yes.
 
 ## Install
 
 Requirements:
-- [Claude Code](https://code.claude.com/docs) or the [Antigravity CLI](https://antigravity.google/docs/plugins) (`agy`)
+- [Claude Code](https://code.claude.com/docs), the [Antigravity CLI](https://antigravity.google/docs/plugins) (`agy`), or the [OpenAI Codex CLI](https://developers.openai.com/codex/cli) (`codex`)
 - `git`
 - Recommended: the [GitHub CLI](https://cli.github.com/) (`gh`), signed in with `gh auth login`. Without it, the skills work from local files, the GitHub connector if your Claude Code session has it, and text you paste. The connector can read files, issues, and releases, but not repository settings.
 
@@ -43,7 +43,7 @@ Its skills appear as slash commands in the interactive session, such as `/github
 
 ### In OpenAI Codex
 
-Add this repository as a local marketplace and install the plugin:
+Add this repository as a plugin marketplace and install the plugin:
 
 ```bash
 codex plugin marketplace add https://github.com/andrew-abdelmalak/github-presence-skills
@@ -52,7 +52,7 @@ codex plugin add github-presence-skills@github-presence-skills
 
 ### Any agent that reads SKILL.md
 
-The [skills CLI](https://github.com/vercel-labs/skills) installs the same skills into other agents. Claude Code is the tested target; Antigravity loads the skills through its own manifest.
+The [skills CLI](https://github.com/vercel-labs/skills) installs the same skills into other agents. Claude Code is the tested target; Antigravity and Codex load the skills through their own manifests.
 
 ```bash
 npx skills add andrew-abdelmalak/github-presence-skills
@@ -159,6 +159,8 @@ Nothing else is sent anywhere. The package has no telemetry, hooks, MCP servers,
 github-presence-skills/
 ├── .claude-plugin/          plugin.json and marketplace.json
 ├── .antigravity-plugin/     plugin.json (Antigravity plugin manifest)
+├── .codex-plugin/           plugin.json (OpenAI Codex plugin manifest)
+├── .agents/plugins/         marketplace.json (OpenAI Codex marketplace)
 ├── .claude/
 │   ├── CLAUDE.md            conventions for agents working on this repository
 │   └── skills/              symlinks to skills/ (so a clone works without the plugin)

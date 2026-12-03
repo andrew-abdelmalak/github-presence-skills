@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-03
+
+### Fixed
+
+- `github-upstream-contributor`: `gh repo fork` now runs without an `OWNER/REPO` argument, because `gh` ignores `--remote` when given one and the following `git push -u fork` failed. The Git recovery reference uses the remote names the skill creates, shows history rewrites first and runs them only on request, and is listed under Reference files.
+- `github-repo-audit`: the pre-public history check lists commits and files instead of printing matched secret values with `git log -p`.
+- `github-repo-hardening`: the posture script reads `.yaml` workflow and Dependabot files, accepts digest-pinned container actions, uses portable `grep` classes, reports a failed workflow listing as unknown instead of empty, and trims Scorecard output to the scores. Plan-limit links point at the right section, the ruleset falls back to `active` when `evaluate` is rejected, the example shows its `git push` and `gh pr create` commands for approval, and the private-repository secret scanning note is corrected.
+- `github-readme-writer`: `lint_readme.py` accepts `--repo-root` before the README path, rejects it without a value, and allows `alt=""` for decorative images.
+- `github-profile-optimizer`: pinned items are no longer described as invisible to the API, and the contribution diagnosis runs every step.
+- Shared rules: `POST .../releases/generate-notes` is listed as read-only, because GitHub saves nothing.
+- README, maintainer rules, and CONTRIBUTING name OpenAI Codex alongside Claude Code and Antigravity. The 0.4.0 entry now describes the Git recovery reference accurately.
+
+### Changed
+
+- The Scorecard template notes the extra permissions a private repository needs.
+
 ## [0.5.0] - 2026-11-30
 
 ### Added
@@ -18,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `github-upstream-contributor`: Git recovery reference (`references/git-recovery.md`) covering reflog branch recovery, accidental commits on `main`, force-push undo, interactive rebase recovery, commit splitting, and detached submodules.
+- `github-upstream-contributor`: Git recovery reference (`references/git-recovery.md`) covering accidental commits on `main`, wrong author emails, syncing a stale branch, reflog recovery of lost commits, and removing tracked secrets or large files before going public.
 
 ### Changed
 
@@ -85,7 +101,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OpenSSF Scorecard workflow for this repository.
 - REUSE licensing: MIT for the package, CC0-1.0 for `skills/*/templates/`, CC-BY-SA-4.0 for `CODE_OF_CONDUCT.md`.
 
-[Unreleased]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.5.0...v0.5.1
+[0.5.0]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.2.1...v0.2.2

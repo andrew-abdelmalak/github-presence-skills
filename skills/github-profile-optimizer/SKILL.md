@@ -64,7 +64,7 @@ gh api graphql -F login=NAME -f query='query($login:String!){user(login:$login){
 gh search prs --author NAME --merged --limit 100 --json repository,title,url
 ```
 
-For an organization, replace `user(login:)` with `organization(login:)`. Organizations have `pinnedItems` and `pinnableItems` too. Pinned items, the avatar, and the private-contributions setting are not fully visible through the API. Mark those checks **Check visually** and ask the user to confirm.
+For an organization, replace `user(login:)` with `organization(login:)`. Organizations have `pinnedItems` and `pinnableItems` too. The avatar and the private-contributions setting are not visible through the API, and pinned items are visible only through `gh` GraphQL (not the connector or pasted text). Mark those checks **Check visually** and ask the user to confirm.
 
 **3. Score** every item in [references/profile-checklist.md](references/profile-checklist.md), weighted by the goal.
 

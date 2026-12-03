@@ -50,7 +50,7 @@ In agents without `CLAUDE_SKILL_DIR`, replace `${CLAUDE_SKILL_DIR}` with the ful
 
 In a local clone, also read `.github/workflows/*.yml` and `.github/dependabot.yml` directly. The script only samples remote workflow files. Exit code 4 means the repository was not found or is not visible to the signed-in account: confirm the name with the user.
 
-**3. Check plan limits** in [github-facts.md](references/shared/github-facts.md#security-reporting) and [references/controls.md](references/controls.md#plan-limits). Rulesets on private repositories need GitHub Pro, Team, or Enterprise Cloud. Code scanning and secret scanning on private repositories need GitHub Code Security or Secret Protection. Report these as **Not available on this plan**, with what unlocks them, rather than as failures.
+**3. Check plan limits** in [github-facts.md](references/shared/github-facts.md#rulesets-and-security-features) and [references/controls.md](references/controls.md#plan-limits). Rulesets on private repositories need GitHub Pro, Team, or Enterprise Cloud. Code scanning and secret scanning on private repositories need GitHub Code Security or Secret Protection. Report these as **Not available on this plan**, with what unlocks them, rather than as failures.
 
 **4. Build the plan** in this order. Each recipe is in [references/controls.md](references/controls.md):
 
@@ -62,7 +62,7 @@ In a local clone, also read `.github/workflows/*.yml` and `.github/dependabot.ym
 6. GitHub Actions hardening: SHA-pinned actions, top-level `permissions: contents: read`, and no untrusted checkout under `pull_request_target`
 7. Optionally, OpenSSF Scorecard with a badge, from [templates/scorecard.yml](templates/scorecard.yml)
 
-**5. Apply after approval.** Show every command and file in one block, and wait for an explicit yes. Create the ruleset in `evaluate` mode first when the plan supports it, then switch it to `active`.
+**5. Apply after approval.** Show every command and file in one block, and wait for an explicit yes. Create the ruleset in `evaluate` mode first, then switch it to `active`. If the API rejects `evaluate` on this plan, create it as `active` (the template's default) and say so.
 
 **6. Re-audit.** Run the script again. Every applied control must show **Active**. Anything that did not change gets a reason (plan, permissions, or a check that has never run).
 

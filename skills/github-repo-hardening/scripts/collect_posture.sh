@@ -40,13 +40,19 @@ branch=$(gh api "repos/${repo}" --jq .default_branch 2>/dev/null)
 admin=$(gh api "repos/${repo}" --jq .permissions.admin 2>/dev/null)
 
 # Workflow files: flag unpinned actions, missing top-level permissions, pull_request_target.
+# null when the listing fails for any reason other than "no workflows folder" (404).
 workflows='[]'
-names=$(gh api "repos/${repo}/contents/.github/workflows" --jq '.[] | select(.type=="file") | .name' 2>/dev/null)
+err=$(mktemp)
+names=$(gh api "repos/${repo}/contents/.github/workflows" --jq '.[] | select(.type=="file") | select(.name | test("\\.ya?ml$")) | .name' 2>"$err") || {
+  grep -q "HTTP 404" "$err" || workflows='null'
+  names=''
+}
+rm -f "$err"
 if [[ -n "$names" ]]; then
   items=()
   while IFS= read -r name; do
     body=$(gh api -H "Accept: application/vnd.github.raw+json" "repos/${repo}/contents/.github/workflows/${name}" 2>/dev/null) || continue
-    unpinned=$(printf '%s\n' "$body" | grep -E '^\s*-?\s*uses:\s*[^./][^@]*@' | grep -vcE '@[0-9a-f]{40}')
+    unpinned=$(printf '%s\n' "$body" | grep -E '^[[:space:]]*-?[[:space:]]*uses:[[:space:]]*[^./][^@]*@' | grep -vcE '@([0-9a-f]{40}|sha256:[0-9a-f]{64})')
     top_perms=$(printf '%s\n' "$body" | grep -qE '^permissions:' && echo true || echo false)
     prt=$(printf '%s\n' "$body" | grep -q 'pull_request_target' && echo true || echo false)
     items+=("{\"file\":\"${name}\",\"unpinned_uses\":${unpinned:-0},\"top_level_permissions\":${top_perms},\"pull_request_target\":${prt}}")
@@ -65,9 +71,16 @@ else
 fi
 printf '"dependabot_alerts":%s,' "$(status_204 vulnerability-alerts)"
 printf '"dependabot_security_updates":%s,' "$(fetch gh api "repos/${repo}/automated-security-fixes" --jq .enabled)"
-printf '"dependabot_config":%s,' "$(fetch gh api "repos/${repo}/contents/.github/dependabot.yml" --jq '.name != null')"
+dependabot_config=$(fetch gh api "repos/${repo}/contents/.github/dependabot.yml" --jq '.name != null')
+[[ "$dependabot_config" == "null" ]] && dependabot_config=$(fetch gh api "repos/${repo}/contents/.github/dependabot.yaml" --jq '.name != null')
+printf '"dependabot_config":%s,' "$dependabot_config"
 printf '"private_vulnerability_reporting":%s,' "$(fetch gh api "repos/${repo}/private-vulnerability-reporting" --jq .enabled)"
 printf '"codeql_default_setup":%s,' "$(fetch gh api "repos/${repo}/code-scanning/default-setup" --jq '.state | @json')"
 printf '"workflows":%s,' "$workflows"
-printf '"scorecard":%s' "$(fetch curl -sf --max-time 20 "https://api.scorecard.dev/projects/github.com/${repo}")"
+scorecard=$(fetch curl -sf --max-time 20 "https://api.scorecard.dev/projects/github.com/${repo}")
+# The full Scorecard response is about 8 KB of check details; keep only the scores when jq is present.
+if [[ "$scorecard" != "null" ]] && command -v jq >/dev/null 2>&1; then
+  scorecard=$(printf '%s' "$scorecard" | jq -c '{date, score, checks: [.checks[] | {name, score}]}' 2>/dev/null || printf '%s' "$scorecard")
+fi
+printf '"scorecard":%s' "$scorecard"
 printf '}\n'

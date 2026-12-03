@@ -1,6 +1,6 @@
 {
   "name": "github-presence-skills",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Agent skills for a stronger GitHub presence: repository audit, README writer, community health files, discoverability, release notes, repository hardening, profile optimizer, repository families, and upstream contributions.",
   "author": {
     "name": "Andrew Abdelmalak",

@@ -44,6 +44,7 @@ for f in skills/*/scripts/*.sh; do bash -n "$f"; done
 claude plugin validate .claude-plugin/plugin.json --strict
 claude plugin validate .claude-plugin/marketplace.json --strict
 agy plugin validate .   # if the Antigravity CLI is installed
+d=$(mktemp -d); CODEX_HOME=$d codex plugin marketplace add . && CODEX_HOME=$d codex plugin add github-presence-skills@github-presence-skills   # Codex has no validate command; a throwaway CODEX_HOME tests the install
 ```
 
 CI runs these checks, plus the official `skills-ref` validator and `reuse lint`. Evals call the model, so they are not part of CI. Run the cases for the skill you changed before opening a pull request:

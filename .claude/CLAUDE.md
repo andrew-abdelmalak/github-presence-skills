@@ -39,7 +39,7 @@ Renaming a skill breaks users' habits and their eval filters. If you must rename
 
 ## Versioning
 
-- `version` in `.claude-plugin/plugin.json`, in the `marketplace.json` entry, and in `.antigravity-plugin/plugin.json` must match, and the two `plugin.json` files share one `name`. `check_skills.py` enforces this.
+- `version` in `.claude-plugin/plugin.json`, in the `marketplace.json` entry, in `.antigravity-plugin/plugin.json`, and in `.codex-plugin/plugin.json` must match, and the three `plugin.json` files and the Codex marketplace entry in `.agents/plugins/marketplace.json` share one `name`. `check_skills.py` enforces this.
 - Follow SemVer. Removing or renaming a skill, or changing its approval behavior, is a breaking change.
 - Release with the package's own `github-release-writer` skill: update CHANGELOG.md, then `gh release create vX.Y.Z --draft`.
 
@@ -54,6 +54,7 @@ for f in skills/*/scripts/*.sh; do bash -n "$f"; done
 claude plugin validate .claude-plugin/plugin.json --strict
 claude plugin validate .claude-plugin/marketplace.json --strict
 agy plugin validate .   # if the Antigravity CLI is installed
+d=$(mktemp -d); CODEX_HOME=$d codex plugin marketplace add . && CODEX_HOME=$d codex plugin add github-presence-skills@github-presence-skills   # Codex has no validate command; a throwaway CODEX_HOME tests the install
 ```
 
 After a behavior change to a skill, also run its eval cases (`claude plugin eval . --case '<prefix>-*' --runs 1 --ablation none`). Evals cost model usage, so they are not part of CI.
