@@ -18,8 +18,9 @@ from __future__ import annotations
 import json
 import re
 import sys
-from itertools import pairwise
+import tempfile
 from pathlib import Path
+from urllib.parse import unquote
 
 HYPE = re.compile(
     r"\b(blazing(ly)? fast|lightning[- ]fast|revolutionary|game[- ]?changer|cutting[- ]edge|"
@@ -42,12 +43,15 @@ CI_BADGES = {
 }
 
 
-def lint(text: str, root: Path | None) -> tuple[list[str], list[str]]:
+def lint(
+    text: str, root: Path | None, readme_dir: Path | None = None
+) -> tuple[list[str], list[str]]:
     """Lint README text.
 
     Args:
         text: The README content.
-        root: Directory that relative links resolve against, or None to skip link checks.
+        root: Repository root for links starting with "/", or None to skip link checks.
+        readme_dir: Folder of the README, for other relative links (default: root).
 
     Returns:
         A pair of (errors, warnings), each a list of human-readable messages.
@@ -86,7 +90,7 @@ def lint(text: str, root: Path | None) -> tuple[list[str], list[str]]:
         errors.append(f"{len(h1s)} H1 headings: use one, then H2 for sections")
     if headings and headings[0][1] != 1:
         errors.append(f"line {headings[0][0]}: the first heading is not the H1")
-    for (_, prev, _), (n, level, title) in pairwise(headings):
+    for (_, prev, _), (n, level, title) in zip(headings, headings[1:]):  # noqa: RUF007 (pairwise needs Python 3.10)
         if level > prev + 1:
             warnings.append(
                 f"line {n}: heading level jumps from H{prev} to H{level} ('{title}')"
@@ -126,8 +130,10 @@ def lint(text: str, root: Path | None) -> tuple[list[str], list[str]]:
                     )
             if root is None or re.match(r"^[a-z][a-z0-9+.-]*:|^#|^//", target):
                 continue
-            path = target.split("#", 1)[0]
-            if path and not (root / path).exists():
+            path = unquote(re.split(r"[?#]", target, maxsplit=1)[0])
+            # A leading "/" is relative to the repository root; others to the README's folder.
+            base = root if path.startswith("/") else (readme_dir or root)
+            if path and not (base / path.lstrip("/")).exists():
                 errors.append(f"line {n}: relative target not found: {target}")
 
     if len(lines) > 400:
@@ -159,6 +165,16 @@ def self_test() -> None:
     )
     _, warnings = lint('# T\n\nOne line.\n\n<img src="x.png" alt="">\n', None)
     assert not any("alt text" in w for w in warnings), warnings
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp)
+        (repo / "docs").mkdir()
+        (repo / "docs" / "guide.md").write_text("x")
+        (repo / "my file.md").write_text("x")
+        (repo / "logo.png").write_text("x")
+        links = "# T\n\nOne line.\n\n[a](/docs/guide.md) [b](my%20file.md) ![c](logo.png?raw=true)\n"
+        assert lint(links, repo, repo) == ([], []), lint(links, repo, repo)
+        nested = "# T\n\nOne line.\n\n[a](guide.md)\n"
+        assert lint(nested, repo, repo / "docs") == ([], []), lint(nested, repo, repo / "docs")
     print("self-test passed")
 
 
@@ -188,7 +204,7 @@ def main(argv: list[str]) -> int:
         if "--repo-root" in argv
         else readme.parent
     )
-    errors, warnings = lint(readme.read_text(encoding="utf-8"), root)
+    errors, warnings = lint(readme.read_text(encoding="utf-8"), root, readme.parent)
     if "--json" in argv:
         print(json.dumps({"errors": errors, "warnings": warnings}, indent=2))
     else:

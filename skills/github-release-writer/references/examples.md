@@ -120,7 +120,7 @@ Thanks to @mtorres and @dana-k. Welcome to our first-time contributor @dana-k.
 git add CHANGELOG.md
 git commit -m "docs: changelog for v0.5.0"
 git push origin main
-gh release create v0.5.0 --target main --title "v0.5.0" --notes-file RELEASE_NOTES.md --draft
+gh release create v0.5.0 --target 9f3c2a1e8b7d6c5f4a3b2c1d0e9f8a7b6c5d4e3f --title "v0.5.0" --notes-file RELEASE_NOTES.md --draft
 ```
 The release is created as a draft. Review it on GitHub, then click **Publish release**. Publishing creates the `v0.5.0` tag at the tip of `main`.
 ````

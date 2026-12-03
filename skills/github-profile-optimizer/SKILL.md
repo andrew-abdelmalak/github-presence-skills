@@ -78,7 +78,7 @@ For an organization, replace `user(login:)` with `organization(login:)`. Organiz
 
 **8. Present, then apply.** Show the scorecard and the drafts. Then list the changes:
 - **Profile README:** if the `NAME/NAME` repository does not exist, creating it is a remote change: `gh repo create NAME --public --description "Profile README"`. Then clone it, write `README.md`, and commit and push after approval.
-- **Profile fields:** `gh api -X PATCH user -f bio="..." -f blog="..."` needs the `user` token scope. If it fails with 403 or 404, tell the user to edit the fields in **Settings → Public profile**, or to run `gh auth refresh -s user` themselves.
+- **Profile fields:** `gh api -X PATCH user` edits the **signed-in** account, so propose it only when the target login equals `gh api user --jq .login`; otherwise give the user the text to paste. For an organization, use `gh api -X PATCH orgs/ORG -f description="..." -f blog="..."` (needs an owner). `gh api -X PATCH user -f bio="..." -f blog="..."` needs the `user` token scope. If it fails with 403 or 404, tell the user to edit the fields in **Settings → Public profile**, or to run `gh auth refresh -s user` themselves.
 - **Pins:** done in the UI (**Customize your pins** on the profile). List the six in order.
 
 ## Hard rules

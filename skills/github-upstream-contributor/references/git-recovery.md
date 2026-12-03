@@ -33,7 +33,7 @@ git log origin/HEAD..HEAD --format='%h %an <%ae>%n%B'
   git config user.email "ID+USERNAME@users.noreply.github.com"
   git commit --amend --reset-author --no-edit
   ```
-- **Several unpushed commits on the current branch:**
+- **Several unpushed commits on the current branch,** all authored by the user (check the log above first; `--reset-author` would claim anyone else's commits):
   ```bash
   git rebase origin/main --exec 'git commit --amend --reset-author --no-edit'
   ```

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `github-repo-audit`: E3 no longer reports **Fix** for a branch with classic protection; the collector adds `branch_protected`, because the rules endpoint shows rulesets only.
+- `github-repo-hardening`: rulesets are created `active`, and `evaluate` mode is offered only on GitHub Enterprise Cloud as its own approved command. The posture script reports a missing Dependabot file as `false` instead of unknown, flags tag-pinned `docker://` actions, and marks unreadable workflows unknown. The example reports file changes as pending until their pull request merges. Private-repository plan limits name organization repositories only.
+- `github-readme-writer`: `lint_readme.py` resolves links from the README's own folder, treats a leading `/` as the repository root, decodes `%20`, ignores `?raw=true`, and runs on Python 3.9.
+- `github-release-writer`: the publish command targets the reviewed commit's full SHA and uses a notes file written outside the repository; the 1.x example no longer suggests v1.0.0 for a breaking change.
+- `github-profile-optimizer`: `PATCH user` is proposed only for the signed-in account; organizations use `PATCH orgs/ORG`.
+- `github-community-files`: the code of conduct is written to `.github/`, and account-wide defaults no longer link to one repository's advisory form.
+- `github-upstream-contributor`: the author-reset rebase applies only when every commit in the range is the user's.
+- Shared rules: pinned items are readable through `gh`, so they are no longer listed as UI-only.
+
 ## [0.5.1] - 2026-12-03
 
 ### Fixed

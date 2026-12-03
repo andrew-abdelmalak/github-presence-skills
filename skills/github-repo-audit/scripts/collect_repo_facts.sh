@@ -64,8 +64,10 @@ printf '"issue_template_dir":%s,' "$(fetch gh api "repos/${repo}/contents/.githu
 printf '"labels":%s,' "$(fetch gh api "repos/${repo}/labels?per_page=100" --jq '[.[].name]')"
 printf '"good_first_issues_open":%s,' "$(fetch gh api -X GET search/issues -f q="$gfi_query" --jq '.total_count')"
 if [[ -n "$branch" ]]; then
-  printf '"branch_rules":%s' "$(fetch gh api "repos/${repo}/rules/branches/${branch}" --jq '[.[].type]')"
+  printf '"branch_rules":%s,' "$(fetch gh api "repos/${repo}/rules/branches/${branch}" --jq '[.[].type]')"
+  # Classic branch protection does not show in the rules endpoint; .protected is readable by anyone.
+  printf '"branch_protected":%s' "$(fetch gh api "repos/${repo}/branches/${branch}" --jq .protected)"
 else
-  printf '"branch_rules":null'
+  printf '"branch_rules":null,"branch_protected":null'
 fi
 printf '}\n'

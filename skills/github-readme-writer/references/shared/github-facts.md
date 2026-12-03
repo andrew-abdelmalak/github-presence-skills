@@ -2,7 +2,7 @@
 
 Platform rules and limits that the skills in this package depend on. Skills cite this file instead of repeating numbers, so a change on GitHub's side is fixed in one place.
 
-**Last verified:** 2026-10-19, against the source of docs.github.com (the `github/docs` repository), GitHub's site policy (`github/site-policy`), and live REST API responses. Before you rely on a fact for something irreversible, check the linked source again.
+**Last verified:** 2026-10-19 (with spot checks and additions on 2026-12-03), against the source of docs.github.com (the `github/docs` repository), GitHub's site policy (`github/site-policy`), and live REST API responses. Before you rely on a fact for something irreversible, check the linked source again.
 
 ## Contents
 
@@ -137,7 +137,7 @@ Sources: [Profile contributions reference](https://docs.github.com/en/account-an
 
 | Fact | Source |
 |---|---|
-| Rulesets are available in public repositories on GitHub Free, and in public and private repositories on GitHub Pro, Team, and Enterprise Cloud. A repository can have up to 75 rulesets. | [About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) |
+| Rulesets are available in public repositories on GitHub Free, and in public and private repositories on GitHub Pro, Team, and Enterprise Cloud. A repository can have up to 75 rulesets. The `evaluate` enforcement status (preview without enforcing) is documented for GitHub Enterprise only, not for Free, Pro, or Team (docs source checked 2026-12-03). `GET /repos/OWNER/REPO/rules/branches/BRANCH` returns ruleset rules only; classic branch protection shows as `protected: true` in `GET /repos/OWNER/REPO/branches/BRANCH` (observed 2026-12-03 on `psf/requests`). | [About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) |
 | Secret scanning runs automatically for free on public repositories. Even so, the repository's `security_and_analysis.secret_scanning` and `secret_scanning_push_protection` settings can read `disabled` until they are turned on with `PATCH /repos/OWNER/REPO` (observed 2026-10-18), so check and enable both. The extra features `secret_scanning_non_provider_patterns` and `secret_scanning_validity_checks` need GitHub Secret Protection: on a public repository without it, a `PATCH` that enables them returns success but leaves them `disabled` (observed 2026-10-19). Private and internal organization repositories need GitHub Secret Protection. These settings are under **Settings → Security and quality → Advanced Security**. | [About secret scanning](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) |
 | Code scanning is available for public repositories, and for organization-owned private repositories with GitHub Code Security. | GitHub Docs feature availability for code scanning |
 | `POST /repos/OWNER/REPO/rulesets` creates a ruleset. The `pull_request` rule requires `required_approving_review_count`, `dismiss_stale_reviews_on_push`, `require_code_owner_review`, `require_last_push_approval`, and `required_review_thread_resolution`. `PUT .../vulnerability-alerts`, `PUT .../automated-security-fixes`, and `PATCH .../code-scanning/default-setup` exist. | GitHub REST OpenAPI description |

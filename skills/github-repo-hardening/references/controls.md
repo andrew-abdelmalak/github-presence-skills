@@ -29,7 +29,7 @@ Source: GitHub Docs feature-availability notes (see [github-facts.md](shared/git
 
 **Stops:** direct pushes, force pushes, and deletion of the default branch, and merges that skip CI.
 
-**Why rulesets over classic branch protection:** rulesets apply to admins unless they are listed as bypass actors, several rulesets combine, and `evaluate` mode previews the effect before enforcing (plan permitting).
+**Why rulesets over classic branch protection:** rulesets apply to admins unless they are listed as bypass actors, several rulesets combine, and `evaluate` mode previews the effect before enforcing (GitHub Enterprise Cloud only).
 
 **Check:**
 
@@ -119,9 +119,9 @@ These are file changes, so they go through the normal file workflow, then a pull
 
 | Practice | Why | How to check |
 |---|---|---|
-| Pin third-party actions to a full commit SHA, with the version in a comment: `uses: owner/action@<40-hex-sha> # v1.2.3` | A moved tag cannot change what runs | `grep -nE 'uses: [^@]+@' .github/workflows/*.yml \| grep -vE '@[0-9a-f]{40}'` |
+| Pin third-party actions to a full commit SHA, with the version in a comment: `uses: owner/action@<40-hex-sha> # v1.2.3` | A moved tag cannot change what runs | `grep -nE 'uses:[[:space:]]+[^./[:space:]]' .github/workflows/*.y*ml \| grep -vE '@([0-9a-f]{40}\|sha256:[0-9a-f]{64})'` |
 | Set `permissions: contents: read` at the top of each workflow, and raise it only per job | Limits what a compromised step can do with `GITHUB_TOKEN` | Workflows with no top-level `permissions:` key |
-| Do not check out pull request code under `pull_request_target` | That trigger runs with secrets and write access | `grep -n pull_request_target .github/workflows/*.yml` |
+| Do not check out pull request code under `pull_request_target` | That trigger runs with secrets and write access | `grep -n pull_request_target .github/workflows/*.y*ml` |
 | Lint workflows with [actionlint](https://github.com/rhysd/actionlint), and audit them with [zizmor](https://github.com/zizmorcore/zizmor) | Catches syntax errors and dangerous patterns | Suggest it. Install nothing without approval. |
 
 To find a SHA for a tag: `gh api repos/OWNER/ACTION/git/ref/tags/vX.Y.Z --jq .object`. If `type` is `tag`, resolve it once more with `gh api repos/OWNER/ACTION/git/tags/SHA --jq .object.sha`. Pinned SHAs are kept current by Dependabot's `github-actions` ecosystem.

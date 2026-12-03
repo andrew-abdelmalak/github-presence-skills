@@ -68,7 +68,7 @@ The two file changes (`dependabot.yml`, `tests.yml`) go through a pull request, 
 
 ## After approval
 
-The skill runs the commands, opens the pull request for the file changes, and runs `collect_posture.sh` again. The result is 9 of 9 active. The ruleset shows in `gh ruleset list --repo acme-labs/tinyqueue`.
+The skill runs the commands, opens the pull request for the file changes, and runs `collect_posture.sh` again. The settings show 7 of 9 active; `dependabot.yml` and the pinned actions show **Pending merge of the pull request** until it lands on the default branch, then 9 of 9. The ruleset shows in `gh ruleset list --repo acme-labs/tinyqueue`.
 
 ## A private repository on GitHub Free, for contrast
 

@@ -77,10 +77,10 @@ gh api -X POST repos/OWNER/REPO/releases/generate-notes -f tag_name=NEW_TAG -f p
 **7. Publish or hand off.** In `publish` mode, show the commands and wait for an explicit yes:
 
 ```bash
-gh release create vX.Y.Z --target DEFAULT_BRANCH --title "vX.Y.Z" --notes-file RELEASE_NOTES.md --draft
+gh release create vX.Y.Z --target FULL_SHA --title "vX.Y.Z" --notes-file RELEASE_NOTES.md --draft
 ```
 
-Recommend `--draft` first, so the user can review the release on GitHub and publish it there. Use `--verify-tag` instead of `--target` when the tag already exists. Use `--prerelease` for versions with a pre-release suffix.
+Before showing the command, write the approved notes to `RELEASE_NOTES.md` outside the repository (for example in a temporary folder), and use the full SHA of the reviewed commit (`git rev-parse HEAD`, after confirming it is pushed with `git branch -r --contains HEAD`) so a branch that moved since the review is not released. Recommend `--draft` first, so the user can review the release on GitHub and publish it there. Use `--verify-tag` instead of `--target` when the tag already exists. Use `--prerelease` for versions with a pre-release suffix.
 
 **Setup mode.** Write `.github/release.yml` from [templates/release.yml](templates/release.yml), mapping its categories to labels that exist (`gh label list`). Decide the commit convention with the user using [references/changelog-format.md](references/changelog-format.md#automation-options). Name the tools, but do not install them.
 
@@ -109,7 +109,7 @@ Facts: last release `v0.4.0`. Since then:
 Output (abridged):
 
 ````markdown
-**Recommended version: v0.5.0.** One breaking change (#45). The project is below 1.0, so by the 0.x convention a breaking change bumps MINOR. At 1.0 or later, it would be v1.0.0.
+**Recommended version: v0.5.0.** One breaking change (#45). The project is below 1.0, so by the 0.x convention a breaking change bumps MINOR. If you consider the API stable, release v1.0.0 instead.
 
 ## Breaking changes
 - `Queue.put()` is renamed to `Queue.enqueue()` (#45). Update calls:

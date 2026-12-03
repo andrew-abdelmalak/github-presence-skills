@@ -73,7 +73,7 @@ N/A for projects that do not ship versions, such as personal sites, notes, and c
 |---|---|---|---|---|
 | E1 | A CI workflow runs tests or builds on pull requests | Important | `workflows`, local `.github/workflows/*.yml` | Out of scope. Point to the project's CI tooling. |
 | E2 | Dependency updates are automated (`.github/dependabot.yml` or a Renovate config) | Nice | `github_dir`, root files | `github-repo-hardening` |
-| E3 | The default branch has a ruleset or classic protection | Nice (Important when accepting contributions) | `branch_rules`. `null` means Unknown (requires permissions). | `github-repo-hardening` |
+| E3 | The default branch has a ruleset or classic protection | Nice (Important when accepting contributions) | Pass when `branch_rules` is non-empty or `branch_protected` is `true` (classic protection). Fix only when `branch_rules` is `[]` and `branch_protected` is `false`; `null` means Unknown. | `github-repo-hardening` |
 | E4 | No tracked secrets: `.env`, private keys, `*.pem`, cloud credential files | Critical | `git ls-files` pattern match. Report paths only. | Out of scope. Rotate the secret, then remove it from history. |
 | E5 | Maintenance status is stated when the project is unmaintained or archived | Important | `repo.isArchived`; last push more than a year ago without a status note | `github-readme-writer` |
 | E6 | Workflows pin third-party actions to commit SHAs, set least-privilege `permissions`, and never check out pull request code under `pull_request_target` | Important (Critical if `pull_request_target` checks out PR code) | Local `.github/workflows/*.yml` | `github-repo-hardening` |
