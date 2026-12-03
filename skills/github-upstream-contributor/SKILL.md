@@ -66,14 +66,14 @@ An open linked pull request, or a recent "I'm working on this" comment, means pi
 
 **5. Plan, and communicate.** Clone the repository read-only first (`gh repo clone OWNER/REPO`) and reproduce the problem. If CONTRIBUTING asks contributors to comment before starting, or the change is non-trivial, draft a short comment from [the etiquette guide](references/vetting-and-etiquette.md#communication). Posting it is a remote action that needs approval.
 
-**6. Make the change locally:** focused on the issue, in the project's style, with tests, and passing the project's own checks. Commit with their convention, and with `-s` if they require DCO. If commits landed on the wrong branch, used the wrong author email, or need a clean rebase onto `upstream/main`, use [references/git-recovery.md](references/git-recovery.md).
+**6. Make the change locally:** focused on the issue, in the project's style, with tests, and passing the project's own checks. Commit with their convention, and with `-s` if they require DCO. If commits landed on the wrong branch, used the wrong author email, or need a clean rebase onto the upstream default branch, use [references/git-recovery.md](references/git-recovery.md).
 
 **7. Draft the pull request.** If the project has a pull request template, fill that, because theirs takes precedence. Otherwise use [templates/pr-description.md](templates/pr-description.md). Link the issue with `Fixes #NUMBER` (the exact keyword, so GitHub closes the issue on merge). List under testing only the checks the user actually ran, with their real results. Never add placeholder or assumed checks. Disclose AI assistance if their policy asks for it.
 
 **8. Submit after approval.** Show all commands in one block:
 
 ```bash
-gh repo fork OWNER/REPO --remote --remote-name fork
+gh repo fork --remote --remote-name fork   # run inside the clone; with an OWNER/REPO argument, gh ignores --remote
 git push -u fork BRANCH
 gh pr create --repo OWNER/REPO --head USER:BRANCH --title "TITLE" --body-file PR_BODY.md
 ```
@@ -114,6 +114,7 @@ The complete run, including vetting, the comment, and the pull request descripti
 
 - [references/vetting-and-etiquette.md](references/vetting-and-etiquette.md): the vetting checklist with commands, AI policy checks, communication templates, and review etiquette
 - [references/examples.md](references/examples.md): a complete first contribution
+- [references/git-recovery.md](references/git-recovery.md): fixing commits on the wrong branch, wrong author emails, stale branches, lost commits, and tracked secrets before a pull request
 - [templates/pr-description.md](templates/pr-description.md): the pull request description, used when the project has no template of its own
 
 ## Related skills

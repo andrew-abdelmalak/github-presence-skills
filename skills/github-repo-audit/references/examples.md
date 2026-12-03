@@ -99,7 +99,7 @@ Omitted from this table for brevity: C7 (Fix, Nice: no SUPPORT.md); C8, C10, D4 
 
 A private repository with no remote yet, about to be published. The local scan finds:
 - `config/dev.env` is tracked and contains a line matching `password=`.
-- `git log -p --all -G 'AKIA[0-9A-Z]{16}'` finds one commit that added and later removed a matching string in `deploy/aws.sh`.
+- `git log --all -G 'AKIA[0-9A-Z]{16}' --name-only` finds one commit that added and later removed a matching string in `deploy/aws.sh`.
 - Author emails in history: `jane@acme-internal.example` and `jane.doe@users.noreply.github.com`.
 - `docs/setup.md` mentions `http://build01.corp.acme.example:8080`.
 - No LICENSE.

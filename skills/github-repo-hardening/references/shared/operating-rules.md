@@ -43,7 +43,7 @@ Use the first source that works. Each step down is a supported way to work, not 
 
 | Kind of change | Examples | Rule |
 |---|---|---|
-| Read-only | `git log`, `gh repo view`, `gh api` GET requests, reading files | Run freely |
+| Read-only | `git log`, `gh repo view`, `gh api` GET requests, reading files, and `POST .../releases/generate-notes` (GitHub saves nothing) | Run freely |
 | Local file write | Creating or editing `README.md`, `CONTRIBUTING.md`, `.github/*` | Show what will be written. Before overwriting an existing file, summarize what changes and what is kept. The agent's own permission prompt then applies. |
 | Remote change | `gh repo edit`, `gh release create`, `gh pr create`, `gh issue comment`, `gh repo create`, `gh api` with `-X POST/PATCH/PUT/DELETE`, `git push` | Print the exact command or commands. Wait for an explicit yes in the conversation, then run exactly what was shown. Approval covers that command set only. |
 | Persistent local configuration | `git config --global`, editing shell profiles | Same as a remote change: show the command, wait for an explicit yes |

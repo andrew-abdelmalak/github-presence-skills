@@ -11,7 +11,7 @@ The counting rules are in [github-facts.md](shared/github-facts.md#contribution-
 
 ## Diagnose missing contributions
 
-Run these in order and stop at the first cause found. A user can have several causes, though, so finish the list before reporting.
+Run all steps in order before reporting, because a user can have several causes.
 
 **1. Which emails does the account have?**
 

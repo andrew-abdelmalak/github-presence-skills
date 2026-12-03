@@ -73,7 +73,7 @@ Fixes #77
 ````markdown
 ```bash
 gh issue comment 77 --repo acme-labs/logslice --body-file comment.md
-gh repo fork acme-labs/logslice --remote --remote-name fork
+gh repo fork --remote --remote-name fork   # inside the logslice clone
 git push -u fork feat/stdin-dash
 gh pr create --repo acme-labs/logslice --head dmitri-v:feat/stdin-dash \
   --title "feat(cli): read from stdin when path is -" --body-file PR_BODY.md
