@@ -75,7 +75,7 @@ An open linked pull request, or a recent "I'm working on this" comment, means pi
 ```bash
 gh repo fork --remote --remote-name fork   # run inside the clone; with an OWNER/REPO argument, gh ignores --remote
 git push -u fork BRANCH
-gh pr create --repo OWNER/REPO --head USER:BRANCH --title "TITLE" --body-file PR_BODY.md
+gh pr create --repo OWNER/REPO --head USER:BRANCH --title "TITLE" --body-file /ABSOLUTE/PATH/PR_BODY.md   # drafts live outside the clone, so they are never committed
 ```
 
 Then explain what happens next: CI runs, a maintainer reviews, and the contribution counts on the graph once merged.

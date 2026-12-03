@@ -131,7 +131,7 @@ Do not add commit-lint tooling from this skill. That decision belongs to `github
 Write files into the **public** `.github` repository of the user or organization (see [github-facts.md](shared/github-facts.md#community-health-files)).
 
 1. Check that it exists: `gh repo view OWNER/.github`. If it does not, creating it is a remote change and needs approval: `gh repo create OWNER/.github --public --description "Default community health files"`.
-2. Write CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md, SUPPORT.md, FUNDING.yml, and `ISSUE_TEMPLATE/`. Keep the text generic across repositories. Commands that differ by repository belong in each repository's own CONTRIBUTING.md.
+2. Write CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md, and SUPPORT.md at the repository root, and issue forms with `config.yml` in `.github/ISSUE_TEMPLATE/` and FUNDING.yml in `.github/` inside the `.github` repository (GitHub Docs: those two only work from the `.github` folder). Keep the text generic across repositories. Commands that differ by repository belong in each repository's own CONTRIBUTING.md.
 3. LICENSE cannot be a default. Each repository needs its own.
 4. In organizations, the same repository can also hold `profile/README.md` (see `github-profile-optimizer`).
 5. A repository's own file always wins, so tell the user which repositories will keep their own copies.

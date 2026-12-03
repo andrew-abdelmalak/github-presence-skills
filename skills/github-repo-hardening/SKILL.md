@@ -96,7 +96,7 @@ Output (abridged):
 
 **Commands awaiting approval**
 ```bash
-gh api -X POST repos/acme-labs/tinyqueue/rulesets --input ruleset.json
+gh api -X POST repos/acme-labs/tinyqueue/rulesets --input /tmp/tinyqueue-hardening/ruleset.json
 gh api -X PATCH repos/acme-labs/tinyqueue -f "security_and_analysis[secret_scanning_push_protection][status]=enabled"
 gh api -X PUT repos/acme-labs/tinyqueue/private-vulnerability-reporting
 ```

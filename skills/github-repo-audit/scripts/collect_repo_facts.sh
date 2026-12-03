@@ -38,6 +38,16 @@ fetch() {
   fi
 }
 
+# Like fetch, but print [] when the path does not exist (HTTP 404), so absence is not Unknown.
+fetch_dir() {
+  local out err
+  err=$(mktemp)
+  if out=$("$@" 2>"$err") && [[ -n "$out" ]]; then printf '%s' "$out"
+  elif grep -q "HTTP 404" "$err"; then printf '[]'
+  else printf 'null'; fi
+  rm -f "$err"
+}
+
 fields="name,nameWithOwner,description,homepageUrl,repositoryTopics,licenseInfo"
 fields+=",latestRelease,usesCustomOpenGraphImage,isFork,isArchived,isTemplate"
 fields+=",visibility,defaultBranchRef,hasIssuesEnabled,hasDiscussionsEnabled"
@@ -59,8 +69,8 @@ printf '"tags":%s,' "$(fetch gh api "repos/${repo}/tags?per_page=100" --jq '[.[]
 printf '"workflows":%s,' "$(fetch gh api "repos/${repo}/actions/workflows" \
   --jq '[.workflows[] | {name, path, state}]')"
 printf '"root_files":%s,' "$(fetch gh api "repos/${repo}/contents/" --jq '[.[] | {name, type, size}]')"
-printf '"github_dir":%s,' "$(fetch gh api "repos/${repo}/contents/.github" --jq '[.[] | {name, type}]')"
-printf '"issue_template_dir":%s,' "$(fetch gh api "repos/${repo}/contents/.github/ISSUE_TEMPLATE" --jq '[.[] | .name]')"
+printf '"github_dir":%s,' "$(fetch_dir gh api "repos/${repo}/contents/.github" --jq '[.[] | {name, type}]')"
+printf '"issue_template_dir":%s,' "$(fetch_dir gh api "repos/${repo}/contents/.github/ISSUE_TEMPLATE" --jq '[.[] | .name]')"
 printf '"labels":%s,' "$(fetch gh api "repos/${repo}/labels?per_page=100" --jq '[.[].name]')"
 printf '"good_first_issues_open":%s,' "$(fetch gh api -X GET search/issues -f q="$gfi_query" --jq '.total_count')"
 if [[ -n "$branch" ]]; then

@@ -55,7 +55,8 @@ The previous release is the newest tag that has a published release. If tags exi
 **2. Collect changes.**
 
 ```bash
-git log PREV_TAG..END --no-merges   # END is HEAD, or the tag itself when backfilling notes for an existing tag --format='%h%x09%s%x09%an'
+# END is HEAD, or the tag itself when backfilling notes for an existing tag
+git log PREV_TAG..END --no-merges --format='%h%x09%s%x09%an'
 gh pr list --state merged --base DEFAULT_BRANCH --search "merged:PREV_TAG_DATE..END_DATE" \
   --json number,title,labels,author,body --limit 200
 ```

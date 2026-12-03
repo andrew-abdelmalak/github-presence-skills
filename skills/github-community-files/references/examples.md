@@ -153,7 +153,7 @@ Your account has no `.github` repository yet. Files placed there apply to every 
 | CODE_OF_CONDUCT.md (Contributor Covenant 3.0) | `acme-labs/.github` | All 14 repositories |
 | SECURITY.md (generic: latest release only, private reporting) | `acme-labs/.github` | 13 repositories. `tinyqueue` keeps its own. |
 | SUPPORT.md | `acme-labs/.github` | All 14 |
-| ISSUE_TEMPLATE/ (bug, feature, config) | `acme-labs/.github` | All 14 |
+| ISSUE_TEMPLATE/ (bug, feature, config) | `acme-labs/.github`, in `.github/ISSUE_TEMPLATE/` | All 14 |
 | LICENSE | Not possible | GitHub does not support a default LICENSE. Three repositories have none: `scratch`, `talk-demos`, `dotfiles`. |
 
 The generic SECURITY.md cannot list per-repository versions, so it says "only the latest release of each project receives security fixes".

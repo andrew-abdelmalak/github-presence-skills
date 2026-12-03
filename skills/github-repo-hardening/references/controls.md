@@ -41,7 +41,7 @@ gh ruleset check DEFAULT_BRANCH --repo OWNER/REPO
 **Apply:** fill [../templates/ruleset-default-branch.json](../templates/ruleset-default-branch.json), then:
 
 ```bash
-gh api -X POST repos/OWNER/REPO/rulesets --input ruleset.json
+gh api -X POST repos/OWNER/REPO/rulesets --input /ABSOLUTE/PATH/ruleset.json   # write the filled template outside the repository
 ```
 
 Choices to make with the user:

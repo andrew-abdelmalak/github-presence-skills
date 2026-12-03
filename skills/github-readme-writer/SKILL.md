@@ -16,7 +16,7 @@ Produce a README that tells a first-time visitor what the project is, gets them 
 ## Input
 
 - **Path** (default: the current directory) to a local clone. A remote-only repository can be read through `gh`, but local files give better results.
-- **Mode**: `new` writes from scratch. `improve` keeps accurate content and fixes the rest. Default to `improve` when a README exists, unless the user asks for a rewrite.
+- **Mode**: `new` writes from scratch. `improve` keeps accurate content and fixes the rest. `review` reports findings and writes nothing; use it when the user only asks for feedback. Default to `improve` when a README exists and the user wants changes, unless they ask for a rewrite.
 - **Audience** (optional): end users, developers integrating a library, contributors, researchers, or hiring managers. If it is unclear and changes the outcome, ask once.
 
 ## Output

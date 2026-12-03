@@ -96,7 +96,11 @@ Looking for backend roles, remote, in EU time zones.
 
 **Commands awaiting approval**
 ```bash
-gh repo create dmitri-v --public --description "Profile README"
+gh repo create dmitri-v --public --description "Profile README" --clone
+# write README.md into ./dmitri-v from the draft above
+git -C dmitri-v add README.md
+git -C dmitri-v commit -m "Add profile README"
+git -C dmitri-v push -u origin HEAD
 git config --global user.email "48151623+dmitri-v@users.noreply.github.com"
 gh api -X PATCH user -f bio="Backend engineer: Go and PostgreSQL. I build reliable job queues and monitoring tools. Remote, EU time zones."
 ```

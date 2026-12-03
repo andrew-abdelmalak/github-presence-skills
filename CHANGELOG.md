@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `github-profile-optimizer`: a repository-level `user.email` overriding the global fix is checked; the example scorecard marks README checks N/A when no profile README exists.
 - `github-upstream-contributor`: unreachable reflog entries expire after 30 days, not 90.
 - Maintainer rules: the release command targets a SHA and uses a notes file.
+- Round 3: `github-repo-audit` G1 passes patterns with `-e` (a pattern starting with dashes was read as an option, so the private-key search never ran); the collector reports a missing `.github/` or `ISSUE_TEMPLATE/` as `[]`, not unknown; D1 and D4 ignore draft releases. `github-community-files` puts default issue forms and `FUNDING.yml` in the `.github` repository's own `.github/` folder, as GitHub requires, and leaves supported versions as a `TODO` unless stated. `github-release-writer` keeps `--format` before the comment in its `git log` command. `lint_readme.py` checks the target of linked badges. `github-profile-optimizer` creates the profile repository only for the signed-in account, shows the push for approval, and reads organization profiles from `ORG/.github`. `github-readme-writer` gains a `review` mode that writes nothing, and its example no longer shows an unsupported command. `github-repo-family` finds existing markers anywhere in the README and shows every repository's commands. Scratch files (`ruleset.json`, pull request and comment bodies) live outside the repository.
 
 ## [0.5.1] - 2026-12-03
 

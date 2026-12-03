@@ -30,6 +30,8 @@ HYPE = re.compile(
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 MD_LINK = re.compile(r"(!?)\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+# The outer link of a linked image, such as a badge: [![alt](img)](TARGET)
+LINKED_IMG = re.compile(r"\[!\[[^\]]*\]\([^)\s]+\)\]\(([^)\s]+)\)")
 HTML_IMG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
 TOKEN = re.compile(r"\{\{[A-Z0-9_|#: .-]+\}\}")
 TODO = re.compile(r"\b(TODO|FIXME|XXX)\b")
@@ -120,7 +122,8 @@ def lint(
             # alt="" is allowed: writing-style.md marks decorative images that way
             if not re.search(r"(?<![\w-])alt\s*=", tag, re.IGNORECASE):
                 warnings.append(f"line {n}: <img> without alt text")
-        for bang, label, target in MD_LINK.findall(clean):
+        links = MD_LINK.findall(clean) + [("", "link", t) for t in LINKED_IMG.findall(clean)]
+        for bang, label, target in links:
             if bang and not label.strip():
                 warnings.append(f"line {n}: image without alt text ({target})")
             for host, config in CI_BADGES.items():
@@ -173,6 +176,8 @@ def self_test() -> None:
         (repo / "logo.png").write_text("x")
         links = "# T\n\nOne line.\n\n[a](/docs/guide.md) [b](my%20file.md) ![c](logo.png?raw=true)\n"
         assert lint(links, repo, repo) == ([], []), lint(links, repo, repo)
+        badge = "# T\n\nOne line.\n\n[![License](https://img.shields.io/x)](NOPE)\n"
+        assert any("NOPE" in e for e in lint(badge, repo, repo)[0]), lint(badge, repo, repo)
         nested = "# T\n\nOne line.\n\n[a](guide.md)\n"
         assert lint(nested, repo, repo / "docs") == ([], []), lint(nested, repo, repo / "docs")
     print("self-test passed")

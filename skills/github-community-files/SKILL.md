@@ -21,7 +21,7 @@ Write the files that tell people how to use, contribute to, report problems in, 
 
 ## Output
 
-- Each file written to the location in [github-facts.md](references/shared/github-facts.md#community-health-files): `.github/` by default for this skill, except LICENSE and CITATION.cff, which go at the root. In `--account-defaults` mode, files go at the root of the `OWNER/.github` repository.
+- Each file written to the location in [github-facts.md](references/shared/github-facts.md#community-health-files): `.github/` by default for this skill, except LICENSE and CITATION.cff, which go at the root. In `--account-defaults` mode, files go in the `OWNER/.github` repository: issue forms and `config.yml` in its `.github/ISSUE_TEMPLATE/`, `FUNDING.yml` in its `.github/`, and the Markdown files at its root.
 - A summary table with file, location, and source of the key facts.
 - Placeholders, and any settings changes (enable private vulnerability reporting, create missing labels) as commands awaiting approval.
 
@@ -59,7 +59,7 @@ Community files progress:
 - Citation authors and ORCID iDs.
 - The license choice, if no LICENSE exists.
 
-Offer defaults where sensible. For example, private vulnerability reporting is the default security channel for public repositories. When every open question has a safe default, do not stop: draft the files with the defaults, and list the decisions at the end so the user can change them. Stop and ask first only when a fact has no safe default, such as a private email address, the license choice, or funding handles.
+Offer defaults where sensible. For example, private vulnerability reporting is the default security channel for public repositories. When every open question has a safe default, do not stop: draft the files with the defaults, and list the decisions at the end so the user can change them. Stop and ask first only when a fact has no safe default, such as a private email address, the license choice, or funding handles. Supported versions are a promise to ship fixes, so they have no default: leave a `TODO` unless the user states them.
 
 **5. Draft each file** from `templates/`, following the per-file rules in [references/file-guide.md](references/file-guide.md). Two files are never written from memory:
 - **LICENSE:** `gh api licenses/KEY --jq .body`. Replace `[year]` and `[fullname]`. Read the license guide in the file guide first.

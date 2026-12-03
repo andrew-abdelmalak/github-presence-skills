@@ -54,8 +54,9 @@ If `type` is `Organization`, follow the organization path in [the checklist](ref
 **2. Collect profile data.**
 
 ```bash
-# Profile README (users: repo NAME/NAME; organizations: ORG/.github, file profile/README.md)
+# Profile README. Users: repo NAME/NAME. Organizations: profile/README.md in ORG/.github
 gh api -H "Accept: application/vnd.github.raw+json" repos/NAME/NAME/readme
+gh api -H "Accept: application/vnd.github.raw+json" repos/ORG/.github/contents/profile/README.md   # organizations
 # Pinned now, and everything pinnable (including repositories they contributed to)
 gh api graphql -F login=NAME -f query='query($login:String!){user(login:$login){
   pinnedItems(first:6,types:[REPOSITORY,GIST]){nodes{...on Repository{nameWithOwner description stargazerCount pushedAt}...on Gist{name description}}}
@@ -77,7 +78,7 @@ For an organization, replace `user(login:)` with `organization(login:)`. Organiz
 **7. Diagnose the contribution graph** if the user mentions missing contributions, or if their local history clearly outpaces the graph. Follow [references/contributions.md](references/contributions.md). Handle stats-card requests with the policy in the same file.
 
 **8. Present, then apply.** Show the scorecard and the drafts. Then list the changes:
-- **Profile README:** if the `NAME/NAME` repository does not exist, creating it is a remote change: `gh repo create NAME --public --description "Profile README"`. Then clone it, write `README.md`, and commit and push after approval.
+- **Profile README:** if the `NAME/NAME` repository does not exist, creating it is a remote change: `gh repo create NAME --public --description "Profile README"`. `gh repo create` uses the signed-in account, so propose it only when `NAME` equals `gh api user --jq .login`. Then clone it, write `README.md`, and show the `git add`, `git commit`, and `git push` commands with the rest for approval.
 - **Profile fields:** `gh api -X PATCH user` edits the **signed-in** account, so propose it only when the target login equals `gh api user --jq .login`; otherwise give the user the text to paste. For an organization, use `gh api -X PATCH orgs/ORG -f description="..." -f blog="..."` (needs an owner). `gh api -X PATCH user -f bio="..." -f blog="..."` needs the `user` token scope. If it fails with 403 or 404, tell the user to edit the fields in **Settings → Public profile**, or to run `gh auth refresh -s user` themselves.
 - **Pins:** done in the UI (**Customize your pins** on the profile). List the six in order.
 
