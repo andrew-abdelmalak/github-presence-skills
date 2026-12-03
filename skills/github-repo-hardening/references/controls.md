@@ -22,6 +22,7 @@ Each control states what it stops, how to check it, how to apply it, and its lim
 | Code scanning (CodeQL) | Free | Organization repositories need GitHub Code Security |
 | Dependabot alerts and updates | Free | Free |
 | Private vulnerability reporting | Free | Not offered |
+| OpenSSF Scorecard action | Free; results and badge are public | Needs GitHub Advanced Security, else use the Scorecard CLI ([scorecard-action README](https://github.com/ossf/scorecard-action)) |
 
 Source: GitHub Docs feature-availability notes (see [github-facts.md](shared/github-facts.md#rulesets-and-security-features)). When an API call returns a plan or availability error, report it and the plan that unlocks the control. Do not retry.
 
@@ -116,6 +117,8 @@ Configuration choices:
 ## GitHub Actions hardening
 
 These are file changes, so they go through the normal file workflow, then a pull request or commit after approval.
+
+Commands inside these tables escape the pipe character as `\|` for Markdown. Type each `\|` as a plain `|` when you run them.
 
 | Practice | Why | How to check |
 |---|---|---|

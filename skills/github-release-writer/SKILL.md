@@ -47,10 +47,10 @@ Release progress:
 ```bash
 git fetch --tags --quiet
 git tag --sort=-v:refname | head -10
-gh release list --limit 10
+gh release list --limit 10 --exclude-drafts
 ```
 
-The previous release is the newest tag that has a published release. If tags exist without releases, say so: the audit calls this D1. Offer to backfill notes for the newest tag.
+The previous release is the newest tag that has a published release (drafts are excluded above, so an unpublished draft never sets the range). If tags exist without releases, say so: the audit calls this D1. Offer to backfill notes for the newest tag.
 
 **2. Collect changes.**
 

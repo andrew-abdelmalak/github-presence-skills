@@ -18,6 +18,8 @@ Severity levels:
 - **Important**: visitors can use the project, but contributors or careful adopters will hesitate.
 - **Nice**: polish.
 
+Commands inside these tables escape the pipe character as `\|` for Markdown. Type each `\|` as a plain `|` when you run them.
+
 ## A. Front door
 
 | ID | Check | Severity | Verify with | Fix with |

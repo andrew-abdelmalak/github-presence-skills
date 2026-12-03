@@ -12,7 +12,7 @@ Delete instruction comments before writing.
 | {{LATEST_LINE}} | Yes |
 | {{OLDER_LINE}} | No |
 
-<!-- If the maintainer has no policy: "Only the latest release receives security fixes." -->
+<!-- TODO until the maintainer states a policy. A common choice, once they agree: "Only the latest release receives security fixes." -->
 
 ## Report a vulnerability
 

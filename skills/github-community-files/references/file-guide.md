@@ -35,7 +35,7 @@
 - Inbound license: one line saying contributions are licensed under the project license, unless a CLA says otherwise.
 
 **SECURITY.md** ([template](../templates/SECURITY.md))
-- Supported versions come from the user or the release policy. If unknown, write "Only the latest release receives security fixes" and ask the user to confirm.
+- Supported versions come from the user or a documented release policy. They are a promise, so if unknown, leave `<!-- TODO: which versions receive security fixes? -->` and ask; suggest "only the latest release" as an option, but do not write it until the user agrees.
 - The reporting channel for public repositories is private vulnerability reporting (`https://github.com/OWNER/REPO/security/advisories/new`) once it is enabled, with an email fallback if the user gives one.
 - State what a good report contains (affected version, reproduction, impact) and what happens next. Include timelines only if the maintainer commits to them.
 

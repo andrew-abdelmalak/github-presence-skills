@@ -81,7 +81,8 @@ gh repo edit acme-labs/tinyqueue-examples --description "Runnable examples for t
 gh repo clone acme-labs/tinyqueue-redis /tmp/family/tinyqueue-redis -- --depth 1
 git -C /tmp/family/tinyqueue-redis switch -c docs/related-projects
 # insert the block into README.md
-git -C /tmp/family/tinyqueue-redis commit -am "docs: add related projects section"
+git -C /tmp/family/tinyqueue-redis add README.md
+git -C /tmp/family/tinyqueue-redis commit -m "docs: add related projects section"
 git -C /tmp/family/tinyqueue-redis push -u origin docs/related-projects
 gh pr create --repo acme-labs/tinyqueue-redis --head docs/related-projects \
   --title "docs: add related projects section" \

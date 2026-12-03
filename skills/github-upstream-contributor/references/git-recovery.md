@@ -12,11 +12,13 @@ Run a history-rewriting command (`reset`, `rebase`, `amend`, `filter-repo`) only
 
 ## Committed on main instead of a feature branch
 
+`origin/HEAD` stands for the remote's default branch (`main`, `master`, or `trunk`). If it is missing, run `git remote set-head origin --auto` once.
+
 When local commits were made on `main` and have not been pushed:
 
 ```bash
 git branch <feature-branch>          # keep the commits on the new branch
-git reset --keep origin/main         # move local main back without clobbering uncommitted edits
+git reset --keep origin/HEAD         # move the local default branch back without clobbering uncommitted edits
 git switch <feature-branch>
 ```
 
@@ -35,7 +37,7 @@ git log origin/HEAD..HEAD --format='%h %an <%ae>%n%B'
   ```
 - **Several unpushed commits on the current branch,** all authored by the user (check the log above first; `--reset-author` would claim anyone else's commits):
   ```bash
-  git rebase origin/main --exec 'git commit --amend --reset-author --no-edit'
+  git rebase origin/HEAD --exec 'git commit --amend --reset-author --no-edit'
   ```
 
 ## Syncing a stale fork branch with upstream
@@ -44,7 +46,7 @@ Check whether the upstream project prefers merge commits or rebases in `CONTRIBU
 
 ```bash
 git fetch origin
-git rebase origin/main
+git rebase origin/HEAD
 ```
 
 If a rebase hits repeated conflicts and the user wants to abort cleanly:

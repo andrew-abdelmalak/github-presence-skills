@@ -17,7 +17,7 @@ jobs:
     permissions:
       security-events: write   # upload results to code scanning
       id-token: write          # required by publish_results
-      # In a private repository, also add:
+      # Private repositories need GitHub Advanced Security for this action, and also:
       # contents: read
       # actions: read
     steps:

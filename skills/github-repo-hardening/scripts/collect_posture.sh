@@ -96,7 +96,12 @@ printf '"dependabot_config":%s,' "$dependabot_config"
 printf '"private_vulnerability_reporting":%s,' "$(fetch gh api "repos/${repo}/private-vulnerability-reporting" --jq .enabled)"
 printf '"codeql_default_setup":%s,' "$(fetch gh api "repos/${repo}/code-scanning/default-setup" --jq '.state | @json')"
 printf '"workflows":%s,' "$workflows"
-scorecard=$(fetch curl -sf --max-time 20 "https://api.scorecard.dev/projects/github.com/${repo}")
+# Scorecard has no public results for private repositories; skip the call so the name is not sent.
+if [[ "$(gh api "repos/${repo}" --jq .private 2>/dev/null)" == "true" ]]; then
+  scorecard=null
+else
+  scorecard=$(fetch curl -sf --max-time 20 "https://api.scorecard.dev/projects/github.com/${repo}")
+fi
 # The full Scorecard response is about 8 KB of check details; keep only the scores when jq is present.
 if [[ "$scorecard" != "null" ]] && command -v jq >/dev/null 2>&1; then
   scorecard=$(printf '%s' "$scorecard" | jq -c '{date, score, checks: [.checks[] | {name, score}]}' 2>/dev/null || printf '%s' "$scorecard")

@@ -140,7 +140,7 @@ SECURITY.md links to private reporting, so enable it before you merge.
 
 **Input**
 
-> I have 14 repos and none of them have a code of conduct or security policy. Fix all of them at once.
+> I have 14 repos and none of them have a code of conduct or security policy. Fix all of them at once. Only the latest release of each gets security fixes.
 
 **Output**
 
