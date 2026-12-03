@@ -9,7 +9,7 @@ Warnings (exit 0): images without alt text, fences without a language,
                    hype words from references/writing-style.md, TODO markers,
                    badges for CI services with no matching config, length.
 
-Usage: lint_readme.py README.md [--repo-root DIR] [--json]
+Usage: lint_readme.py README.md [--repo-root DIR] [--readme-dir DIR] [--json]
        lint_readme.py --self-test
 """
 
@@ -190,21 +190,24 @@ def main(argv: list[str]) -> int:
     if "--self-test" in argv:
         self_test()
         return 0
-    value_of = {i + 1 for i, a in enumerate(argv) if a == "--repo-root"}
+    value_of = {i + 1 for i, a in enumerate(argv) if a in ("--repo-root", "--readme-dir")}
     if any(i >= len(argv) or argv[i].startswith("--") for i in value_of):
-        print("--repo-root needs a directory", file=sys.stderr)
+        print("--repo-root and --readme-dir need a directory", file=sys.stderr)
         return 2
     args = [a for i, a in enumerate(argv) if not a.startswith("--") and i not in value_of]
     if not args:
         print(__doc__.strip().splitlines()[-2].strip(), file=sys.stderr)
         return 2
     readme = Path(args[0])
-    root = (
-        Path(argv[argv.index("--repo-root") + 1])
-        if "--repo-root" in argv
-        else readme.parent
+    if "--repo-root" in argv:
+        root = Path(argv[argv.index("--repo-root") + 1])
+    else:
+        # Default to the enclosing git repository, so "/LICENSE" resolves from .github/README.md.
+        root = next((d for d in [readme.resolve().parent, *readme.resolve().parents] if (d / ".git").exists()), readme.parent)
+    readme_dir = (
+        root / argv[argv.index("--readme-dir") + 1] if "--readme-dir" in argv else readme.parent
     )
-    errors, warnings = lint(readme.read_text(encoding="utf-8"), root, readme.parent)
+    errors, warnings = lint(readme.read_text(encoding="utf-8"), root, readme_dir)
     if "--json" in argv:
         print(json.dumps({"errors": errors, "warnings": warnings}, indent=2))
     else:

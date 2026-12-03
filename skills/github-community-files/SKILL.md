@@ -21,7 +21,7 @@ Write the files that tell people how to use, contribute to, report problems in, 
 
 ## Output
 
-- Each file written to the location in [github-facts.md](references/shared/github-facts.md#community-health-files): `.github/` by default for this skill, except LICENSE and CITATION.cff, which go at the root.
+- Each file written to the location in [github-facts.md](references/shared/github-facts.md#community-health-files): `.github/` by default for this skill, except LICENSE and CITATION.cff, which go at the root. In `--account-defaults` mode, files go at the root of the `OWNER/.github` repository.
 - A summary table with file, location, and source of the key facts.
 - Placeholders, and any settings changes (enable private vulnerability reporting, create missing labels) as commands awaiting approval.
 

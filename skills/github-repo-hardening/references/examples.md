@@ -14,10 +14,11 @@ Fictional repository `acme-labs/tinyqueue`: public, one maintainer, CI workflow 
            "security_and_analysis": {"secret_scanning": {"status": "enabled"},
                                      "secret_scanning_push_protection": {"status": "disabled"}}},
   "rulesets": [],
+  "branch_protected": false,
   "classic_protection": null,
   "dependabot_alerts": true,
   "dependabot_security_updates": false,
-  "dependabot_config": null,
+  "dependabot_config": false,
   "private_vulnerability_reporting": false,
   "codeql_default_setup": "not-configured",
   "workflows": [{"file": "tests.yml", "unpinned_uses": 2, "top_level_permissions": false, "pull_request_target": false}],
@@ -32,7 +33,7 @@ Fictional repository `acme-labs/tinyqueue`: public, one maintainer, CI workflow 
 
 | # | Control | Status | Evidence |
 |---|---|---|---|
-| 1 | Default-branch ruleset | Missing | no rulesets, no classic protection |
+| 1 | Default-branch ruleset | Missing | `rulesets: []`, `branch_protected: false` |
 | 2 | Secret scanning | Active | `security_and_analysis.secret_scanning` |
 | 2 | Push protection | Missing | `secret_scanning_push_protection: disabled` |
 | 3 | Dependabot alerts | Active | `vulnerability-alerts` 204 |

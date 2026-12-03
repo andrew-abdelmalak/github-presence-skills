@@ -69,9 +69,11 @@ printf '"repo":%s,' "$info"
 printf '"rulesets":%s,' "$(fetch gh api "repos/${repo}/rulesets" --jq '[.[] | {name, target, enforcement}]')"
 if [[ -n "$branch" ]]; then
   printf '"rules_on_default_branch":%s,' "$(fetch gh api "repos/${repo}/rules/branches/${branch}" --jq '[.[].type] | unique')"
+  # .protected is true for classic protection or rulesets, false when neither applies; readable by anyone.
+  printf '"branch_protected":%s,' "$(fetch gh api "repos/${repo}/branches/${branch}" --jq .protected)"
   printf '"classic_protection":%s,' "$(fetch gh api "repos/${repo}/branches/${branch}/protection" --jq '{enforce_admins: .enforce_admins.enabled, reviews: (.required_pull_request_reviews != null), checks: (.required_status_checks != null)}')"
 else
-  printf '"rules_on_default_branch":null,"classic_protection":null,'
+  printf '"rules_on_default_branch":null,"branch_protected":null,"classic_protection":null,'
 fi
 printf '"dependabot_alerts":%s,' "$(status_204 vulnerability-alerts)"
 printf '"dependabot_security_updates":%s,' "$(fetch gh api "repos/${repo}/automated-security-fixes" --jq .enabled)"

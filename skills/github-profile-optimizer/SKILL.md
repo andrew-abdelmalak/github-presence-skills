@@ -99,7 +99,7 @@ Input:
 Output (abridged):
 
 ```markdown
-**Scorecard:** 5 of 11 pass. Biggest gaps: no profile README, pins show 2 forks and a course exercise, and your commits since March are not on the graph.
+**Scorecard:** 3 of 9 applicable checks pass. Biggest gaps: no profile README, pins show 2 forks and a course exercise, and your commits since March are not on the graph.
 
 **Bio**
 Current: "Developer"

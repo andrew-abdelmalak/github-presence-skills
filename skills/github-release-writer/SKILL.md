@@ -55,8 +55,8 @@ The previous release is the newest tag that has a published release. If tags exi
 **2. Collect changes.**
 
 ```bash
-git log PREV_TAG..HEAD --no-merges --format='%h%x09%s%x09%an'
-gh pr list --state merged --base DEFAULT_BRANCH --search "merged:>=PREV_TAG_DATE" \
+git log PREV_TAG..END --no-merges   # END is HEAD, or the tag itself when backfilling notes for an existing tag --format='%h%x09%s%x09%an'
+gh pr list --state merged --base DEFAULT_BRANCH --search "merged:PREV_TAG_DATE..END_DATE" \
   --json number,title,labels,author,body --limit 200
 ```
 
@@ -77,10 +77,10 @@ gh api -X POST repos/OWNER/REPO/releases/generate-notes -f tag_name=NEW_TAG -f p
 **7. Publish or hand off.** In `publish` mode, show the commands and wait for an explicit yes:
 
 ```bash
-gh release create vX.Y.Z --target FULL_SHA --title "vX.Y.Z" --notes-file RELEASE_NOTES.md --draft
+gh release create vX.Y.Z --target FULL_SHA --title "vX.Y.Z" --notes-file /ABSOLUTE/PATH/RELEASE_NOTES.md --draft
 ```
 
-Before showing the command, write the approved notes to `RELEASE_NOTES.md` outside the repository (for example in a temporary folder), and use the full SHA of the reviewed commit (`git rev-parse HEAD`, after confirming it is pushed with `git branch -r --contains HEAD`) so a branch that moved since the review is not released. Recommend `--draft` first, so the user can review the release on GitHub and publish it there. Use `--verify-tag` instead of `--target` when the tag already exists. Use `--prerelease` for versions with a pre-release suffix.
+Before showing the command, write the approved notes to a `RELEASE_NOTES.md` outside the repository (for example in a temporary folder) and pass its absolute path, and use the full SHA of the reviewed commit (`git rev-parse HEAD`, after confirming it is pushed with `git branch -r --contains HEAD`) so a branch that moved since the review is not released. Recommend `--draft` first, so the user can review the release on GitHub and publish it there. Use `--verify-tag` instead of `--target` when the tag already exists. Use `--prerelease` for versions with a pre-release suffix.
 
 **Setup mode.** Write `.github/release.yml` from [templates/release.yml](templates/release.yml), mapping its categories to labels that exist (`gh label list`). Decide the commit convention with the user using [references/changelog-format.md](references/changelog-format.md#automation-options). Name the tools, but do not install them.
 

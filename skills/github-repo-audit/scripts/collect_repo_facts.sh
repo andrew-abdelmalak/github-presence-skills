@@ -53,9 +53,9 @@ printf '"repo":%s,' "$(fetch gh repo view "$repo" --json "$fields")"
 printf '"community":%s,' "$(fetch gh api "repos/${repo}/community/profile" \
   --jq '{health_percentage, files: (.files | with_entries(.value |= (. != null)))}')"
 printf '"private_vulnerability_reporting":%s,' "$(fetch gh api "repos/${repo}/private-vulnerability-reporting")"
-printf '"releases":%s,' "$(fetch gh api "repos/${repo}/releases?per_page=10" \
+printf '"releases":%s,' "$(fetch gh api "repos/${repo}/releases?per_page=100" \
   --jq '[.[] | {tag_name, name, draft, prerelease, published_at, body_chars: (.body // "" | length)}]')"
-printf '"tags":%s,' "$(fetch gh api "repos/${repo}/tags?per_page=20" --jq '[.[].name]')"
+printf '"tags":%s,' "$(fetch gh api "repos/${repo}/tags?per_page=100" --jq '[.[].name]')"
 printf '"workflows":%s,' "$(fetch gh api "repos/${repo}/actions/workflows" \
   --jq '[.workflows[] | {name, path, state}]')"
 printf '"root_files":%s,' "$(fetch gh api "repos/${repo}/contents/" --jq '[.[] | {name, type, size}]')"

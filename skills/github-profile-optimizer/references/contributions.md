@@ -47,7 +47,7 @@ For a commit already on GitHub, adding `.patch` to the commit URL shows the auth
 | Cause | Fix | Kind |
 |---|---|---|
 | A real email not on the account | **Settings → Emails → Add email address**, then verify it. GitHub rebuilds the graph, including past commits, within about 24 hours. | The user does it in the UI |
-| A generic email in local config | `git config --global user.email "ID+USERNAME@users.noreply.github.com"` | Persistent config change: show it and wait for a yes |
+| A generic email in local config | `git config --global user.email "ID+USERNAME@users.noreply.github.com"`. A repository-level setting overrides it: check `git config --show-origin user.email` in each affected repository, and remove or fix the local value with `git config --unset user.email` there | Persistent config change: show it and wait for a yes |
 | Generic-email commits already pushed | They stay uncounted. Rewriting published history to change authors is disruptive and rarely worth it. Say so plainly. | None recommended |
 | Work in a fork | Open a pull request upstream (see `github-upstream-contributor`) | |
 | Work on unmerged branches | Merge it through a pull request, if it is ready | |

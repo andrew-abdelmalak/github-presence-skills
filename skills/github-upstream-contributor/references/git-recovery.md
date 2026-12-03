@@ -55,7 +55,7 @@ git rebase --abort
 
 ## Recovering a lost commit or reset branch
 
-Git retains unreachable commits locally until garbage collection runs (default 90 days):
+Git keeps reflog entries for commits no longer on any branch for 30 days by default (`gc.reflogExpireUnreachable`), so recover soon:
 
 ```bash
 git reflog -n 20

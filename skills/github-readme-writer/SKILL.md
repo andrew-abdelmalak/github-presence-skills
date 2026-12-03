@@ -58,10 +58,10 @@ Run `git remote get-url origin` for the owner and name. Run `gh repo view --json
 
 **5. Draft** from [templates/README.template.md](templates/README.template.md). Follow [writing-style.md](references/shared/writing-style.md) and [badges.md](references/shared/badges.md).
 
-**6. Verify.** First run the bundled linter, which catches mechanical problems (headings, fences, alt text, unfilled tokens, missing files, hype words):
+**6. Verify.** Save the draft to a scratch file outside the repository (the real file is written in step 8), then run the bundled linter on it, which catches mechanical problems (headings, fences, alt text, unfilled tokens, missing files, hype words). `--readme-dir` is the folder the README will live in (`.`, `.github`, or `docs`), so relative links are checked from there:
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/lint_readme.py" README.md --repo-root .
+python3 "${CLAUDE_SKILL_DIR}/scripts/lint_readme.py" /ABSOLUTE/PATH/README.draft.md --repo-root . --readme-dir .
 ```
 
 In agents without `CLAUDE_SKILL_DIR`, replace `${CLAUDE_SKILL_DIR}` with the full path to this skill's folder and keep the user's repository as the working directory.

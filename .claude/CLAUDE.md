@@ -41,7 +41,7 @@ Renaming a skill breaks users' habits and their eval filters. If you must rename
 
 - `version` in `.claude-plugin/plugin.json`, in the `marketplace.json` entry, in `.antigravity-plugin/plugin.json`, and in `.codex-plugin/plugin.json` must match, and the three `plugin.json` files and the Codex marketplace entry in `.agents/plugins/marketplace.json` share one `name`. `check_skills.py` enforces this.
 - Follow SemVer. Removing or renaming a skill, or changing its approval behavior, is a breaking change.
-- Release with the package's own `github-release-writer` skill: update CHANGELOG.md, then `gh release create vX.Y.Z --draft`.
+- Release with the package's own `github-release-writer` skill: update CHANGELOG.md, merge it, then `gh release create vX.Y.Z --target FULL_SHA --notes-file /ABSOLUTE/PATH/notes.md --draft`.
 
 ## Before every push
 

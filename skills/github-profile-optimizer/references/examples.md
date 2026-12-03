@@ -28,7 +28,7 @@ Both accounts are fictional: the user `dmitri-v` and the organization `acme-labs
 **Output**
 
 ````markdown
-**Scorecard (goal: job-search):** 5 of 11 pass.
+**Scorecard (goal: job-search):** 3 of 9 applicable checks pass.
 | ID | Check | Verdict |
 |---|---|---|
 | P1 | Profile README | Fix: repository `dmitri-v/dmitri-v` does not exist |
@@ -38,7 +38,8 @@ Both accounts are fictional: the user `dmitri-v` and the organization `acme-labs
 | P9 | Pins chosen | Fix: automatic "Popular repositories" show a fork and a course exercise |
 | P10 | Pins ready | Fix: `qrate` has no README and no license |
 | P11 | Graph reflects work | Fix: 212 commits since March use an email that is not on your account |
-| P2, P3, P4, P6, P12, P13 | | Pass or user's choice |
+| P2, P3, P4 | Profile README content | N/A until the profile README exists |
+| P6, P12, P13 | | Pass or user's choice |
 
 **Bio** (113 characters)
 Current: "Developer"

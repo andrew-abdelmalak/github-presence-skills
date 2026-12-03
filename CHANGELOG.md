@@ -17,6 +17,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `github-community-files`: the code of conduct is written to `.github/`, and account-wide defaults no longer link to one repository's advisory form.
 - `github-upstream-contributor`: the author-reset rebase applies only when every commit in the range is the user's.
 - Shared rules: pinned items are readable through `gh`, so they are no longer listed as UI-only.
+- `github-repo-audit`: D1 compares up to 100 tags and releases and confirms a suspect tag before calling it **Fix** (a repository with more than 10 releases got a false Fix). G1 searches with `git grep -l`, so secret values never print.
+- `github-release-writer`: backfilled notes stop at the target tag; the example lands the changelog by pull request first, then shows the release command with the merge commit's SHA and an absolute notes path.
+- `github-readme-writer`: the linter runs on a scratch draft with `--readme-dir`, and its repository root defaults to the enclosing git repository.
+- `github-repo-hardening`: the posture script adds `branch_protected`, because `classic_protection` is `null` for unprotected branches too; the example JSON matches the script.
+- `github-community-files`: the issue config template keeps blank issues on and marks the Discussions link as conditional; defaults name where files go in `OWNER/.github`; the code of conduct command creates `.github/` first.
+- `github-discoverability`: `gh repo rename` passes `--yes`, so it runs non-interactively after the user's approval.
+- `github-profile-optimizer`: a repository-level `user.email` overriding the global fix is checked; the example scorecard marks README checks N/A when no profile README exists.
+- `github-upstream-contributor`: unreachable reflog entries expire after 30 days, not 90.
+- Maintainer rules: the release command targets a SHA and uses a notes file.
 
 ## [0.5.1] - 2026-12-03
 
