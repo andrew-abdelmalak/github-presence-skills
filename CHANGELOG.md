@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `github-repo-hardening`: rulesets are created `active`; `evaluate` mode is offered only on GitHub Enterprise Cloud, as its own approved command. Plan limits now cover the Scorecard action, which needs GitHub Advanced Security on private repositories.
+- `github-repo-hardening`: rulesets are created `active`; `evaluate` mode is offered only on GitHub Enterprise Cloud, as its own approved command. Plan limits now cover the Scorecard action, which needs GitHub Advanced Security on private repositories, publishes no badge there, and sets `publish_results: false`. `github-community-files` also looks for existing default issue forms and `FUNDING.yml` in the `.github` repository's own `.github/` folder.
 - `github-community-files`: supported versions in SECURITY.md stay a `TODO` until the user states them. The issue config template keeps blank issues on, and its Discussions link is conditional.
 - `github-release-writer`: the publish command targets the reviewed commit's full SHA and reads notes from an absolute path outside the repository; backfilled releases use `--latest=false`.
 
