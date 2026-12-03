@@ -85,6 +85,15 @@ def lint(
         for n, line in prose
         if (m := HEADING.match(line))
     ]
+    # Also count an underlined title (a line of ===) and an HTML <h1> as the H1.
+    prose_text = dict(prose)
+    for n, line in prose:
+        prev = prose_text.get(n - 1, "")
+        if re.match(r"^\s*=+\s*$", line) and prev.strip() and not prev.lstrip().startswith("#"):
+            headings.append((n - 1, 1, prev.strip()))
+        elif re.match(r"^\s*<h1\b", line, re.IGNORECASE):
+            headings.append((n, 1, line.strip()))
+    headings.sort()
     h1s = [h for h in headings if h[1] == 1]
     if not h1s:
         errors.append("no H1: start with '# ProjectName'")
@@ -104,12 +113,13 @@ def lint(
             f"{top_badges} badges near the top: keep six or fewer real ones"
         )
 
+    # Template tokens are checked everywhere: code blocks, fence info, and inline code.
+    for n, line in enumerate(lines, 1):
+        if t := TOKEN.search(line):
+            errors.append(f"line {n}: unfilled template token {t.group(0)}")
+
     for n, line in prose:
         clean = re.sub(r"`[^`]*`", "", line)
-        if TOKEN.search(clean):
-            errors.append(
-                f"line {n}: unfilled template token {TOKEN.search(clean).group(0)}"
-            )
         if TODO.search(clean):
             warnings.append(
                 f"line {n}: {TODO.search(clean).group(1)} marker left in the README"
@@ -176,6 +186,10 @@ def self_test() -> None:
         (repo / "logo.png").write_text("x")
         links = "# T\n\nOne line.\n\n[a](/docs/guide.md) [b](my%20file.md) ![c](logo.png?raw=true)\n"
         assert lint(links, repo, repo) == ([], []), lint(links, repo, repo)
+        token = "# T\n\nOne line.\n\n```{{SHELL_LANGUAGE}}\n{{INSTALL_COMMAND}}\n```\n\nSet `{{OPTION}}`.\n"
+        assert len(lint(token, None)[0]) == 3, lint(token, None)
+        for title in ("Name\n====\n\nOne line.\n", '<h1 align="center">Name</h1>\n\nOne line.\n'):
+            assert lint(title, None)[0] == [], (title, lint(title, None))
         badge = "# T\n\nOne line.\n\n[![License](https://img.shields.io/x)](NOPE)\n"
         assert any("NOPE" in e for e in lint(badge, repo, repo)[0]), lint(badge, repo, repo)
         nested = "# T\n\nOne line.\n\n[a](guide.md)\n"

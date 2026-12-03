@@ -7,27 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `github-readme-writer`: a `review` mode that reports findings and writes nothing. `lint_readme.py` gains `--readme-dir`, so a draft is checked as if it sat in `.github/` or `docs/`.
+- `github-repo-audit` and `github-repo-hardening`: the collectors report `branch_protected`, which covers classic branch protection that the rules endpoint does not show.
+
+### Changed
+
+- `github-repo-hardening`: rulesets are created `active`; `evaluate` mode is offered only on GitHub Enterprise Cloud, as its own approved command. Plan limits now cover the Scorecard action, which needs GitHub Advanced Security on private repositories.
+- `github-community-files`: supported versions in SECURITY.md stay a `TODO` until the user states them. The issue config template keeps blank issues on, and its Discussions link is conditional.
+- `github-release-writer`: the publish command targets the reviewed commit's full SHA and reads notes from an absolute path outside the repository; backfilled releases use `--latest=false`.
+
 ### Fixed
 
-- `github-repo-audit`: E3 no longer reports **Fix** for a branch with classic protection; the collector adds `branch_protected`, because the rules endpoint shows rulesets only.
-- `github-repo-hardening`: rulesets are created `active`, and `evaluate` mode is offered only on GitHub Enterprise Cloud as its own approved command. The posture script reports a missing Dependabot file as `false` instead of unknown, flags tag-pinned `docker://` actions, and marks unreadable workflows unknown. The example reports file changes as pending until their pull request merges. Private-repository plan limits name organization repositories only.
-- `github-readme-writer`: `lint_readme.py` resolves links from the README's own folder, treats a leading `/` as the repository root, decodes `%20`, ignores `?raw=true`, and runs on Python 3.9.
-- `github-release-writer`: the publish command targets the reviewed commit's full SHA and uses a notes file written outside the repository; the 1.x example no longer suggests v1.0.0 for a breaking change.
-- `github-profile-optimizer`: `PATCH user` is proposed only for the signed-in account; organizations use `PATCH orgs/ORG`.
-- `github-community-files`: the code of conduct is written to `.github/`, and account-wide defaults no longer link to one repository's advisory form.
-- `github-upstream-contributor`: the author-reset rebase applies only when every commit in the range is the user's.
-- Shared rules: pinned items are readable through `gh`, so they are no longer listed as UI-only.
-- `github-repo-audit`: D1 compares up to 100 tags and releases and confirms a suspect tag before calling it **Fix** (a repository with more than 10 releases got a false Fix). G1 searches with `git grep -l`, so secret values never print.
-- `github-release-writer`: backfilled notes stop at the target tag; the example lands the changelog by pull request first, then shows the release command with the merge commit's SHA and an absolute notes path.
-- `github-readme-writer`: the linter runs on a scratch draft with `--readme-dir`, and its repository root defaults to the enclosing git repository.
-- `github-repo-hardening`: the posture script adds `branch_protected`, because `classic_protection` is `null` for unprotected branches too; the example JSON matches the script.
-- `github-community-files`: the issue config template keeps blank issues on and marks the Discussions link as conditional; defaults name where files go in `OWNER/.github`; the code of conduct command creates `.github/` first.
-- `github-discoverability`: `gh repo rename` passes `--yes`, so it runs non-interactively after the user's approval.
-- `github-profile-optimizer`: a repository-level `user.email` overriding the global fix is checked; the example scorecard marks README checks N/A when no profile README exists.
-- `github-upstream-contributor`: unreachable reflog entries expire after 30 days, not 90.
-- Maintainer rules: the release command targets a SHA and uses a notes file.
-- Round 3: `github-repo-audit` G1 passes patterns with `-e` (a pattern starting with dashes was read as an option, so the private-key search never ran); the collector reports a missing `.github/` or `ISSUE_TEMPLATE/` as `[]`, not unknown; D1 and D4 ignore draft releases. `github-community-files` puts default issue forms and `FUNDING.yml` in the `.github` repository's own `.github/` folder, as GitHub requires, and leaves supported versions as a `TODO` unless stated. `github-release-writer` keeps `--format` before the comment in its `git log` command. `lint_readme.py` checks the target of linked badges. `github-profile-optimizer` creates the profile repository only for the signed-in account, shows the push for approval, and reads organization profiles from `ORG/.github`. `github-readme-writer` gains a `review` mode that writes nothing, and its example no longer shows an unsupported command. `github-repo-family` finds existing markers anywhere in the README and shows every repository's commands. Scratch files (`ruleset.json`, pull request and comment bodies) live outside the repository.
-- Round 4: supported versions in SECURITY.md stay a `TODO` until the user states them, in the file guide and template too. The Scorecard step and plan table say private repositories need GitHub Advanced Security, and the posture script no longer sends private repository names to the Scorecard API. Table commands note that `\|` is typed as `|`. `github-readme-writer` `review` mode has its own path through the workflow and writes nothing. `github-repo-family` stages `README.md` explicitly, so a new README is committed. `github-release-writer` excludes draft releases when it finds the previous release. Git recovery uses `origin/HEAD`, so it works for `master` and `trunk` too. `github-repo-family` sends a member with no README to `github-readme-writer` first.
+- `github-repo-audit`: no false **Fix** for classic branch protection (E3), for repositories with more than 10 releases or with draft releases (D1, D4), or for a missing `.github/` folder, which now reads as absent instead of unknown. The pre-public secret search prints file names only and passes patterns with `-e`, so the private-key pattern runs.
+- `github-repo-hardening`: the posture script reports a missing Dependabot file as `false`, flags tag-pinned `docker://` actions, marks unreadable workflows unknown, and queries the Scorecard API only for confirmed public repositories. The example no longer claims file changes are active before their pull request merges, and private-repository plan limits name organization repositories only.
+- `github-readme-writer`: `lint_readme.py` resolves links from the README's folder and `/` links from the repository root, decodes `%20`, ignores `?raw=true`, checks the target of linked badges, finds unfilled tokens inside code blocks, accepts underlined and HTML titles as the H1, and runs on Python 3.9. The example no longer shows an unsupported command.
+- `github-release-writer`: draft releases no longer set the previous release; backfilled notes stop at the target tag; the `git log` format flag is no longer swallowed by a comment; the example lands the changelog by pull request before releasing; a breaking change at 0.x no longer suggests v1.0.0.
+- `github-community-files`: account-wide defaults put issue forms and `FUNDING.yml` in the `.github` repository's own `.github/` folder, as GitHub requires, and no longer link to one repository's advisory form. The code of conduct command creates `.github/` first.
+- `github-profile-optimizer`: profile writes (`PATCH user`, `gh repo create`) are proposed only for the signed-in account; organization profiles are read from `ORG/.github`; a repository-level `user.email` that overrides the global fix is checked; the example sets the noreply email before committing and shows the push for approval.
+- `github-upstream-contributor`: `gh repo fork` runs inside the clone so the `fork` remote exists; Git recovery uses `origin/HEAD`, resets authorship only for the user's own commits, and states the 30-day reflog window; the AI-policy search works with BSD `grep`; draft bodies live outside the clone.
+- `github-repo-family`: existing markers are found anywhere in the README, new READMEs are staged explicitly, members without a README go to `github-readme-writer` first, and every repository's commands are shown for approval.
+- `github-discoverability`: `gh repo rename` passes `--yes`, so it runs after the user's approval without a second prompt.
+- Shared rules and maintainer docs: pinned items are readable through `gh`; the release step targets a SHA; table commands note that `\|` is typed as `|`.
 
 ## [0.5.1] - 2026-12-03
 

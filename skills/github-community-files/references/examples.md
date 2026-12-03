@@ -29,7 +29,7 @@ Fictional repository: `acme-labs/tinyqueue`, a Python library.
 
 **The one question asked**
 
-> Two things I can't detect. (1) Which versions get security fixes? Default: "only the latest release". (2) Should reports go only through GitHub's private reporting, or also to an email address? I'd enable private reporting either way.
+> Two things I can't detect. (1) Which versions get security fixes? Common option: "only the latest release". (2) Should reports go only through GitHub's private reporting, or also to an email address? I'd enable private reporting either way.
 
 User answer: "Latest only. Also security@acme-labs.example. We reply within a week."
 

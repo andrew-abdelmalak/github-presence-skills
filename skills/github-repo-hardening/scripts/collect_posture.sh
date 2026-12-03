@@ -97,10 +97,11 @@ printf '"private_vulnerability_reporting":%s,' "$(fetch gh api "repos/${repo}/pr
 printf '"codeql_default_setup":%s,' "$(fetch gh api "repos/${repo}/code-scanning/default-setup" --jq '.state | @json')"
 printf '"workflows":%s,' "$workflows"
 # Scorecard has no public results for private repositories; skip the call so the name is not sent.
-if [[ "$(gh api "repos/${repo}" --jq .private 2>/dev/null)" == "true" ]]; then
-  scorecard=null
-else
+# Fail closed: query only when the repository is confirmed public.
+if [[ "$(gh api "repos/${repo}" --jq .private 2>/dev/null)" == "false" ]]; then
   scorecard=$(fetch curl -sf --max-time 20 "https://api.scorecard.dev/projects/github.com/${repo}")
+else
+  scorecard=null
 fi
 # The full Scorecard response is about 8 KB of check details; keep only the scores when jq is present.
 if [[ "$scorecard" != "null" ]] && command -v jq >/dev/null 2>&1; then

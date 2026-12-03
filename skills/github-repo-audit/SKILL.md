@@ -77,7 +77,7 @@ Shared rules: [operating-rules.md](references/shared/operating-rules.md). Additi
 
 ## Example
 
-Input: `/github-repo-audit acme-labs/tinyqueue`
+Input: `/github-repo-audit acme-labs/tinyqueue`, goal: a library for other developers (so B3, B4, and D1 are raised to Critical)
 
 Output (abridged):
 

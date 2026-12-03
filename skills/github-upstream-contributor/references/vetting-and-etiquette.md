@@ -31,7 +31,7 @@ Many projects now state a policy on AI-assisted contributions. Check before writ
 ```bash
 for f in CONTRIBUTING.md .github/CONTRIBUTING.md docs/CONTRIBUTING.md AI_POLICY.md README.md .github/pull_request_template.md; do
   gh api -H "Accept: application/vnd.github.raw+json" "repos/OWNER/REPO/contents/$f" 2>/dev/null \
-    | grep -n -i -E "\bAI\b|LLM|large language|copilot|chatgpt|claude|generated" && echo "  ^ in $f"
+    | grep -n -i -E "(^|[^[:alnum:]_])AI([^[:alnum:]_]|$)|LLM|large language|copilot|chatgpt|claude|generated" && echo "  ^ in $f"
 done
 ```
 
