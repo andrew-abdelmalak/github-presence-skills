@@ -73,7 +73,9 @@ gh api -X GET search/repositories -f q="topic:CANDIDATE" --jq .total_count
 gh repo edit OWNER/REPO --description "..." --homepage "..." --add-topic a,b,c --remove-topic x,y
 ```
 
-Run it only after an explicit yes. Then confirm by re-running the `gh repo view` command from step 1.
+A rename is a separate command, shown with its side effects and approved on its own: `gh repo rename NEW-NAME --repo OWNER/OLD-NAME --yes` (see [the topic guide](references/topics-and-description.md)).
+
+Run each command only after an explicit yes. Then confirm by re-running the `gh repo view` command from step 1.
 
 ## Hard rules
 

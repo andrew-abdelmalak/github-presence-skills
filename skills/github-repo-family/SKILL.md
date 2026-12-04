@@ -49,7 +49,7 @@ gh repo list OWNER --source --no-archived --limit 1000 --topic TOPIC \
 
 Or list without `--topic` and filter by name prefix. Show the selected list and confirm it before doing anything else.
 
-**2. Inventory each repository.** For each one: description, topics, license key, the first about 40 lines of the README (`gh api -H "Accept: application/vnd.github.raw+json" repos/OWNER/REPO/readme | head -40`), the badges present, whether the `related-projects` markers exist (search the whole README, for example `... /readme | grep -c 'related-projects:start'`, because the block sits near the end; a 404 means the member has no README, so hand it to `github-readme-writer` first), and which community files it has or inherits from `OWNER/.github`.
+**2. Inventory each repository.** For each one: description, topics, license key, the README's path (`gh api repos/OWNER/REPO/readme --jq .path`: root, `.github/`, or `docs/`), the first about 40 lines of the README (`gh api -H "Accept: application/vnd.github.raw+json" repos/OWNER/REPO/readme | head -40`), the badges present, whether the `related-projects` markers exist (search the whole README, for example `... /readme | grep -c 'related-projects:start'`, because the block sits near the end; a 404 means the member has no README, so hand it to `github-readme-writer` first), and which community files it has or inherits from `OWNER/.github`.
 
 **3. Build the consistency matrix.** Columns: description pattern, family topic, license, badge row, README sections (install, usage, contributing, license), related block, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT. Mark each cell ✓, ✗, or the differing value.
 
@@ -78,8 +78,8 @@ Or list without `--topic` and filter by name prefix. Show the selected list and 
   ```bash
   gh repo clone OWNER/REPO /tmp/family/REPO -- --depth 1
   git -C /tmp/family/REPO switch -c docs/related-projects
-  # edit README.md
-  git -C /tmp/family/REPO add README.md
+  # edit README_PATH (from step 2: README.md, .github/README.md, or docs/README.md)
+  git -C /tmp/family/REPO add README_PATH
   git -C /tmp/family/REPO commit -m "docs: add related projects section"
   git -C /tmp/family/REPO push -u origin docs/related-projects
   gh pr create --repo OWNER/REPO --head docs/related-projects --title "docs: add related projects section" --body "Adds the shared related-projects block for the FAMILY family."

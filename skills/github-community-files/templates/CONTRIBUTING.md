@@ -20,7 +20,7 @@ Delete sections that do not apply and all instruction comments before writing.
 Requirements: {{RUNTIME_AND_TOOLS_WITH_VERSIONS}}
 
 ```bash
-# Fork the repository on GitHub first, or run: gh repo fork {{OWNER}}/{{REPO}} --clone
+# Fork the repository on GitHub first (or run: gh repo fork {{OWNER}}/{{REPO}}), then:
 git clone https://github.com/YOUR-USERNAME/{{REPO}}.git
 cd {{REPO}}
 git remote add upstream https://github.com/{{OWNER}}/{{REPO}}.git
