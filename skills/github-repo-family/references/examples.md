@@ -9,7 +9,7 @@ Fictional organization `acme-labs`.
 ## Step 1: select and confirm
 
 ```bash
-gh repo list acme-labs --source --no-archived --limit 200 \
+gh repo list acme-labs --source --no-archived --limit 1000 \
   --json name,description,repositoryTopics,licenseInfo,isPrivate --jq '.[] | select(.name | startswith("tinyqueue"))'
 ```
 

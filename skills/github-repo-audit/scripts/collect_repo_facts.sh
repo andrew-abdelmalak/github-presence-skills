@@ -8,8 +8,8 @@
 #          3 gh CLI missing or not signed in
 #          4 repository not found or not visible
 #
-# A null field means that call failed: not found, no permission (branch
-# rules need admin on some repos), or rate limited. Treat null as Unknown.
+# A null field means that call failed: not found, no permission, a
+# network error, or rate limited. Treat null as Unknown.
 set -uo pipefail
 
 repo="${1:-}"

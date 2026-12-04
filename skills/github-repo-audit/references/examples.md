@@ -74,7 +74,7 @@ Omitted from this table for brevity: C7 (Fix, Nice: no SUPPORT.md); C8, C10, D4 
 | Releases | D3 Version scheme | Pass | Tags follow SemVer |
 | Trust | E1 CI | Pass | `tests.yml` active |
 | Trust | E2 Dependency updates | Fix | No `dependabot.yml` or Renovate config |
-| Trust | E3 Branch rules | Unknown | Rules endpoint returned no data (needs admin) |
+| Trust | E3 Branch rules | Unknown | `branch_rules` and `branch_protected` are `null`: both calls failed (rate limited) |
 | Trust | E4 No tracked secrets | Pass | No matches in tracked files |
 | Trust | E6 Workflow safety | Fix | `tests.yml` pins `actions/checkout@v4` by tag and sets no `permissions` |
 | Trust | E7 Security features | Fix | Private vulnerability reporting is disabled |
