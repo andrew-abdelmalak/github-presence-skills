@@ -51,8 +51,10 @@ Bug reports, fixes, and documentation improvements are welcome. For new features
 Requirements: Python 3.10 or later, and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/acme-labs/tinyqueue.git
+# Fork the repository on GitHub first (or run: gh repo fork acme-labs/tinyqueue), then:
+git clone https://github.com/YOUR-USERNAME/tinyqueue.git
 cd tinyqueue
+git remote add upstream https://github.com/acme-labs/tinyqueue.git
 uv sync
 ```
 
@@ -78,7 +80,7 @@ This project uses [Conventional Commits](https://www.conventionalcommits.org/en/
 
 ## Open a pull request
 
-1. Push your branch and open a pull request against `main`.
+1. Push your branch to your fork and open a pull request against `main`.
 2. Fill in the pull request template, and link the issue it resolves (`Fixes #123`).
 3. A maintainer will review it. Expect questions; they are part of the process.
 

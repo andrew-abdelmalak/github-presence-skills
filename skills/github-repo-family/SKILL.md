@@ -95,7 +95,7 @@ Or list without `--topic` and filter by name prefix. Show the selected list and 
 Shared rules: [operating-rules.md](references/shared/operating-rules.md). Additional rules for this skill:
 
 - **Confirm the family list** before any change. A wrong selector multiplies every mistake.
-- **Edit only inside the markers** in READMEs. Content outside them belongs to each repository.
+- **Edit only inside the markers** in READMEs. Content outside them belongs to each repository. The one exception is a badge row the user approved in the family spec; show that edit in the pull request diff.
 - **Pull requests over direct pushes** for repositories with other maintainers or branch protection. Never push to a default branch the user did not explicitly approve.
 - **Private members:** do not link a private repository from a public README. Leave it out of the public block, and say so.
 

@@ -35,10 +35,15 @@ git log origin/HEAD..HEAD --format='%h %an <%ae>%n%B'
   git config user.email "ID+USERNAME@users.noreply.github.com"
   git commit --amend --reset-author --no-edit
   ```
-- **Several unpushed commits on the current branch,** all authored by the user (check the log above first; `--reset-author` would claim anyone else's commits):
+- **Several unpushed commits on the current branch,** all authored by the user (check the log above first; `--reset-author` would claim anyone else's commits). Set `user.email` first, as above, or `--reset-author` reapplies the wrong address:
   ```bash
   git rebase origin/HEAD --exec 'git commit --amend --reset-author --no-edit'
   ```
+- **Unwanted `Co-authored-by:` trailers** (for example from an AI tool): `--no-edit` keeps the message, so rewrite it. This drops every `Co-authored-by:` line, so re-add any human co-author by hand:
+  ```bash
+  git rebase origin/HEAD --exec 'git log -1 --format=%B | grep -vi "^Co-authored-by:" | git commit --amend --reset-author -F -'
+  ```
+- **DCO projects:** an old `Signed-off-by:` line no longer matches a reset author. Add `-s` to the amend so the new author signs off, and remove the stale line.
 
 ## Syncing a stale fork branch with upstream
 

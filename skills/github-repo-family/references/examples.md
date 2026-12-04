@@ -80,7 +80,7 @@ gh repo edit acme-labs/tinyqueue-examples --description "Runnable examples for t
 ```bash
 gh repo clone acme-labs/tinyqueue-redis /tmp/family/tinyqueue-redis -- --depth 1
 git -C /tmp/family/tinyqueue-redis switch -c docs/related-projects
-# insert the block into README.md
+# insert the block into README.md (for tinyqueue-dashboard, also replace the badge row with the agreed 3 badges)
 git -C /tmp/family/tinyqueue-redis add README.md
 git -C /tmp/family/tinyqueue-redis commit -m "docs: add related projects section"
 git -C /tmp/family/tinyqueue-redis push -u origin docs/related-projects
