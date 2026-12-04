@@ -88,10 +88,14 @@ Procedure:
 Use Contributor Covenant 3.0, the current version, unless the project already uses another code.
 
 ```bash
+set -o pipefail   # a failed fetch must not leave an empty file that looks like success
 gh api -H "Accept: application/vnd.github.raw+json" \
   "repos/EthicalSource/contributor_covenant/contents/content/version/3/0/code_of_conduct.md?ref=release" \
-  | awk 'BEGIN{n=0} /^\+\+\+$/{n++; next} n>=2' > /ABSOLUTE/SCRATCH/CODE_OF_CONDUCT.md
+  | awk 'BEGIN{n=0} /^\+\+\+$/{n++; next} n>=2' > /ABSOLUTE/SCRATCH/CODE_OF_CONDUCT.md \
+  && test -s /ABSOLUTE/SCRATCH/CODE_OF_CONDUCT.md
 ```
+
+If the command fails, use the fallback at the end of this section; never write a code of conduct from memory.
 
 If a code of conduct already exists, show the diff before replacing it. Then run `mkdir -p .github` and move the scratch file to `.github/CODE_OF_CONDUCT.md`.
 

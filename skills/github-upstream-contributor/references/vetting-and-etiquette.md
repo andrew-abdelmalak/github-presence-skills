@@ -35,7 +35,7 @@ for f in CONTRIBUTING.md .github/CONTRIBUTING.md docs/CONTRIBUTING.md AI_POLICY.
 done
 ```
 
-If the project uses several pull request templates, also list `gh api repos/OWNER/REPO/contents/.github/PULL_REQUEST_TEMPLATE --jq '.[].path'` and scan each file the same way.
+The scan only points at candidate lines, and it hides fetch errors. Read CONTRIBUTING and any AI policy file in full before deciding, and if one of them could not be fetched for a reason other than 404, treat the policy as unknown and ask the user. If the project uses several pull request templates, also list `gh api repos/OWNER/REPO/contents/.github/PULL_REQUEST_TEMPLATE --jq '.[].path'` and scan each file the same way.
 
 | Policy found | Action |
 |---|---|

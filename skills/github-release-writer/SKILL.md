@@ -55,7 +55,8 @@ The previous release is the newest tag that has a published release (drafts are 
 **2. Collect changes.**
 
 ```bash
-# END is HEAD, or the tag itself when backfilling notes for an existing tag
+# END is HEAD, or the tag itself when backfilling notes for an existing tag.
+# For a first release (no PREV_TAG), run git log END instead of PREV_TAG..END.
 git log PREV_TAG..END --no-merges --format='%h%x09%s%x09%an'
 gh pr list --state merged --base DEFAULT_BRANCH --search "merged:PREV_TAG_DATE..END_DATE" \
   --json number,title,labels,author,body --limit 200
@@ -81,7 +82,7 @@ gh api -X POST repos/OWNER/REPO/releases/generate-notes -f tag_name=NEW_TAG -f p
 gh release create vX.Y.Z --target FULL_SHA --title "vX.Y.Z" --notes-file /ABSOLUTE/PATH/RELEASE_NOTES.md --draft
 ```
 
-Before showing the command, write the approved notes to a `RELEASE_NOTES.md` outside the repository (for example in a temporary folder) and pass its absolute path, and use the full SHA of the reviewed commit (`git rev-parse HEAD`, after `git fetch` and confirming it is on the release branch with `git merge-base --is-ancestor HEAD origin/DEFAULT_BRANCH`, so unmerged feature-branch work is never released) so a branch that moved since the review is not released. Recommend `--draft` first, so the user can review the release on GitHub and publish it there. Use `--verify-tag` instead of `--target` when the tag already exists. Use `--prerelease` for versions with a pre-release suffix. When backfilling a release older than the current latest, add `--latest=false`, so the older version does not become **Latest** (GitHub marks a new release latest by default); tell the user to leave **Set as the latest release** unticked when publishing the draft.
+Before showing the command, write the approved notes to a `RELEASE_NOTES.md` outside the repository (for example in a temporary folder) and pass its absolute path, and use the full SHA of the reviewed commit (`git rev-parse HEAD`, after `git fetch` and confirming it is on the release branch with `git merge-base --is-ancestor HEAD origin/DEFAULT_BRANCH`, so unmerged feature-branch work is never released) so a branch that moved since the review is not released. Recommend `--draft` first, so the user can review the release on GitHub and publish it there. Use `--verify-tag` instead of `--target` when the tag already exists, and first confirm the tag's commit is on the release branch: `git merge-base --is-ancestor vX.Y.Z origin/DEFAULT_BRANCH`. Use `--prerelease` for versions with a pre-release suffix. When backfilling a release older than the current latest, add `--latest=false`, so the older version does not become **Latest** (GitHub marks a new release latest by default); tell the user to leave **Set as the latest release** unticked when publishing the draft.
 
 **Setup mode.** Write `.github/release.yml` from [templates/release.yml](templates/release.yml), mapping its categories to labels that exist (`gh label list`). Decide the commit convention with the user using [references/changelog-format.md](references/changelog-format.md#automation-options). Name the tools, but do not install them.
 
