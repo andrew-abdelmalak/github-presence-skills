@@ -165,4 +165,4 @@ Note how the skill handled facts:
 Write README.md and docs/api.md now?
 ```
 
-The skill then writes the files, after the user agrees, through Claude Code's normal permission prompt.
+The skill then writes the files, after the user agrees, through the agent's normal permission prompt.

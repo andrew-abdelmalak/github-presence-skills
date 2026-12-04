@@ -46,7 +46,8 @@ Profile progress:
 **1. Identify the account and goal.**
 
 ```bash
-gh api users/NAME --jq '{login, id, name, type, bio, company, blog, location, twitter_username, hireable, public_repos, created_at}'
+gh api users/NAME --jq '{login, id, name, type, bio, company, blog, location, email, twitter_username, hireable, public_repos, created_at}'
+gh api users/NAME/social_accounts
 ```
 
 If `type` is `Organization`, follow the organization path in [the checklist](references/profile-checklist.md#organization-profiles).
@@ -64,7 +65,8 @@ gh api graphql -f login=NAME -f query='query($login:String!){user(login:$login){
   pinnedItems(first:6,types:[REPOSITORY,GIST]){nodes{...on Repository{nameWithOwner description stargazerCount pushedAt}...on Gist{name description}}}
   pinnableItems(first:100,types:[REPOSITORY]){nodes{...on Repository{nameWithOwner description stargazerCount pushedAt isFork isArchived primaryLanguage{name} owner{login}}}}}}'
 # External merged contributions (excluding the user's own repositories)
-gh search prs --author NAME --merged --limit 100 --json repository,title,url -- -user:NAME
+# --visibility public: an authenticated search also returns private repositories, which must never appear on a public profile
+gh search prs --author NAME --merged --visibility public --limit 100 --json repository,title,url -- -user:NAME
 ```
 
 For an organization, replace `user(login:)` with `organization(login:)`. Organizations have `pinnedItems` and `pinnableItems` too. The avatar and the private-contributions setting are not visible through the API, and pinned items are visible only through `gh` GraphQL (not the connector or pasted text). Mark those checks **Check visually** and ask the user to confirm.
@@ -90,6 +92,7 @@ Shared rules: [operating-rules.md](references/shared/operating-rules.md). Additi
 
 - **Refuse fake activity:** backdated commits, commit or streak bots, star or follow exchanges. Explain the policy in one or two sentences ([github-facts.md](references/shared/github-facts.md#platform-policy)), then offer the honest fixes in [contributions.md](references/contributions.md).
 - **No invented claims:** employers, titles, years of experience, user counts, and "expert in" lists come only from the user or verifiable sources.
+- **Nothing private on a public profile:** never name a private repository, or cite its pull requests or issues, in a profile README or pin list.
 - **Personal data is the user's choice.** Location, email, pronouns, and hireable status are suggested, never set by default. Never guess pronouns.
 - **No third-party widgets by default.** Stats cards, visitor counters, and trophies are optional, and only the honest variants in [contributions.md](references/contributions.md#stats-cards) are offered.
 

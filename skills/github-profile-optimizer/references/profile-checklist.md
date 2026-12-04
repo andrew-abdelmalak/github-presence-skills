@@ -4,6 +4,7 @@
 
 - [Personal profile checks](#personal-profile-checks)
 - [Goal emphasis](#goal-emphasis)
+- [Profile README styles](#profile-readme-styles)
 - [Organization profiles](#organization-profiles)
 
 ## Personal profile checks
@@ -17,9 +18,9 @@
 | P5 | The bio states role and focus, specifically | `bio` field | Propose a new bio |
 | P6 | The display name is set | `name` field | Ask the user what name they want public |
 | P7 | The avatar is a real photo or a deliberate logo, not the default pattern | Check visually | The user uploads one in Settings |
-| P8 | Website or blog and contact links are set when the goal needs them | `blog`, `twitter_username`, social accounts (check visually) | Propose links the user owns |
+| P8 | Website or blog and contact links are set when the goal needs them | `blog`, `twitter_username`, `gh api users/NAME/social_accounts` | Propose links the user owns |
 | P9 | Six pins chosen deliberately, not the automatic "Popular repositories" | `pinnedItems` count and contents | [pinned-repos.md](pinned-repos.md) |
-| P10 | Each pinned repository has a description, a README, and a license | `gh repo view` on each pin | Route to `github-discoverability`, `github-readme-writer`, or `github-community-files` |
+| P10 | Each pinned repository has a description, a README, and a license | `gh repo view` and `gh api repos/OWNER/REPO/readme` on each pin | Route to `github-discoverability`, `github-readme-writer`, or `github-community-files` |
 | P11 | The contribution graph reflects real work | Compare local history with the graph ([contributions.md](contributions.md)) | Fix the email or branch causes |
 | P12 | Private contributions shown or hidden on purpose | Check visually (**Contribution settings** on the profile) | User's choice |
 | P13 | Hireable status and contact email match the goal | `hireable`, public email (check visually) | User's choice |

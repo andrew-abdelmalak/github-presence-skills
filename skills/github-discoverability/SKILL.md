@@ -45,14 +45,15 @@ Discoverability progress:
 gh repo view OWNER/REPO --json name,description,homepageUrl,repositoryTopics,usesCustomOpenGraphImage,openGraphImageUrl,primaryLanguage,isTemplate
 ```
 
-**2. Understand the project** from the README's first section, the manifest (`keywords`, `classifiers`, `categories`), the primary language, and the main dependencies. Write down 5 to 10 words a user would search for.
+**2. Understand the project** from the README's first section, the manifest (`keywords`, `classifiers`, `categories`), the primary language, and the main dependencies. Write down 5 to 10 words a user would search for. If `primaryLanguage` is not the project's main code language (a vendored `.cls` file or paper sources can make a MATLAB project show as TeX), check `gh api repos/OWNER/REPO/languages` and propose `.gitattributes` overrides such as `paper/** linguist-documentation` or `*.cls linguist-vendored`, so language filters and the repository card show the real language.
 
-**3. Write the description** with the formula in [references/topics-and-description.md](references/topics-and-description.md#description). Offer two variants at most. It should match the README's one-line description. If they differ, propose the same text for both.
+**3. Write the description** with the formula in [references/topics-and-description.md](references/topics-and-description.md#description). Offer two variants at most. It should match the README's one-line description. If they differ, propose the same text for both, and hand the README edit to `github-readme-writer`.
 
-**4. Choose topics.** Draft 10 to 20 candidates across the categories in [the topic guide](references/topics-and-description.md#topics). Check each one:
+**4. Choose topics.** Draft 10 to 20 candidates across the categories in [the topic guide](references/topics-and-description.md#topics), and include the current topics, so every `--remove-topic` is backed by counts. Check each one:
 
 ```bash
-gh api "search/topics?q=CANDIDATE" --jq '.items[0:3][] | {name, curated, featured}'
+# Full-text search: pick the item whose name equals the candidate, not just the first result
+gh api "search/topics?q=CANDIDATE" --jq '.items[] | select(.name == "CANDIDATE") | {name, curated, featured}'
 gh api -X GET search/repositories -f q="topic:CANDIDATE" --jq .total_count
 ```
 
@@ -65,7 +66,7 @@ gh api -X GET search/repositories -f q="topic:CANDIDATE" --jq .total_count
 - **Website:** set it to the docs site, the package registry page, or a live demo, in that order. Never the repository's own URL. If a GitHub Pages site exists or `github-readme-writer` recommended one, use its URL once it is deployed.
 - **Name:** suggest a rename only when the name is misleading or unsearchable, and the project is young. Always list the side effects in [github-facts.md](references/shared/github-facts.md#repository-metadata): Pages project URLs change, and `uses:` references to actions break.
 
-**6. Social preview.** Write the brief from [references/social-preview.md](references/social-preview.md). If the user wants a starter image, fill [templates/social-preview.svg](templates/social-preview.svg) with the real name, description, and colors. Write it to `/ABSOLUTE/SCRATCH/social-preview.svg`, outside the repository, and give the export command. Upload happens in the Settings UI, so say so.
+**6. Social preview.** If `usesCustomOpenGraphImage` is `false`, first look for an existing image in the repository (`docs/`, `.github/`, `assets/`, root). If one meets the specs, tell the user to upload it and skip the rest of this step. Otherwise write the brief from [references/social-preview.md](references/social-preview.md). If the user wants a starter image, fill [templates/social-preview.svg](templates/social-preview.svg) with the real name, description, and colors. Write it to `/ABSOLUTE/SCRATCH/social-preview.svg`, outside the repository, and give the export command. Upload happens in the Settings UI, so say so.
 
 **7. Present and apply.** Show the current and proposed table, then the single command:
 

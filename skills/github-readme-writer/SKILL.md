@@ -48,7 +48,7 @@ README progress:
 - **Code and tests:** `examples/`, test files
 - **Project files:** `.github/workflows/`, `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`
 
-Run `git remote get-url origin` for the owner and name. Run `gh repo view --json description,homepageUrl,repositoryTopics,latestRelease` if `gh` is available.
+Run `git remote get-url origin` for the owner and name. Run `gh repo view --json description,homepageUrl,repositoryTopics,latestRelease,isTemplate` if `gh` is available.
 
 **2. Classify** the project with [references/project-types.md](references/project-types.md). The type decides which sections appear and in what order.
 

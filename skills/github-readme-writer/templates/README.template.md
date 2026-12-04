@@ -8,7 +8,7 @@ README template for github-readme-writer.
 
 {{ONE_LINE_DESCRIPTION}}
 
-<!-- Badges: one row, real services only, at most six. See references/badges.md. -->
+<!-- Badges: one row, real services only, at most six. See references/shared/badges.md. -->
 {{BADGE_ROW}}
 
 <!-- Optional visual. Use only a file that exists in the repository or that the user provided. Alt text is required. -->

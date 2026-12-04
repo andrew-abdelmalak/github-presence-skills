@@ -4,7 +4,7 @@ Pins are the most-viewed part of a profile after the README. They should show th
 
 ## Candidate pool
 
-Take candidates from `pinnableItems` (see SKILL.md step 2). It includes the user's own repositories and repositories owned by others that they contributed to. Exclude:
+Take candidates from `pinnableItems` (see SKILL.md step 2). It includes the user's own repositories and repositories owned by others that they contributed to, where a contribution can be just an issue. Before recommending another owner's repository, confirm the user has merged pull requests or commits there (`gh search prs --author NAME --merged repo:OWNER/REPO`). Exclude:
 - Archived repositories, unless they are a notable finished project.
 - Forks with no commits of the user's own. Pin the upstream repository they contributed to instead, if it is pinnable.
 - Course exercises, tutorial clones, and empty or "hello world" repositories, unless the goal is `learning` and nothing better exists.
@@ -37,6 +37,7 @@ For every pick, run quick checks:
 
 ```bash
 gh repo view OWNER/REPO --json description,licenseInfo,repositoryTopics,pushedAt --jq '{description, license: .licenseInfo.key, topics: (.repositoryTopics|length), pushedAt}'
+gh api repos/OWNER/REPO/readme --jq .path   # a 404 means no README
 ```
 
 | Missing | Fix with |
