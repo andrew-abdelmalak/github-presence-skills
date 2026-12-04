@@ -18,7 +18,7 @@ Treat several related repositories (a core library and its plugins, a set of too
 
 - **Owner:** a user or organization.
 - **Family selector:** a topic (`--topic tinyqueue`), a name prefix (`tinyqueue-`), or an explicit list. Ask if it is not given. Never assume every repository of the owner is one family.
-- **Family name and tagline** (optional): otherwise proposed from the main repository.
+- **Family name and tagline** (optional): otherwise proposed from the main repository. A family is either a core repository with companions (`tinyqueue`, `tinyqueue-redis`) or a set of peers with no main repository (a portfolio of projects in one field). For peers, derive the name from the shared field and keep each description standalone, without `for/in [family]`.
 
 ## Output
 
@@ -49,7 +49,7 @@ gh repo list OWNER --source --no-archived --limit 1000 --topic TOPIC \
 
 Or list without `--topic` and filter by name prefix. Show the selected list and confirm it before doing anything else.
 
-**2. Inventory each repository.** For each one: description, topics, license key, the README's path (`gh api repos/OWNER/REPO/readme --jq .path`: root, `.github/`, or `docs/`), the first about 40 lines of the README (`gh api -H "Accept: application/vnd.github.raw+json" repos/OWNER/REPO/readme | head -40`), the badges present, whether the `related-projects` markers exist (search the whole README, for example `... /readme | grep -c 'related-projects:start'`, because the block sits near the end; a 404 means the member has no README, so hand it to `github-readme-writer` first), and which community files it has or inherits from `OWNER/.github`.
+**2. Inventory each repository.** For each one: description, topics, license key, the README's path (`gh api repos/OWNER/REPO/readme --jq .path`: root, `.github/`, or `docs/`), the full README (`gh api -H "Accept: application/vnd.github.raw+json" repos/OWNER/REPO/readme`), read once for badges, section headings, the License section, and the markers, the badges present, whether the `related-projects` markers exist (search the whole README, for example `... /readme | grep -c 'related-projects:start'`, because the block sits near the end; a 404 means the member has no README, so hand it to `github-readme-writer` first), and which community files it has or inherits from `OWNER/.github` (`gh api repos/OWNER/REPO/community/profile` for most files, plus SECURITY.md in `.github/`, root, or `docs/`, which that endpoint does not report), and its topic count (GitHub allows 20).
 
 **3. Build the consistency matrix.** Columns: description pattern, family topic, license, badge row, README sections (install, usage, contributing, license), related block, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT. Mark each cell ✓, ✗, or the differing value.
 
@@ -59,7 +59,7 @@ Or list without `--topic` and filter by name prefix. Show the selected list and 
 |---|---|---|
 | Names | One pattern, such as `CORE` plus `CORE-PLUGIN` (`tinyqueue`, `tinyqueue-redis`). Rename only with the user's agreement and the rename warnings. | `github-discoverability` |
 | Descriptions | A shared shape: `[What this one is] for/in [family]`. Each description still stands alone. | `github-discoverability` |
-| Topics | Every member gets one shared family topic, plus its own topics. Check that the family topic is not already used by unrelated repositories: `gh api -X GET search/repositories -f q="topic:NAME" --jq .total_count`. | `github-discoverability` |
+| Topics | Every member gets one shared family topic, plus its own topics, if it has fewer than 20. Check that the family topic is not already used by unrelated repositories: `gh api -X GET search/repositories -f q="topic:NAME" --jq .total_count`. | `github-discoverability` |
 | Badge row | Same order and style in every README | [badges.md](references/shared/badges.md) |
 | Related projects | The same block in every README, between markers, with the current repository marked | [templates/related-projects.md](templates/related-projects.md) |
 | Community files | Shared files in `OWNER/.github` (account-wide defaults). Per-repository files only where commands differ. | `github-community-files` |
@@ -68,7 +68,7 @@ Or list without `--topic` and filter by name prefix. Show the selected list and 
 **5. Generate per-repository changes.**
 - **Related block:** fill the template. If the markers `<!-- related-projects:start -->` and `<!-- related-projects:end -->` exist, replace only what is between them. Otherwise insert the block just before the License section, or at the end. Running the skill again updates the block in place and never duplicates it.
 - **Metadata:** one `gh repo edit` per repository (description, `--add-topic` for the family topic).
-- **Community defaults:** hand off to `github-community-files --account-defaults`, and list the per-repository files that will keep overriding the defaults. A member with any file in its own `.github/ISSUE_TEMPLATE/` ignores all default issue templates, so list those members separately.
+- **Community defaults:** hand off to `github-community-files` for account-wide defaults (members that already have identical files of their own get no effect until those copies are removed), and list the per-repository files that will keep overriding the defaults. A member with any file in its own `.github/ISSUE_TEMPLATE/` ignores all default issue templates, so list those members separately.
 - **Protections:** organizations on GitHub Team or Enterprise can target many repositories with one organization ruleset. Hand that to `github-repo-hardening` instead of repeating per-repository rulesets.
 
 **6. Apply after approval.**
@@ -76,13 +76,14 @@ Or list without `--topic` and filter by name prefix. Show the selected list and 
 - **Repositories only on GitHub:** prefer one pull request per repository. Show the commands, and run them after an explicit yes:
 
   ```bash
-  gh repo clone OWNER/REPO /tmp/family/REPO -- --depth 1
-  git -C /tmp/family/REPO switch -c docs/related-projects
+  # A fresh folder and a dated branch, so a re-run never collides with an earlier clone or branch
+  d=$(mktemp -d) && gh repo clone OWNER/REPO "$d/REPO" -- --depth 1
+  git -C "$d/REPO" switch -c docs/related-projects-YYYYMMDD
   # edit README_PATH (from step 2: README.md, .github/README.md, or docs/README.md)
-  git -C /tmp/family/REPO add README_PATH
-  git -C /tmp/family/REPO commit -m "docs: add related projects section"
-  git -C /tmp/family/REPO push -u origin docs/related-projects
-  gh pr create --repo OWNER/REPO --head docs/related-projects --title "docs: add related projects section" --body "Adds the shared related-projects block for the FAMILY family."
+  git -C "$d/REPO" add README_PATH
+  git -C "$d/REPO" commit -m "docs: add related projects section"   # or "docs: update related projects" on a re-run
+  git -C "$d/REPO" push -u origin docs/related-projects-YYYYMMDD
+  gh pr create --repo OWNER/REPO --head docs/related-projects-YYYYMMDD --title "docs: add related projects section" --body "Adds the shared related-projects block for the FAMILY family."
   ```
 
 - **Metadata:** batch every `gh repo edit` command in one block for a single approval.

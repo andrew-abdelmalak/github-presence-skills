@@ -18,4 +18,5 @@ Delete this comment before inserting.
 | [{{REPO_3}}](https://github.com/{{OWNER}}/{{REPO_3}}) | {{DESCRIPTION_3}} |
 
 See all of them under the [`{{FAMILY_TOPIC}}`](https://github.com/topics/{{FAMILY_TOPIC}}) topic.
+<!-- If the topic is shared with unrelated repositories, link https://github.com/search?q=user%3A{{OWNER}}+topic%3A{{FAMILY_TOPIC}}&type=repositories instead. -->
 <!-- related-projects:end -->

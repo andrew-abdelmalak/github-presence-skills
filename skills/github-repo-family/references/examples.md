@@ -78,13 +78,13 @@ gh repo edit acme-labs/tinyqueue-examples --description "Runnable examples for t
 
 **README pull requests (one per repository, same steps; shown for tinyqueue-redis)**
 ```bash
-gh repo clone acme-labs/tinyqueue-redis /tmp/family/tinyqueue-redis -- --depth 1
-git -C /tmp/family/tinyqueue-redis switch -c docs/related-projects
+d=$(mktemp -d) && gh repo clone acme-labs/tinyqueue-redis "$d/tinyqueue-redis" -- --depth 1
+git -C "$d/tinyqueue-redis" switch -c docs/related-projects-20261204
 # insert the block into README.md (for tinyqueue-dashboard, also replace the badge row with the agreed 3 badges)
-git -C /tmp/family/tinyqueue-redis add README.md
-git -C /tmp/family/tinyqueue-redis commit -m "docs: add related projects section"
-git -C /tmp/family/tinyqueue-redis push -u origin docs/related-projects
-gh pr create --repo acme-labs/tinyqueue-redis --head docs/related-projects \
+git -C "$d/tinyqueue-redis" add README.md
+git -C "$d/tinyqueue-redis" commit -m "docs: add related projects section"
+git -C "$d/tinyqueue-redis" push -u origin docs/related-projects-20261204
+gh pr create --repo acme-labs/tinyqueue-redis --head docs/related-projects-20261204 \
   --title "docs: add related projects section" \
   --body "Adds the shared related-projects block for the tinyqueue family."
 ```
