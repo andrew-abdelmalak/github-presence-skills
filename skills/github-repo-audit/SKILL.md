@@ -31,7 +31,7 @@ Use the format in [references/examples.md](references/examples.md).
 
 ## Workflow
 
-Copy this checklist into your response and tick items off as you go:
+Track progress with this checklist while you work (it is not part of the final report):
 
 ```
 Audit progress:
@@ -64,7 +64,7 @@ A `null` field means the call failed: not found, no permission, a network error,
 
 **6. Pre-public checks.** In `pre-public` mode, run the "Before going public" checks in the checklist. Anything that could leak a secret or personal data blocks publishing until it is resolved. When `gitleaks` or `trufflehog` is installed, suggest running it and show the command. Do not install either tool.
 
-**7. Report** in the output shape from [operating-rules.md](references/shared/operating-rules.md#output-shape). This skill has no commands awaiting approval. When checks are Unknown because the data tier cannot see them, close the **Result** part (before **Next step**) with a **How to check the Unknowns** list that gives the user one exact read-only command or settings path for each. For example: rulesets with `gh api repos/OWNER/REPO/rules/branches/BRANCH` and classic branch protection with `gh api repos/OWNER/REPO/branches/BRANCH --jq .protected`, security features with `gh api repos/OWNER/REPO --jq .security_and_analysis` (or **Settings → Advanced Security**), and the social preview in **Settings → General → Social preview**.
+**7. Report** in the output shape from [operating-rules.md](references/shared/operating-rules.md#output-shape). This skill has no commands awaiting approval. When checks are Unknown because the data tier cannot see them, close the **Result** part (before **Next step**) with a **How to check the Unknowns** list that gives the user one exact read-only command or settings path for each. For example: rulesets with `gh api repos/OWNER/REPO/rules/branches/BRANCH` and classic branch protection with `gh api repos/OWNER/REPO/branches/BRANCH --jq .protected`, security features with `gh api repos/OWNER/REPO --jq .security_and_analysis` (or **Settings → Security and quality → Advanced Security**), and the social preview in **Settings → Social preview → Edit**.
 
 ## Hard rules
 

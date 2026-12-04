@@ -9,7 +9,7 @@ on:
     - cron: "{{MINUTE}} {{HOUR}} * * {{WEEKDAY}}"   # pick a quiet weekly slot
   workflow_dispatch:
 
-permissions: read-all
+permissions: read-all   # as in the upstream OpenSSF template; the job below sets its own permissions, which replace this
 
 jobs:
   analysis:

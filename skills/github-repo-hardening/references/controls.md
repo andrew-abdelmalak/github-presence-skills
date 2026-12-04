@@ -133,6 +133,7 @@ To find a SHA for a tag: `gh api repos/OWNER/ACTION/git/ref/tags/vX.Y.Z --jq .ob
 
 [OpenSSF Scorecard](https://github.com/ossf/scorecard) scores a repository on checks such as Branch-Protection, Code-Review, Dangerous-Workflow, Dependency-Update-Tool, Pinned-Dependencies, Security-Policy, Signed-Releases, and Token-Permissions.
 
-- **Look up existing results** (read-only, public repositories only: the call sends the repository name to `api.scorecard.dev`, so never run it for a private repository): `curl -s https://api.scorecard.dev/projects/github.com/OWNER/REPO | jq '{score, date, checks: [.checks[] | {name, score}]}'`
+- **Look up existing results** (read-only, public repositories only: the call sends the repository name to `api.scorecard.dev`, so never run it for a private repository): `curl -fsS https://api.scorecard.dev/projects/github.com/OWNER/REPO | jq '{score, date, checks: [.checks[] | {name, score}]}'`
+  An HTTP 404 means Scorecard has not scanned the repository yet.
 - **Publish results and a badge:** add [../templates/scorecard.yml](../templates/scorecard.yml). It needs `publish_results: true` and `id-token: write` on the job. The badge is then `[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/OWNER/REPO/badge)](https://scorecard.dev/viewer/?uri=github.com/OWNER/REPO)`.
 - Use the per-check results to choose the next fixes. Do not chase the number itself.

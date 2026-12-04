@@ -63,6 +63,19 @@ printf '"repo":%s,' "$(fetch gh repo view "$repo" --json "$fields")"
 printf '"community":%s,' "$(fetch gh api "repos/${repo}/community/profile" \
   --jq '{health_percentage, files: (.files | with_entries(.value |= (. != null)))}')"
 printf '"private_vulnerability_reporting":%s,' "$(fetch gh api "repos/${repo}/private-vulnerability-reporting")"
+# Security settings are visible to admins only; for others both fields are null (Unknown).
+printf '"security_and_analysis":%s,' "$(fetch gh api "repos/${repo}" --jq '.security_and_analysis')"
+if [[ "$(gh api "repos/${repo}" --jq '.permissions.admin' 2>/dev/null)" == "true" ]]; then
+  # 204 means enabled, 404 means disabled (for an admin).
+  va_err=$(mktemp)
+  if gh api "repos/${repo}/vulnerability-alerts" --silent 2>"$va_err"; then va=true
+  elif grep -q 'HTTP 404' "$va_err"; then va=false
+  else va=null; fi
+  rm -f "$va_err"
+else
+  va=null
+fi
+printf '"dependabot_alerts":%s,' "$va"
 printf '"releases":%s,' "$(fetch gh api "repos/${repo}/releases?per_page=100" \
   --jq '[.[] | {tag_name, name, draft, prerelease, published_at, body_chars: (.body // "" | length)}]')"
 printf '"tags":%s,' "$(fetch gh api "repos/${repo}/tags?per_page=100" --jq '[.[].name]')"

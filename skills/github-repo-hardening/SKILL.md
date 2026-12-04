@@ -40,7 +40,7 @@ Hardening progress:
 
 **1. Confirm the target is long-lived.** Do not harden forks, throwaway experiments, or archived repositories. Ask if unsure.
 
-**2. Collect the posture** with the read-only script. It prints one JSON object, and `null` means the call failed or lacked permission (report **Unknown**). `branch_protected` tells whether the default branch has any protection; `classic_protection` is also `null` when there is none, so read it only when `branch_protected` is `true`. `scorecard` is also `null` when Scorecard has never scanned the repository, which is common; report that as not scanned, not as a failure:
+**2. Collect the posture** with the read-only script. It prints one JSON object, and `null` means the call failed or lacked permission (report **Unknown**). `branch_protected` tells whether the default branch has any protection; `classic_protection` is also `null` when there is none, so read it only when `branch_protected` is `true`; even then it is `null` when an active ruleset, not classic protection, protects the branch. `scorecard` is also `null` when Scorecard has never scanned the repository, which is common; report that as not scanned, not as a failure:
 
 ```bash
 bash "${CLAUDE_SKILL_DIR}/scripts/collect_posture.sh" OWNER/REPO

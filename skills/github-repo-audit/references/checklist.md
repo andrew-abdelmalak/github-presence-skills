@@ -63,7 +63,7 @@ Commands inside these tables escape the pipe character as `\|` for Markdown. Typ
 | ID | Check | Severity | Verify with | Fix with |
 |---|---|---|---|---|
 | D1 | Version tags have published GitHub Releases, not only tags | Important | `tags` against `releases` (100 of each), ignoring releases with `draft: true`. Count only version tags newer than the oldest release fetched; confirm a suspect tag with `gh release view TAG` before calling it **Fix** | `github-release-writer` |
-| D2 | Release notes or `CHANGELOG.md` describe user-facing changes, not only commit lists | Important | Release bodies, local `CHANGELOG.md` | `github-release-writer` |
+| D2 | Release notes or `CHANGELOG.md` describe user-facing changes, not only commit lists. A `CHANGELOG.md` that exists must cover the latest published release | Important | Release bodies, local `CHANGELOG.md` | `github-release-writer` |
 | D3 | Version numbers follow one scheme (SemVer or CalVer) consistently | Nice | Tag names | `github-release-writer` |
 | D4 | The latest release is not far behind the default branch for a project that ships to users | Nice | The newest release with `draft: false` (its `published_at`) against `repo.pushedAt` | `github-release-writer` |
 
@@ -79,7 +79,7 @@ N/A for projects that do not ship versions, such as personal sites, notes, and c
 | E4 | No tracked secrets: `.env`, private keys, `*.pem`, cloud credential files | Critical | `git ls-files` pattern match, plus the G1 content search (`git grep -lIE`, file names only) so a token inside source code is caught. Report paths only. | Out of scope. Rotate the secret, then remove it from history. |
 | E5 | Maintenance status is stated when the project is unmaintained or archived | Important | `repo.isArchived`; last push more than a year ago without a status note | `github-readme-writer` |
 | E6 | Workflows pin third-party actions to commit SHAs, set least-privilege `permissions`, and never check out pull request code under `pull_request_target` | Important (Critical if `pull_request_target` checks out PR code) | Local `.github/workflows/*.y*ml` | `github-repo-hardening` |
-| E7 | Security features on: secret scanning with push protection, Dependabot alerts, private vulnerability reporting (public repositories) | Nice | `github-repo-hardening` collector, or `private_vulnerability_reporting` | `github-repo-hardening` |
+| E7 | Security features on: secret scanning with push protection, and Dependabot alerts (private vulnerability reporting is scored once, under C3) | Nice | `security_and_analysis` (secret scanning and push protection), `dependabot_alerts` | `github-repo-hardening` |
 
 ## F. Layout
 
@@ -97,7 +97,7 @@ Any confirmed finding here **blocks** publishing until resolved. Report the file
 
 | ID | Check | How |
 |---|---|---|
-| G1 | No secrets in tracked files | Search tracked files with `git grep -lIE -e '<pattern>'` (the `-e` keeps a pattern that starts with dashes from being read as an option), which prints file names only, never the match, for high-signal patterns: `-----BEGIN .*PRIVATE KEY-----`, `AKIA[0-9A-Z]{16}`, `ghp_[A-Za-z0-9]{36}`, `github_pat_`, `xox[baprs]-`, `sk-[A-Za-z0-9]{20,}`, `AIza[0-9A-Za-z_-]{35}`, and assignments to names containing `password`, `secret`, or `token`. If `gitleaks` is installed, offer `gitleaks detect --source . --redact`. |
+| G1 | No secrets in tracked files | Search tracked files with `git grep -lIE -e '<pattern>'` (the `-e` keeps a pattern that starts with dashes from being read as an option), which prints file names only, never the match, for high-signal patterns: `-----BEGIN .*PRIVATE KEY-----`, `AKIA[0-9A-Z]{16}`, `ghp_[A-Za-z0-9]{36}`, `github_pat_`, `xox[baprs]-`, `sk-[A-Za-z0-9]{20,}`, `AIza[0-9A-Za-z_-]{35}`, and assignments of quoted literals to names containing `password`, `secret`, or `token` (for example `(password|secret|token)[A-Za-z0-9_]*[[:space:]]*[:=][[:space:]]*['\"][^'\"]{8,}`), which skips code such as `token = re.compile(...)`. If `gitleaks` is installed, offer `gitleaks detect --source . --redact`. |
 | G2 | No secrets in history | Secrets deleted from the current tree remain in history. Offer `gitleaks detect --source . --log-opts="--all" --redact` if installed. Otherwise sample with `git log --all -G '<pattern>' --format='%h %an %ad' --name-only` for the patterns above. It lists commits and files without printing the matched values; never use `git log -p` here. A confirmed hit means: rotate the secret first, then rewrite history or start a fresh repository. |
 | G3 | Author emails the owner is comfortable publishing | `git log --all --format='%ae' \| sort -u`. Flag personal or work emails, and suggest the GitHub `noreply` address for future commits. |
 | G4 | No internal references | Search for internal hostnames, `localhost` with ports in docs, absolute home paths (`/home/`, `/Users/`, `C:\Users\`), private IP ranges, and internal ticket IDs |
