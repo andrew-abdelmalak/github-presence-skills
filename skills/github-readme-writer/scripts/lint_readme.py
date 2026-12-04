@@ -144,7 +144,10 @@ def lint(
             # alt="" is allowed: writing-style.md marks decorative images that way
             if not re.search(r"(?<![\w-])alt\s*=", tag, re.IGNORECASE):
                 warnings.append(f"line {n}: <img> without alt text")
+        html_srcs = [m.group(1) for tag in HTML_IMG.findall(clean)
+                     if (m := re.search(r"(?<![\w-])src\s*=\s*[\"']([^\"']+)", tag, re.IGNORECASE))]
         links = MD_LINK.findall(clean) + [("", "link", t) for t in LINKED_IMG.findall(clean)]
+        links += [("", "img", s) for s in html_srcs]
         if (d := REF_DEF.match(clean)) and not d.group(1).startswith("^"):  # [^1]: is a footnote
             links.append(("", "ref", d.group(2)))
         for alt, target in MD_IMG.findall(clean):
@@ -217,6 +220,9 @@ def self_test() -> None:
         angle = "# T\n\nOne line.\n\n[a](<my file.md>) [b](<no file.md>) [c][s]\n\n[s]: <my file.md>\n"
         errs = lint(angle, repo, repo)[0]
         assert len(errs) == 1 and "no file.md" in errs[0], errs
+        html = '# T\n\nOne line.\n\n<img src="logo.png" alt="Logo"> <img alt="x" src="nope.png">\n'
+        errs = lint(html, repo, repo)[0]
+        assert len(errs) == 1 and "nope.png" in errs[0], errs
         note = "# T\n\nOne line.[^1]\n\n[^1]: This is the note.\n"
         assert lint(note, repo, repo) == ([], []), lint(note, repo, repo)
         nested = "# T\n\nOne line.\n\n[a](guide.md)\n"

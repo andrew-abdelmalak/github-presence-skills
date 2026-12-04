@@ -59,6 +59,9 @@ gh api -X PATCH repos/acme-labs/tinyqueue -f "security_and_analysis[secret_scann
 gh api -X PUT repos/acme-labs/tinyqueue/automated-security-fixes
 gh api -X PUT repos/acme-labs/tinyqueue/private-vulnerability-reporting
 gh api -X PATCH repos/acme-labs/tinyqueue/code-scanning/default-setup -f state=configured
+git switch -c chore/harden-actions
+git add .github/dependabot.yml .github/workflows/tests.yml
+git commit -m "ci: pin actions and add dependabot.yml"
 git push -u origin chore/harden-actions
 gh pr create --repo acme-labs/tinyqueue --head chore/harden-actions --title "ci: pin actions and add dependabot.yml" --body "Pins actions to commit SHAs, sets read-only workflow permissions, and adds grouped Dependabot updates."
 ```

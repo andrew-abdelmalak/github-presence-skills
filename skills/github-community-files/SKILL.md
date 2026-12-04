@@ -68,7 +68,7 @@ Offer defaults where sensible. For example, private vulnerability reporting is t
 **6. Validate.**
 - Each issue form parses as YAML and has `name`, `description`, and `body`. If PyYAML exists, check with `python3 -c "import sys, yaml; yaml.safe_load(open(sys.argv[1]))" FILE`.
 - Every label in a form exists, or is listed for creation.
-- Every CODEOWNERS owner exists (`gh api users/NAME` or `gh api orgs/ORG/teams/TEAM`).
+- Every CODEOWNERS owner exists and has write access, or GitHub skips their review requests: `gh api repos/OWNER/REPO/collaborators/NAME/permission --jq .permission` (write, maintain, or admin) for a user, and `gh api -H "Accept: application/vnd.github.v3.repository+json" orgs/ORG/teams/TEAM/repos/OWNER/REPO --jq .role_name` for a team.
 - FUNDING.yml uses only valid keys.
 - Every command in CONTRIBUTING.md appears in CI, a Makefile, or the manifests.
 - No placeholder like `[INSERT` or `[NOTE:` remains unlisted.

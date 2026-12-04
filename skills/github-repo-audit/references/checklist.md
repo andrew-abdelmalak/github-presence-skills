@@ -47,7 +47,7 @@ Commands inside these tables escape the pipe character as `\|` for Markdown. Typ
 
 | ID | Check | Severity | Verify with | Fix with |
 |---|---|---|---|---|
-| C1 | A LICENSE file that GitHub detects | Critical | `repo.licenseInfo` not null, or a root `LICENSE*` | `github-community-files` |
+| C1 | A LICENSE file that GitHub detects | Critical | `repo.licenseInfo` not null. For a local-only audit, a root `LICENSE*` that holds a recognizable license text; an empty or placeholder file is a **Fix** | `github-community-files` |
 | C2 | `CONTRIBUTING.md` with real setup, test, and pull request steps | Important | `community.files.contributing`, local file | `github-community-files` |
 | C3 | `SECURITY.md` and private vulnerability reporting enabled | Important | `repo.isSecurityPolicyEnabled`, `private_vulnerability_reporting.enabled` | `github-community-files` |
 | C4 | `CODE_OF_CONDUCT.md` with a working reporting contact | Important | `community.files.code_of_conduct`, then look for an unfilled placeholder such as `[INSERT CONTACT METHOD]` or `[NOTE:` | `github-community-files` |
