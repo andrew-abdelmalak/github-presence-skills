@@ -145,7 +145,7 @@ def lint(
             if not re.search(r"(?<![\w-])alt\s*=", tag, re.IGNORECASE):
                 warnings.append(f"line {n}: <img> without alt text")
         links = MD_LINK.findall(clean) + [("", "link", t) for t in LINKED_IMG.findall(clean)]
-        if d := REF_DEF.match(clean):
+        if (d := REF_DEF.match(clean)) and not d.group(1).startswith("^"):  # [^1]: is a footnote
             links.append(("", "ref", d.group(2)))
         for alt, target in MD_IMG.findall(clean):
             if not alt.strip():
@@ -212,6 +212,8 @@ def self_test() -> None:
         refs = "# T\n\nOne line.\n\n[a][g] [Guide][] [b][missing]\n\n[g]: /docs/guide.md\n[guide]: NOPE.md\n"
         errs = lint(refs, repo, repo)[0]
         assert len(errs) == 2 and any("[missing]" in e for e in errs) and any("NOPE.md" in e for e in errs), errs
+        note = "# T\n\nOne line.[^1]\n\n[^1]: This is the note.\n"
+        assert lint(note, repo, repo) == ([], []), lint(note, repo, repo)
         nested = "# T\n\nOne line.\n\n[a](guide.md)\n"
         assert lint(nested, repo, repo / "docs") == ([], []), lint(nested, repo, repo / "docs")
     print("self-test passed")
