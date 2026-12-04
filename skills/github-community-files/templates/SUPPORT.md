@@ -15,7 +15,7 @@ Use the [issue forms](https://github.com/{{OWNER}}/{{REPO}}/issues/new/choose).
 
 ## Security problems
 
-Follow [SECURITY.md](SECURITY.md).
+Follow [SECURITY.md]({{SECURITY_PATH}}).<!-- Path relative to this file. -->
 
 ## What we do not support
 
