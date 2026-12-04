@@ -38,7 +38,7 @@ Community files progress:
 - [ ] 7. Write files and list settings changes
 ```
 
-**1. Find existing files** in `.github/`, root, and `docs/`. Note which already exist, and do not overwrite them silently. If `gh` works, also check `gh api repos/OWNER/.github/contents --jq '.[].name'` and, for default issue forms and `FUNDING.yml`, `gh api repos/OWNER/.github/contents/.github --jq '.[].name'`, plus `gh api repos/OWNER/.github/contents/docs --jq '.[].name'` (GitHub also reads defaults from `docs/`; a 404 means none). Files there already act as defaults, and a new per-repository file overrides them. Say which applies.
+**1. Find existing files** in `.github/`, root, and `docs/`. Note which already exist, and do not overwrite them silently. If `gh` works, also check `gh api repos/OWNER/.github/contents --jq '.[].name'` and, for default issue forms and `FUNDING.yml`, `gh api repos/OWNER/.github/contents/.github --jq '.[].name'`, plus `gh api repos/OWNER/.github/contents/docs --jq '.[].name'` (GitHub also reads defaults from `docs/`; a 404 means none). If `gh repo view OWNER/.github --json visibility --jq .visibility` is not `PUBLIC`, its files are not defaults. Files in a public one already act as defaults, and a new per-repository file overrides them. Say which applies.
 
 **2. Choose the file set** from the request, or from the audit's area C fixes. Use [references/file-guide.md](references/file-guide.md#which-files-a-project-needs) to decide on SUPPORT, CODEOWNERS, FUNDING, and CITATION.
 
