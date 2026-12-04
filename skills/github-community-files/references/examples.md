@@ -158,10 +158,12 @@ Your account has no `.github` repository yet. Files placed there apply to every 
 
 The generic SECURITY.md cannot list per-repository versions, so it says "only the latest release of each project receives security fixes".
 
+Checked first: none of the 14 repositories has its own `.github/ISSUE_TEMPLATE/` folder, and the `bug` and `enhancement` labels the forms apply exist in all 14. `dotfiles` is private, and private vulnerability reporting exists only on public repositories, so the SECURITY.md also needs a private address for it. Which address should reports go to?
+
 **Commands awaiting approval**
 ```bash
 gh repo create acme-labs/.github --public --description "Default community health files for acme-labs"
 git clone https://github.com/acme-labs/.github.git /tmp/acme-labs-dotgithub
 ```
-After you approve, I will write the files into the clone and show you the commit before pushing. Private vulnerability reporting is a per-repository setting, so enabling it on all 14 repositories is a separate list of 14 commands, which I'll show next.
+After you approve, I will write the files into the clone and show you the commit before pushing. Private vulnerability reporting is a per-repository setting, so enabling it on the 13 public repositories is a separate list of 13 commands, which I'll show next.
 ````

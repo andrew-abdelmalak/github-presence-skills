@@ -28,9 +28,9 @@ What each section is for, in the default order. Include a section only when the 
 | 12 | **Documentation** | Where the rest lives | Link to `docs/` or the docs site, API reference, and examples directory |
 | 13 | **Troubleshooting / FAQ** | Fix known problems fast | A table with symptom, cause, and fix. Use only problems from issues, docs, or code (error messages), never imagined ones. |
 | 14 | **Project status / Roadmap** (optional) | Set expectations | "Experimental", "Maintained", or "Looking for a maintainer". Link to a roadmap issue or project board instead of pasting a list. Label features honestly (see [Honest status labels](#honest-status-labels)). |
-| 15 | **Contributing** | Point to the process | 1 to 3 sentences linking to `CONTRIBUTING.md`. Mention `good first issue` if the label is used. |
+| 15 | **Contributing** | Point to the process | 1 to 3 sentences linking to `CONTRIBUTING.md` at its real path (`.github/CONTRIBUTING.md` when it lives there). Mention `good first issue` if the label is used. |
 | 15a | **Maintainers** (optional) | Say who decides and who to contact | GitHub handles of current maintainers. Useful once there are several, or when ownership changed. |
-| 16 | **Security** (optional) | Point to the policy | One sentence linking to `SECURITY.md`. Never "open an issue" for vulnerabilities. |
+| 16 | **Security** (optional) | Point to the policy | One sentence linking to `SECURITY.md` at its real path (often `.github/SECURITY.md`). Never "open an issue" for vulnerabilities. |
 | 17 | **License** | Legal terms in one line | `Released under the [MIT License](LICENSE).` It must match the LICENSE file. |
 | 18 | **Credits / Acknowledgments** (optional) | Thank people and projects | Contributors, upstream projects, funders. Link each one. To credit non-code work (design, docs, triage) systematically, suggest the [all-contributors](https://allcontributors.org) convention. |
 | 19 | **Related projects** (optional) | Cross-link sibling repositories | Maintained by `github-repo-family` between marker comments. Do not edit inside the markers by hand. |

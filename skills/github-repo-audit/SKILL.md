@@ -82,7 +82,7 @@ Input: `/github-repo-audit acme-labs/tinyqueue`, goal: a library for other devel
 Output (abridged):
 
 ```markdown
-**tinyqueue audit:** 16 of 30 applicable checks pass. Critical: 4 open (A1, B3, B4, D1). (GitHub community health: 57%.)
+**tinyqueue audit:** 16 of 32 applicable checks pass. Critical: 4 open (A1, B3, B4, D1). (GitHub community health: 57%.)
 
 | Area | Check | Verdict | Evidence |
 |---|---|---|---|

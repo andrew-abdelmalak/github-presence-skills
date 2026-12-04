@@ -87,7 +87,7 @@ Output (abridged):
 ````markdown
 | Control | Status | Evidence |
 |---|---|---|
-| Default-branch ruleset | Missing | `rulesets: []`, classic protection 404 |
+| Default-branch ruleset | Missing | `rulesets: []`, `branch_protected: false` |
 | Secret scanning / push protection | Active / Missing | `security_and_analysis` |
 | Dependabot alerts | Active | `vulnerability-alerts` 204 |
 | dependabot.yml | Missing | not in `.github/` |

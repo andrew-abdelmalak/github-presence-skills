@@ -67,11 +67,11 @@ README template for github-readme-writer.
 
 ## Contributing
 
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests, and the pull request process.<!-- Add when the label is used: Issues labeled [`good first issue`](https://github.com/{{OWNER}}/{{REPO}}/labels/good%20first%20issue) are a good place to start. -->
+Contributions are welcome. Read [CONTRIBUTING.md]({{CONTRIBUTING_PATH}}) for setup, tests, and the pull request process.<!-- Add when the label is used: Issues labeled [`good first issue`](https://github.com/{{OWNER}}/{{REPO}}/labels/good%20first%20issue) are a good place to start. -->
 
 ## Security
 
-Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not in public issues.
+Report vulnerabilities privately as described in [SECURITY.md]({{SECURITY_PATH}}), not in public issues.
 
 ## License
 

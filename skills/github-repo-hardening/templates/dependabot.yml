@@ -23,4 +23,4 @@ updates:
         update-types: ["minor", "patch"]
     cooldown:
       default-days: 7
-      semver-major-days: 14
+      semver-major-days: 14  # drop the semver-*-days keys for docker, github-actions, and other ecosystems without SemVer cooldown

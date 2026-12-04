@@ -109,7 +109,7 @@ A private repository with no remote yet, about to be published. The local scan f
 **Output**
 
 ```markdown
-**Before going public: 4 blocking findings.** Do not publish until each one is resolved.
+**Before going public: 4 blocking findings** (the G1 and G2 hits were confirmed with you as real credentials). Do not publish until each one is resolved.
 
 | ID | Finding | Location | Action |
 |---|---|---|---|

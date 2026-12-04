@@ -38,7 +38,7 @@ Community files progress:
 - [ ] 7. Write files and list settings changes
 ```
 
-**1. Find existing files** in `.github/`, root, and `docs/`. Note which already exist, and do not overwrite them silently. If `gh` works, also check `gh api repos/OWNER/.github/contents --jq '.[].name'` and, for default issue forms and `FUNDING.yml`, `gh api repos/OWNER/.github/contents/.github --jq '.[].name'` (a 404 means none). Files there already act as defaults, and a new per-repository file overrides them. Say which applies.
+**1. Find existing files** in `.github/`, root, and `docs/`. Note which already exist, and do not overwrite them silently. If `gh` works, also check `gh api repos/OWNER/.github/contents --jq '.[].name'` and, for default issue forms and `FUNDING.yml`, `gh api repos/OWNER/.github/contents/.github --jq '.[].name'`, plus `gh api repos/OWNER/.github/contents/docs --jq '.[].name'` (GitHub also reads defaults from `docs/`; a 404 means none). Files there already act as defaults, and a new per-repository file overrides them. Say which applies.
 
 **2. Choose the file set** from the request, or from the audit's area C fixes. Use [references/file-guide.md](references/file-guide.md#which-files-a-project-needs) to decide on SUPPORT, CODEOWNERS, FUNDING, and CITATION.
 
@@ -73,7 +73,7 @@ Offer defaults where sensible. For example, private vulnerability reporting is t
 - Every command in CONTRIBUTING.md appears in CI, a Makefile, or the manifests.
 - No placeholder like `[INSERT` or `[NOTE:` remains unlisted.
 
-**7. Write the files** and print the summary. List remote changes as commands awaiting approval. For example:
+**7. Write the files** and print the summary. If the README links a file you placed in a different folder (for example `CONTRIBUTING.md` now in `.github/`), update that link too. List remote changes as commands awaiting approval. For example:
 
 ```bash
 gh api -X PUT repos/OWNER/REPO/private-vulnerability-reporting
