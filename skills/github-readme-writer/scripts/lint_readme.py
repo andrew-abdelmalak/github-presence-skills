@@ -29,7 +29,7 @@ HYPE = re.compile(
 )
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
-MD_LINK = re.compile(r"(!?)\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+MD_LINK = re.compile(r"(!?)\[([^\]]*)\]\((<[^>]+>|[^)\s]+)(?:\s+\"[^\"]*\")?\)")
 # The outer link of a linked image, such as a badge: [![alt](img)](TARGET)
 LINKED_IMG = re.compile(r"\[!\[[^\]]*\]\([^)\s]+\)\]\(([^)\s]+)\)")
 # Reference-style links: [text][label] or [text][], defined by a "[label]: target" line.
@@ -151,6 +151,7 @@ def lint(
             if not alt.strip():
                 warnings.append(f"line {n}: image without alt text ({target})")
         for _, _, target in links:
+            target = target.strip("<>")  # [a](<my file.md>) is a valid destination
             for host, config in CI_BADGES.items():
                 if host in target and root is not None and not (root / config).exists():
                     warnings.append(
@@ -212,6 +213,9 @@ def self_test() -> None:
         refs = "# T\n\nOne line.\n\n[a][g] [Guide][] [b][missing]\n\n[g]: /docs/guide.md\n[guide]: NOPE.md\n"
         errs = lint(refs, repo, repo)[0]
         assert len(errs) == 2 and any("[missing]" in e for e in errs) and any("NOPE.md" in e for e in errs), errs
+        angle = "# T\n\nOne line.\n\n[a](<my file.md>) [b](<no file.md>)\n"
+        errs = lint(angle, repo, repo)[0]
+        assert len(errs) == 1 and "no file.md" in errs[0], errs
         note = "# T\n\nOne line.[^1]\n\n[^1]: This is the note.\n"
         assert lint(note, repo, repo) == ([], []), lint(note, repo, repo)
         nested = "# T\n\nOne line.\n\n[a](guide.md)\n"
