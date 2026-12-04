@@ -55,7 +55,7 @@ Commands inside these tables escape the pipe character as `\|` for Markdown. Typ
 | C6 | Pull request template | Nice | `repo.pullRequestTemplates` | `github-community-files` |
 | C7 | `SUPPORT.md`, or support channels listed in `config.yml` `contact_links` | Nice | Local files | `github-community-files` |
 | C8 | `CODEOWNERS` when two or more maintainers own different areas | Nice | Local file | `github-community-files` |
-| C9 | `CITATION.cff` for research software and datasets | Nice (N/A otherwise) | Local file | `github-community-files` |
+| C9 | `CITATION.cff` for research software and datasets; when releases exist, its `version` matches the latest one | Nice (N/A otherwise) | Local file | `github-community-files` |
 | C10 | `good first issue` label exists, with open issues, when contributors are wanted | Nice | `labels`, `good_first_issues_open` | `github-community-files` (labels guidance) |
 
 ## D. Releases
@@ -63,9 +63,9 @@ Commands inside these tables escape the pipe character as `\|` for Markdown. Typ
 | ID | Check | Severity | Verify with | Fix with |
 |---|---|---|---|---|
 | D1 | Version tags have published GitHub Releases, not only tags | Important | `tags` against `releases` (100 of each), ignoring releases with `draft: true`. Count only version tags newer than the oldest release fetched; confirm a suspect tag with `gh release view TAG` before calling it **Fix** | `github-release-writer` |
-| D2 | Release notes or `CHANGELOG.md` describe user-facing changes, not only commit lists. A `CHANGELOG.md` that exists must cover the latest published release | Important | Release bodies, local `CHANGELOG.md` | `github-release-writer` |
+| D2 | Release notes or `CHANGELOG.md` describe user-facing changes, not only commit lists. A `CHANGELOG.md` that exists must cover the latest published release | Important | Release bodies (`gh release view TAG --json body`; the collector gives only their length), local `CHANGELOG.md` | `github-release-writer` |
 | D3 | Version numbers follow one scheme (SemVer or CalVer) consistently | Nice | Tag names | `github-release-writer` |
-| D4 | The latest release is not far behind the default branch for a project that ships to users | Nice | The newest release with `draft: false` (its `published_at`) against `repo.pushedAt` | `github-release-writer` |
+| D4 | The latest release is not far behind the default branch for a project that ships to users | Nice | Commits on the default branch since the newest release with `draft: false`: `gh api repos/OWNER/REPO/compare/TAG...BRANCH --jq .ahead_by`. `repo.pushedAt` also moves when other branches are pushed, so never use it alone | `github-release-writer` |
 
 N/A for projects that do not ship versions, such as personal sites, notes, and course work.
 
@@ -110,6 +110,6 @@ Any confirmed finding here **blocks** publishing until resolved. Report the file
 |---|---|---|
 | Library or tool for other developers | B3, B4, D1 | A4 |
 | Seeking contributors | C2, C5, C10 | D3 |
-| Portfolio or job search | A1, B2, A4 | C8, C10 |
+| Portfolio or job search | A4 | - |
 | Research software or dataset | C9, D1 | C6 |
 | Personal or experimental | none | C2 to C10 (mark N/A when the user says contributions are not wanted) |

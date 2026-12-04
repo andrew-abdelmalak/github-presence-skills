@@ -23,7 +23,7 @@ Score a repository against what visitors, contributors, and GitHub itself look f
 ## Output
 
 1. A summary line: `N of M applicable checks pass. Critical: X open.` If GitHub reports a community health percentage, show it too, labeled as GitHub's number.
-2. A results table grouped by area, with **Pass**, **Fix**, or **N/A**, and the evidence for each verdict.
+2. A results table grouped by area, with **Pass**, **Fix**, **Unknown**, or **N/A**, and the evidence for each verdict.
 3. **Top fixes**, ranked: at most seven, critical first. Each names its sibling skill and the exact first action.
 4. In `pre-public` mode: a separate **Before going public** block with blocking findings.
 

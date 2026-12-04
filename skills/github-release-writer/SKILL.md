@@ -50,7 +50,7 @@ git tag --sort=-v:refname | head -10
 gh release list --limit 10 --exclude-drafts
 ```
 
-The previous release is the newest tag that has a published release (drafts are excluded above, so an unpublished draft never sets the range). For a stable release, use the newest published stable release instead (`gh release list --limit 10 --exclude-drafts --exclude-pre-releases`), so the notes include changes first shipped in release candidates. If tags exist without releases, say so: the audit calls this D1. Offer to backfill notes for the newest tag. Before proposing a new release, run `gh release view vX.Y.Z` for the proposed tag: drafts are hidden above, and if a draft for that tag exists, check its target (`gh release view vX.Y.Z --json targetCommitish`; a branch name means that branch's tip) resolves to the reviewed commit, then propose `gh release edit vX.Y.Z --target FULL_SHA --notes-file /ABSOLUTE/PATH/RELEASE_NOTES.md` (plus `--latest=false` when backfilling) instead of `gh release create`, so publishing the draft tags the reviewed commit.
+The previous release is the newest tag that has a published release (drafts are excluded above, so an unpublished draft never sets the range). For a stable release, use the newest published stable release instead (`gh release list --limit 10 --exclude-drafts --exclude-pre-releases`), so the notes include changes first shipped in release candidates. If tags exist without releases, say so: the audit calls this D1. Offer to backfill notes for the newest tag.
 
 **2. Collect changes.**
 
@@ -59,8 +59,9 @@ The previous release is the newest tag that has a published release (drafts are 
 # For a first release (no PREV_TAG), run git log END instead of PREV_TAG..END.
 git log PREV_TAG..END --no-merges --format='%h%x09%s%x09%an'
 # PREV_TAG_TIME and END_TIME are full timestamps (git log -1 --format=%cI PREV_TAG), not dates.
-# The range can still include the pull request that produced PREV_TAG, so keep only pull requests
-# whose mergeCommit.oid appears in: git log PREV_TAG..END --format=%H
+# The range can still include the pull request that produced PREV_TAG: drop a pull request only when
+# git merge-base --is-ancestor MERGE_COMMIT_OID PREV_TAG succeeds. Keep one whose merge commit is
+# missing locally (history was rewritten after it merged); generate-notes misses those too.
 gh pr list --state merged --base DEFAULT_BRANCH --search "merged:PREV_TAG_TIME..END_TIME" \
   --json number,title,labels,author,body,mergeCommit --limit 1000
 ```
@@ -75,9 +76,9 @@ gh api -X POST repos/OWNER/REPO/releases/generate-notes -f tag_name=NEW_TAG -f p
 
 **4. Detect breaking changes** with the signals in [references/semver.md](references/semver.md#breaking-change-signals). Every breaking change gets a migration note: what to change, before and after. If you cannot tell whether something breaks users, ask. Do not guess.
 
-**5. Recommend the version** with the decision table in [references/semver.md](references/semver.md#choosing-the-next-version). Show the rule and the evidence: "MINOR: 2 features (#41, #44), no breaking changes".
+**5. Recommend the version** with the decision table in [references/semver.md](references/semver.md#choosing-the-next-version). Show the rule and the evidence: "MINOR: 2 features (#41, #44), no breaking changes". Check that version-bearing files (`pyproject.toml`, `package.json`, `Cargo.toml`, `CITATION.cff`) and `CHANGELOG.md` agree with the previous release and list any drift for the user to fix before tagging. Once the version is chosen, run `gh release view vX.Y.Z` for that tag: drafts are hidden above, and if a draft for that tag exists, check its target (`gh release view vX.Y.Z --json targetCommitish`; a branch name means that branch's tip) resolves to the reviewed commit, then propose `gh release edit vX.Y.Z --target FULL_SHA --notes-file /ABSOLUTE/PATH/RELEASE_NOTES.md` (plus `--latest=false` when backfilling) instead of `gh release create`, so publishing the draft tags the reviewed commit.
 
-**6. Draft** the notes from [templates/release-notes.md](templates/release-notes.md), and the changelog entry. Credit contributors by `@handle` from PR authors, and name first-time contributors. In `changelog` mode, insert the entry under `## [Unreleased]` or as a new version section. Update the compare links at the bottom. If no CHANGELOG.md exists, start one from [templates/CHANGELOG.md](templates/CHANGELOG.md).
+**6. Draft** the notes from [templates/release-notes.md](templates/release-notes.md), and the changelog entry. Credit contributors by `@handle` from both PR authors and commit authors in the range (`git log PREV_TAG..END --format='%an <%ae>'`, mapped to handles with `gh api repos/OWNER/REPO/commits/SHA --jq .author.login`), and name first-time contributors (absent from `git log PREV_TAG`). In `changelog` mode, insert the entry under `## [Unreleased]` or as a new version section. Update the compare links at the bottom. If no CHANGELOG.md exists, start one from [templates/CHANGELOG.md](templates/CHANGELOG.md).
 
 **7. Publish or hand off.** In `publish` mode, show the commands and wait for an explicit yes:
 
@@ -85,7 +86,7 @@ gh api -X POST repos/OWNER/REPO/releases/generate-notes -f tag_name=NEW_TAG -f p
 gh release create vX.Y.Z --target FULL_SHA --title "vX.Y.Z" --notes-file /ABSOLUTE/PATH/RELEASE_NOTES.md --draft
 ```
 
-Before showing the command, write the approved notes to a `RELEASE_NOTES.md` outside the repository (for example in a temporary folder) and pass its absolute path, and use the full SHA of the reviewed commit (`git rev-parse HEAD`, after `git fetch` and confirming it equals `git rev-parse origin/DEFAULT_BRANCH`, so neither unmerged feature-branch work nor a stale local checkout is released; target an older commit only when the user asks for it, after checking it with `git merge-base --is-ancestor SHA origin/DEFAULT_BRANCH`) so a branch that moved since the review is not released. Recommend `--draft` first, so the user can review the release on GitHub and publish it there. Use `--verify-tag` instead of `--target` when the tag already exists, and first confirm the tag's commit is on the release branch: `git merge-base --is-ancestor vX.Y.Z origin/DEFAULT_BRANCH`. Use `--prerelease` for versions with a pre-release suffix. When backfilling a release older than the current latest, add `--latest=false`, so the older version does not become **Latest** (GitHub marks a new release latest by default); tell the user to leave **Set as the latest release** unticked when publishing the draft.
+Before showing the command, write the drafted notes to a `RELEASE_NOTES.md` outside the repository (update it if the user edits them before approving) (for example in a temporary folder) and pass its absolute path, and use the full SHA of the reviewed commit (`git rev-parse HEAD`, after `git fetch` and confirming it equals `git rev-parse origin/DEFAULT_BRANCH`, so neither unmerged feature-branch work nor a stale local checkout is released; target an older commit only when the user asks for it, after checking it with `git merge-base --is-ancestor SHA origin/DEFAULT_BRANCH`) so a branch that moved since the review is not released. Recommend `--draft` first, so the user can review the release on GitHub and publish it there. Use `--verify-tag` instead of `--target` when the tag already exists, and first confirm the tag's commit is on the release branch: `git merge-base --is-ancestor vX.Y.Z origin/DEFAULT_BRANCH`. Use `--prerelease` for versions with a pre-release suffix. When backfilling a release older than the current latest, add `--latest=false`, so the older version does not become **Latest** (GitHub marks a new release latest by default); tell the user to leave **Set as the latest release** unticked when publishing the draft.
 
 **Setup mode.** Write `.github/release.yml` from [templates/release.yml](templates/release.yml), mapping its categories to labels that exist (`gh label list`). Decide the commit convention with the user using [references/changelog-format.md](references/changelog-format.md#automation-options). Name the tools, but do not install them.
 

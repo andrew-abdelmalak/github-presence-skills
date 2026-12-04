@@ -29,6 +29,8 @@ Both examples use a fictional repository, `acme-labs/tinyqueue`: a small Python 
   },
   "community": {"health_percentage": 57, "files": {"readme": true, "license": true, "contributing": true, "code_of_conduct": false, "issue_template": false, "pull_request_template": false}},
   "private_vulnerability_reporting": {"enabled": false},
+  "security_and_analysis": {"secret_scanning": {"status": "enabled"}, "secret_scanning_push_protection": {"status": "disabled"}},
+  "dependabot_alerts": false,
   "releases": [],
   "tags": ["v0.4.0", "v0.3.0", "v0.2.0", "v0.1.0"],
   "workflows": [{"name": "tests", "path": ".github/workflows/tests.yml", "state": "active"}],
@@ -77,7 +79,7 @@ Omitted from this table for brevity: C7 (Fix, Nice: no SUPPORT.md); C8, C10, D4 
 | Trust | E3 Branch rules | Unknown | `branch_rules` and `branch_protected` are `null`: both calls failed (rate limited) |
 | Trust | E4 No tracked secrets | Pass | No matches in tracked files |
 | Trust | E6 Workflow safety | Fix | `tests.yml` pins `actions/checkout@v4` by tag and sets no `permissions` |
-| Trust | E7 Security features | Fix | Private vulnerability reporting is disabled |
+| Trust | E7 Security features | Fix | Push protection is disabled and `dependabot_alerts` is `false` |
 | Layout | F2 Build output untracked | Fix | `tinyqueue.egg-info/` is tracked |
 
 **Top fixes**
