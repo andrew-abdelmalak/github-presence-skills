@@ -48,7 +48,7 @@ Community files progress:
 - **Commit convention:** follow [the detection rule in the file guide](references/file-guide.md#commit-convention).
 - **Sign-off requirements:** `Signed-off-by:` trailers mean DCO. A CLA bot in workflows means a CLA.
 - **Maintainers:** `gh api repos/OWNER/REPO/contributors --jq '.[0:5][].login'`, for CODEOWNERS candidates. Confirm them with the user.
-- **Labels:** `gh label list` shows which labels exist for the issue forms.
+- **Labels:** `gh label list --limit 200` shows which labels exist for the issue forms.
 - **Private vulnerability reporting:** `gh api repos/OWNER/REPO/private-vulnerability-reporting`.
 
 **4. Ask once**, in a single message, for what cannot be detected:

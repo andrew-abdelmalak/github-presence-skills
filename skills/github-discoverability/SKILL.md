@@ -59,7 +59,7 @@ gh api -X GET search/repositories -f q="topic:CANDIDATE" --jq .total_count
 - Prefer an existing spelling that people already use (for example, `machine-learning`) over a new variant.
 - Keep `curated` topics when they fit.
 - Drop candidates with almost no use unless the term is genuinely the project's niche.
-- Search is rate-limited, so check at most 20 candidates per run.
+- Each candidate costs two search calls, and search allows 30 calls a minute, so check at most 15 candidates a minute. After a 403 rate-limit error, wait for the reset (`gh api rate_limit --jq .resources.search`) instead of reading the error as "almost no use".
 
 **5. Website and name.**
 - **Website:** set it to the docs site, the package registry page, or a live demo, in that order. Never the repository's own URL. If a GitHub Pages site exists or `github-readme-writer` recommended one, use its URL once it is deployed.

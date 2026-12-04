@@ -32,6 +32,10 @@ HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 MD_LINK = re.compile(r"(!?)\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 # The outer link of a linked image, such as a badge: [![alt](img)](TARGET)
 LINKED_IMG = re.compile(r"\[!\[[^\]]*\]\([^)\s]+\)\]\(([^)\s]+)\)")
+# Reference-style links: [text][label] or [text][], defined by a "[label]: target" line.
+REF_USE = re.compile(r"\[([^\]]*)\]\[([^\]]*)\]")
+REF_DEF = re.compile(r"^\s{0,3}\[([^\]]+)\]:\s*<?([^\s>]+)")
+MD_IMG = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)")
 HTML_IMG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
 TOKEN = re.compile(r"\{\{[A-Z0-9_|#: .-]+\}\}")
 TODO = re.compile(r"\b(TODO|FIXME|XXX)\b")
@@ -118,8 +122,16 @@ def lint(
         if t := TOKEN.search(line):
             errors.append(f"line {n}: unfilled template token {t.group(0)}")
 
+    ref_defs = {
+        " ".join(m.group(1).lower().split())
+        for _, line in prose
+        if (m := REF_DEF.match(line))
+    }
     for n, line in prose:
         clean = re.sub(r"`[^`]*`", "", line)
+        for text_, label in REF_USE.findall(clean):
+            if " ".join((label or text_).lower().split()) not in ref_defs:
+                errors.append(f"line {n}: reference link [{label or text_}] has no definition")
         if TODO.search(clean):
             warnings.append(
                 f"line {n}: {TODO.search(clean).group(1)} marker left in the README"
@@ -133,9 +145,12 @@ def lint(
             if not re.search(r"(?<![\w-])alt\s*=", tag, re.IGNORECASE):
                 warnings.append(f"line {n}: <img> without alt text")
         links = MD_LINK.findall(clean) + [("", "link", t) for t in LINKED_IMG.findall(clean)]
-        for bang, label, target in links:
-            if bang and not label.strip():
+        if d := REF_DEF.match(clean):
+            links.append(("", "ref", d.group(2)))
+        for alt, target in MD_IMG.findall(clean):
+            if not alt.strip():
                 warnings.append(f"line {n}: image without alt text ({target})")
+        for _, _, target in links:
             for host, config in CI_BADGES.items():
                 if host in target and root is not None and not (root / config).exists():
                     warnings.append(
@@ -190,8 +205,13 @@ def self_test() -> None:
         assert len(lint(token, None)[0]) == 3, lint(token, None)
         for title in ("Name\n====\n\nOne line.\n", '<h1 align="center">Name</h1>\n\nOne line.\n'):
             assert lint(title, None)[0] == [], (title, lint(title, None))
+        empty = "# T\n\nOne line.\n\n[![](https://img.shields.io/x)](https://x.org)\n"
+        assert any("alt text" in w for w in lint(empty, repo, repo)[1]), lint(empty, repo, repo)
         badge = "# T\n\nOne line.\n\n[![License](https://img.shields.io/x)](NOPE)\n"
         assert any("NOPE" in e for e in lint(badge, repo, repo)[0]), lint(badge, repo, repo)
+        refs = "# T\n\nOne line.\n\n[a][g] [Guide][] [b][missing]\n\n[g]: /docs/guide.md\n[guide]: NOPE.md\n"
+        errs = lint(refs, repo, repo)[0]
+        assert len(errs) == 2 and any("[missing]" in e for e in errs) and any("NOPE.md" in e for e in errs), errs
         nested = "# T\n\nOne line.\n\n[a](guide.md)\n"
         assert lint(nested, repo, repo / "docs") == ([], []), lint(nested, repo, repo / "docs")
     print("self-test passed")

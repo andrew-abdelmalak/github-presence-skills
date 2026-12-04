@@ -32,7 +32,7 @@ cd {{REPO}}
 {{LINT_COMMAND}}
 ```
 
-CI runs the same checks on every pull request. A pull request with failing checks will not be merged.
+CI runs the same checks on every pull request. Make sure they pass before you ask for a review.
 
 ## Make your change
 

@@ -25,7 +25,7 @@ Produce a README that tells a first-time visitor what the project is, gets them 
 2. In `improve` mode, a short change summary before the file: what was kept, changed, added, and removed.
 3. The placeholder list, and a docs-site recommendation if the content outgrows one page.
 
-In `review` mode, the output is the findings only: run steps 1 to 4, lint the existing README in place (step 6, with its real path), check it against the outline and the judgment items, and report. Skip drafting (step 5) and writing (step 8); write no file.
+In `review` mode, the output is the findings only: run steps 1 to 4, lint the existing README in place (step 6, with its real path and `--readme-dir` set to the README's own folder), check it against the outline and the judgment items, and report. Skip drafting (step 5) and writing (step 8); write no file.
 
 ## Workflow
 

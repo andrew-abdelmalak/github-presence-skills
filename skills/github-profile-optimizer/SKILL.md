@@ -58,7 +58,7 @@ If `type` is `Organization`, follow the organization path in [the checklist](ref
 gh api -H "Accept: application/vnd.github.raw+json" repos/NAME/NAME/readme
 gh api -H "Accept: application/vnd.github.raw+json" repos/ORG/.github/contents/profile/README.md   # organizations
 # Pinned now, and everything pinnable (including repositories they contributed to)
-gh api graphql -F login=NAME -f query='query($login:String!){user(login:$login){
+gh api graphql -f login=NAME -f query='query($login:String!){user(login:$login){
   pinnedItems(first:6,types:[REPOSITORY,GIST]){nodes{...on Repository{nameWithOwner description stargazerCount pushedAt}...on Gist{name description}}}
   pinnableItems(first:100,types:[REPOSITORY]){nodes{...on Repository{nameWithOwner description stargazerCount pushedAt isFork isArchived primaryLanguage{name} owner{login}}}}}}'
 # External merged contributions

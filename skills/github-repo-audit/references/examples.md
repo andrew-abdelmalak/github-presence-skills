@@ -42,7 +42,7 @@ Local scan: `README.md` (41 lines, no install section). `pyproject.toml` declare
 **Output**
 
 ```markdown
-**tinyqueue audit:** 16 of 30 applicable checks pass. Critical: 4 open (A1, B3, B4, D1). (GitHub community health: 57%.)
+**tinyqueue audit:** 16 of 32 applicable checks pass. Critical: 4 open (A1, B3, B4, D1). (GitHub community health: 57%.)
 Goal: library for other developers, so B3, B4, and D1 are raised to Critical.
 Omitted from this table for brevity: C7 (Fix, Nice: no SUPPORT.md); C8, C10, D4 (N/A); E5, F1, F3, F4, F5 (Pass).
 
@@ -75,6 +75,8 @@ Omitted from this table for brevity: C7 (Fix, Nice: no SUPPORT.md); C8, C10, D4 
 | Trust | E2 Dependency updates | Fix | No `dependabot.yml` or Renovate config |
 | Trust | E3 Branch rules | Unknown | Rules endpoint returned no data (needs admin) |
 | Trust | E4 No tracked secrets | Pass | No matches in tracked files |
+| Trust | E6 Workflow safety | Fix | `tests.yml` pins `actions/checkout@v4` by tag and sets no `permissions` |
+| Trust | E7 Security features | Fix | Private vulnerability reporting is disabled |
 | Layout | F2 Build output untracked | Fix | `tinyqueue.egg-info/` is tracked |
 
 **Top fixes**
@@ -111,7 +113,7 @@ A private repository with no remote yet, about to be published. The local scan f
 
 | ID | Finding | Location | Action |
 |---|---|---|---|
-| G1 | Tracked file contains a credential assignment (`password=`) | `config/dev.env` line 3 | Rotate the credential. Delete the file, add `*.env` to `.gitignore`, and commit `config/dev.env.example` with placeholder values. |
+| G1 | Tracked file contains a credential assignment (`password=`) | `config/dev.env` | Rotate the credential. Delete the file, add `*.env` to `.gitignore`, and commit `config/dev.env.example` with placeholder values. |
 | G2 | An AWS access key ID pattern exists in history | commit `4f2a9c1`, `deploy/aws.sh` | Deactivate the key in AWS first. Then either rewrite history with `git filter-repo`, or publish a fresh repository without the old history. Deleting the line in a new commit is not enough. |
 | G4 | Internal hostname in documentation | `docs/setup.md` line 12 | Replace it with a placeholder such as `http://localhost:8080` |
 | G5 | No license | repository root | Choose a license. Run `github-community-files` (LICENSE). |

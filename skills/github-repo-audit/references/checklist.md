@@ -93,12 +93,12 @@ N/A for projects that do not ship versions, such as personal sites, notes, and c
 
 ## G. Before going public (pre-public mode)
 
-Any finding here **blocks** publishing until resolved. Report the file and line and the kind of finding, never the secret value.
+Any confirmed finding here **blocks** publishing until resolved. Report the file and the kind of finding, never the secret value; give line numbers only for findings that are not secrets, such as G4. A G1 or G2 pattern hit can be harmless, such as `token = os.getenv("TOKEN")`: ask the user to confirm each hit without printing the matched line yourself.
 
 | ID | Check | How |
 |---|---|---|
 | G1 | No secrets in tracked files | Search tracked files with `git grep -lIE -e '<pattern>'` (the `-e` keeps a pattern that starts with dashes from being read as an option), which prints file names only, never the match, for high-signal patterns: `-----BEGIN .*PRIVATE KEY-----`, `AKIA[0-9A-Z]{16}`, `ghp_[A-Za-z0-9]{36}`, `github_pat_`, `xox[baprs]-`, `sk-[A-Za-z0-9]{20,}`, `AIza[0-9A-Za-z_-]{35}`, and assignments to names containing `password`, `secret`, or `token`. If `gitleaks` is installed, offer `gitleaks detect --source . --redact`. |
-| G2 | No secrets in history | Secrets deleted from the current tree remain in history. Offer `gitleaks detect --source . --log-opts="--all" --redact` if installed. Otherwise sample with `git log --all -G '<pattern>' --format='%h %an %ad' --name-only` for the patterns above. It lists commits and files without printing the matched values; never use `git log -p` here. Any hit means: rotate the secret first, then rewrite history or start a fresh repository. |
+| G2 | No secrets in history | Secrets deleted from the current tree remain in history. Offer `gitleaks detect --source . --log-opts="--all" --redact` if installed. Otherwise sample with `git log --all -G '<pattern>' --format='%h %an %ad' --name-only` for the patterns above. It lists commits and files without printing the matched values; never use `git log -p` here. A confirmed hit means: rotate the secret first, then rewrite history or start a fresh repository. |
 | G3 | Author emails the owner is comfortable publishing | `git log --all --format='%ae' \| sort -u`. Flag personal or work emails, and suggest the GitHub `noreply` address for future commits. |
 | G4 | No internal references | Search for internal hostnames, `localhost` with ports in docs, absolute home paths (`/home/`, `/Users/`, `C:\Users\`), private IP ranges, and internal ticket IDs |
 | G5 | License chosen and present | C1 must pass before publishing |
