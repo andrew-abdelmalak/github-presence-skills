@@ -33,7 +33,8 @@ Both examples use a fictional repository, `acme-labs/tinyqueue`: a small Python 
   "tags": ["v0.4.0", "v0.3.0", "v0.2.0", "v0.1.0"],
   "workflows": [{"name": "tests", "path": ".github/workflows/tests.yml", "state": "active"}],
   "github_dir": [{"name": "workflows", "type": "dir"}],
-  "branch_rules": null
+  "branch_rules": null,
+  "branch_protected": null
 }
 ```
 
@@ -87,6 +88,9 @@ Omitted from this table for brevity: C7 (Fix, Nice: no SUPPORT.md); C8, C10, D4 
 5. Important: stop tracking `tinyqueue.egg-info/`: add it to `.gitignore`, then run `git rm -r --cached tinyqueue.egg-info`.
 6. Nice: add `.github/dependabot.yml` for `pip` and `github-actions`.
 7. Nice: design a social preview. `github-discoverability` writes the brief and an SVG you can export.
+
+**How to check the Unknowns**
+- E3 Branch rules: `gh api repos/acme-labs/tinyqueue/rules/branches/main` for rulesets and `gh api repos/acme-labs/tinyqueue/branches/main --jq .protected` for classic protection, or **Settings → Rules → Rulesets**.
 
 **Next step:** start with fix 1 by running `github-readme-writer`.
 ```
