@@ -54,6 +54,12 @@ Hi! I'd like to work on this. My plan: treat `-` as stdin in `cli.py` (reading t
 
 After approval the comment is posted. Work starts only after a maintainer replies; here, two days later: "Sounds good, go ahead."
 
+**Commands awaiting approval (step 5)**
+
+```bash
+gh issue comment 77 --repo acme-labs/logslice --body-file /tmp/logslice-77/comment.md
+```
+
 ## Step 7: pull request description (filled into their template)
 
 ```markdown
@@ -74,13 +80,11 @@ Fixes #77
 
 ````markdown
 ```bash
-gh issue comment 77 --repo acme-labs/logslice --body-file /tmp/logslice-77/comment.md
 gh repo fork --remote --remote-name fork   # inside the logslice clone
 git push -u fork feat/stdin-dash
 gh pr create --repo acme-labs/logslice --head dmitri-v:feat/stdin-dash \
   --title "feat(cli): read from stdin when path is -" --body-file /tmp/logslice-77/PR_BODY.md
 ```
-Post the comment first, and wait for a maintainer's go-ahead before running the rest.
 ````
 
 ## A refusal, for contrast

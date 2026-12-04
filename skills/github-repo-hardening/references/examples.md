@@ -50,7 +50,7 @@ Fictional repository `acme-labs/tinyqueue`: public, one maintainer, CI workflow 
 3. **Dependabot security updates** on, plus `.github/dependabot.yml` for `github-actions` and `pip`: weekly, grouped, `cooldown.default-days: 7`.
 4. **Private vulnerability reporting** on. Your SECURITY.md already links to it.
 5. **CodeQL default setup** on.
-6. **`tests.yml`:** pin `actions/checkout` and `actions/setup-python` to commit SHAs with version comments, and add `permissions: contents: read` at the top. I'll show the diff.
+6. **`tests.yml`:** pin `actions/checkout` and `actions/setup-python` to commit SHAs with version comments, and add `permissions: { contents: read }` at the top. I'll show the diff.
 
 **Commands awaiting approval**
 ```bash

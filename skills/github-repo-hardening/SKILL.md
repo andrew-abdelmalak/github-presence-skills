@@ -59,7 +59,7 @@ In a local clone, also read `.github/workflows/*.yml` and `.github/dependabot.ym
 3. Dependabot alerts and security updates, plus `.github/dependabot.yml` from [templates/dependabot.yml](templates/dependabot.yml) for the ecosystems actually in the repository
 4. Private vulnerability reporting (public repositories)
 5. CodeQL default setup (public repositories, or private ones with Code Security)
-6. GitHub Actions hardening: SHA-pinned actions, top-level `permissions: contents: read`, and no untrusted checkout under `pull_request_target`
+6. GitHub Actions hardening: SHA-pinned actions, top-level `permissions: { contents: read }`, and no untrusted checkout under `pull_request_target`
 7. Optionally, OpenSSF Scorecard with a badge, from [templates/scorecard.yml](templates/scorecard.yml): public repositories, or private ones with GitHub Advanced Security, which set `publish_results: false` and read results in code scanning instead of a public badge (others can run the Scorecard CLI locally)
 
 **5. Apply after approval.** Show every command and file in one block, and wait for an explicit yes. Create the ruleset as `active` (the template's default). `evaluate` mode, which previews a ruleset without enforcing it, exists only on GitHub Enterprise Cloud: offer it there, and show the `evaluate` payload and the later switch to `active` as their own commands.

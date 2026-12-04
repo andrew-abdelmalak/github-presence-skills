@@ -123,7 +123,7 @@ Commands inside these tables escape the pipe character as `\|` for Markdown. Typ
 | Practice | Why | How to check |
 |---|---|---|
 | Pin third-party actions to a full commit SHA, with the version in a comment: `uses: owner/action@<40-hex-sha> # v1.2.3` | A moved tag cannot change what runs | `grep -nE "^[[:space:]]*-?[[:space:]]*uses:[[:space:]]+['\"]?[^./'\"[:space:]]" .github/workflows/*.y*ml \| grep -vE '@([0-9a-f]{40}\|sha256:[0-9a-f]{64})'` |
-| Set `permissions: contents: read` at the top of each workflow, and raise it only per job | Limits what a compromised step can do with `GITHUB_TOKEN` | Workflows with no top-level `permissions:` key |
+| Set `permissions: { contents: read }` at the top of each workflow, and raise it only per job | Limits what a compromised step can do with `GITHUB_TOKEN` | Workflows with no top-level `permissions:` key |
 | Do not check out pull request code under `pull_request_target` | That trigger runs with secrets and write access | `grep -n pull_request_target .github/workflows/*.y*ml` |
 | Lint workflows with [actionlint](https://github.com/rhysd/actionlint), and audit them with [zizmor](https://github.com/zizmorcore/zizmor) | Catches syntax errors and dangerous patterns | Suggest it. Install nothing without approval. |
 

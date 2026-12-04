@@ -34,7 +34,7 @@ MD_LINK = re.compile(r"(!?)\[([^\]]*)\]\((<[^>]+>|[^)\s]+)(?:\s+\"[^\"]*\")?\)")
 LINKED_IMG = re.compile(r"\[!\[[^\]]*\]\([^)\s]+\)\]\(([^)\s]+)\)")
 # Reference-style links: [text][label] or [text][], defined by a "[label]: target" line.
 REF_USE = re.compile(r"\[([^\]]*)\]\[([^\]]*)\]")
-REF_DEF = re.compile(r"^\s{0,3}\[([^\]]+)\]:\s*<?([^\s>]+)")
+REF_DEF = re.compile(r"^\s{0,3}\[([^\]]+)\]:\s*(<[^>]+>|[^\s>]+)")
 MD_IMG = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)")
 HTML_IMG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
 TOKEN = re.compile(r"\{\{[A-Z0-9_|#: .-]+\}\}")
@@ -213,7 +213,7 @@ def self_test() -> None:
         refs = "# T\n\nOne line.\n\n[a][g] [Guide][] [b][missing]\n\n[g]: /docs/guide.md\n[guide]: NOPE.md\n"
         errs = lint(refs, repo, repo)[0]
         assert len(errs) == 2 and any("[missing]" in e for e in errs) and any("NOPE.md" in e for e in errs), errs
-        angle = "# T\n\nOne line.\n\n[a](<my file.md>) [b](<no file.md>)\n"
+        angle = "# T\n\nOne line.\n\n[a](<my file.md>) [b](<no file.md>) [c][s]\n\n[s]: <my file.md>\n"
         errs = lint(angle, repo, repo)[0]
         assert len(errs) == 1 and "no file.md" in errs[0], errs
         note = "# T\n\nOne line.[^1]\n\n[^1]: This is the note.\n"

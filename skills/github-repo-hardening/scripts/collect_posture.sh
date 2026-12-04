@@ -58,7 +58,7 @@ if [[ -n "$names" ]]; then
     # Any non-local uses: (actions, reusable workflows, docker://) not pinned to a commit SHA or image digest.
     unpinned=$(printf '%s\n' "$body" | grep -E "^[[:space:]]*-?[[:space:]]*uses:[[:space:]]+['\"]?[^./'\"[:space:]]" | grep -vcE '@([0-9a-f]{40}|sha256:[0-9a-f]{64})')
     # true only when a top-level permissions key exists and grants no write scope (write-all, contents: write, ...).
-    perms=$(printf '%s\n' "$body" | awk '/^permissions:/{f=1; v=$0; sub(/^permissions:[ \t]*/, "", v); if (v != "") {print v; exit}; print "{}"; next} f && /^[^ \t#]/{exit} f{print}')
+    perms=$(printf '%s\n' "$body" | awk '/^permissions:/{f=1; v=$0; sub(/^permissions:[ \t]*/, "", v); sub(/[ \t]*#.*/, "", v); if (v != "") {print v; exit}; print "{}"; next} f && /^[^ \t#]/{exit} f{l=$0; sub(/[ \t]*#.*/, "", l); print l}')
     if [ -n "$perms" ] && ! printf '%s\n' "$perms" | grep -qi 'write'; then top_perms=true; else top_perms=false; fi
     prt=$(printf '%s\n' "$body" | grep -q 'pull_request_target' && echo true || echo false)
     items+=("{\"file\":\"${name}\",\"unpinned_uses\":${unpinned:-0},\"top_level_permissions\":${top_perms},\"pull_request_target\":${prt}}")
