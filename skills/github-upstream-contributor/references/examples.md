@@ -52,6 +52,8 @@ The search returned 30 `good first issue` results updated in the last 90 days. A
 Hi! I'd like to work on this. My plan: treat `-` as stdin in `cli.py` (reading text mode, so `--format auto` detection still sees the first lines), add a test that pipes a small JSON log in, and update the README example. I expect to open a PR within a week.
 ```
 
+After approval the comment is posted. Work starts only after a maintainer replies; here, two days later: "Sounds good, go ahead."
+
 ## Step 7: pull request description (filled into their template)
 
 ```markdown

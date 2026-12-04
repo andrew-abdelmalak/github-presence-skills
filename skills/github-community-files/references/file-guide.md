@@ -79,7 +79,7 @@ This is orientation, not legal advice. For anything with commercial or employer 
 
 Procedure:
 1. Check for license constraints: an employer's policy, licenses of copied code, and dependency licenses. GPL dependencies matter most for permissive projects that distribute bundled builds.
-2. Fetch the text: `gh api licenses/KEY --jq .body > LICENSE`.
+2. Fetch the text to a scratch file: `gh api licenses/KEY --jq .body > /ABSOLUTE/SCRATCH/LICENSE`. If the repository already has a LICENSE, show the diff and get approval before replacing it.
 3. Replace `[year]` with the current year and `[fullname]` with the copyright holder (a person or organization the user confirms).
 4. For documentation or data with no code, Creative Commons licenses such as CC BY 4.0 are common. GitHub's license API offers only `cc0-1.0` from that family, so take any other CC text from creativecommons.org.
 
@@ -88,11 +88,12 @@ Procedure:
 Use Contributor Covenant 3.0, the current version, unless the project already uses another code.
 
 ```bash
-mkdir -p .github
 gh api -H "Accept: application/vnd.github.raw+json" \
   "repos/EthicalSource/contributor_covenant/contents/content/version/3/0/code_of_conduct.md?ref=release" \
-  | awk 'BEGIN{n=0} /^\+\+\+$/{n++; next} n>=2' > .github/CODE_OF_CONDUCT.md
+  | awk 'BEGIN{n=0} /^\+\+\+$/{n++; next} n>=2' > /ABSOLUTE/SCRATCH/CODE_OF_CONDUCT.md
 ```
+
+If a code of conduct already exists, show the diff before replacing it. Then run `mkdir -p .github` and move the scratch file to `.github/CODE_OF_CONDUCT.md`.
 
 Then:
 1. Replace `[NOTE: describe your means of reporting here.]` with the contact the user provides: an email address or a form. A GitHub username alone is not a private channel.

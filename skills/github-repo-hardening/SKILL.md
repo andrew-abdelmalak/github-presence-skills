@@ -71,7 +71,7 @@ In a local clone, also read `.github/workflows/*.yml` and `.github/dependabot.ym
 Shared rules: [operating-rules.md](references/shared/operating-rules.md). Additional rules for this skill:
 
 - **Never lock the owner out.** For solo maintainers, use 0 required approvals (pull requests and checks are still required), or add the owner as a bypass actor. Never set required approvals at or above the number of people who can approve.
-- **Required checks must match real check names** that have already run at least once. Otherwise every pull request blocks forever.
+- **Required checks must match real check names** that have already run at least once, and that run on every pull request to the target branch. A check skipped by `paths` or `branches` filters stays pending and blocks the merge forever.
 - **No blanket auto-merge for bot pull requests.** Dependabot pull requests get the same CI and review as human ones.
 - **State limits honestly.** Push protection blocks known secret patterns only. A Scorecard score summarizes practices; it is not a security guarantee.
 - **Do not disable** existing protections, or delete rulesets, unless the user asks for that exact change.
