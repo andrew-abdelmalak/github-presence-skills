@@ -4,7 +4,8 @@ Pins are the most-viewed part of a profile after the README. They should show th
 
 ## Candidate pool
 
-Take candidates from `pinnableItems` (see SKILL.md step 2). It includes the user's own repositories and repositories owned by others that they contributed to, where a contribution can be just an issue. Before recommending another owner's repository, confirm the user has merged pull requests or commits there (`gh search prs --author NAME --merged repo:OWNER/REPO`). Exclude:
+Take candidates from `pinnableItems` (see SKILL.md step 2). It includes the user's own repositories and repositories owned by others that they contributed to, where a contribution can be just an issue. Before recommending another owner's repository, confirm the user has merged pull requests or commits there: `gh search prs --author NAME --merged repo:OWNER/REPO`, or for team repositories where people push directly, `gh api "repos/OWNER/REPO/commits?author=NAME&per_page=1" --jq length`. Exclude:
+- The profile repository `NAME/NAME` itself.
 - Archived repositories, unless they are a notable finished project.
 - Forks with no commits of the user's own. Pin the upstream repository they contributed to instead, if it is pinnable.
 - Course exercises, tutorial clones, and empty or "hello world" repositories, unless the goal is `learning` and nothing better exists.
