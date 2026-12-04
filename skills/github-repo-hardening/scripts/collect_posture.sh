@@ -57,7 +57,8 @@ if [[ -n "$names" ]]; then
     }
     # Any non-local uses: (actions, reusable workflows, docker://) not pinned to a commit SHA or image digest.
     unpinned=$(printf '%s\n' "$body" | grep -E "^[[:space:]]*-?[[:space:]]*uses:[[:space:]]+['\"]?[^./'\"[:space:]]" | grep -vcE '@([0-9a-f]{40}|sha256:[0-9a-f]{64})')
-    top_perms=$(printf '%s\n' "$body" | grep -qE '^permissions:' && echo true || echo false)
+    # write-all grants every scope, so it counts as no least-privilege block.
+    top_perms=$(printf '%s\n' "$body" | grep -E '^permissions:' | grep -qvE "^permissions:[[:space:]]*['\"]?write-all" && echo true || echo false)
     prt=$(printf '%s\n' "$body" | grep -q 'pull_request_target' && echo true || echo false)
     items+=("{\"file\":\"${name}\",\"unpinned_uses\":${unpinned:-0},\"top_level_permissions\":${top_perms},\"pull_request_target\":${prt}}")
   done <<< "$names"

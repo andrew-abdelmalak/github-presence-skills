@@ -43,7 +43,7 @@ Family progress:
 **1. Select the family.**
 
 ```bash
-gh repo list OWNER --source --no-archived --limit 200 --topic TOPIC \
+gh repo list OWNER --source --no-archived --limit 1000 --topic TOPIC \
   --json name,description,repositoryTopics,licenseInfo,defaultBranchRef,url,isPrivate,pushedAt
 ```
 

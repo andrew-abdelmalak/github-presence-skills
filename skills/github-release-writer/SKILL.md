@@ -50,7 +50,7 @@ git tag --sort=-v:refname | head -10
 gh release list --limit 10 --exclude-drafts
 ```
 
-The previous release is the newest tag that has a published release (drafts are excluded above, so an unpublished draft never sets the range). If tags exist without releases, say so: the audit calls this D1. Offer to backfill notes for the newest tag.
+The previous release is the newest tag that has a published release (drafts are excluded above, so an unpublished draft never sets the range). If tags exist without releases, say so: the audit calls this D1. Offer to backfill notes for the newest tag. Before proposing a new release, run `gh release view vX.Y.Z` for the proposed tag: drafts are hidden above, and if a draft for that tag exists, propose `gh release edit vX.Y.Z --notes-file ...` instead of `gh release create`.
 
 **2. Collect changes.**
 
