@@ -108,7 +108,7 @@ Configuration choices:
 
 **Stops:** common vulnerability patterns merging unnoticed, for languages CodeQL supports.
 
-**Check:** `gh api repos/OWNER/REPO/code-scanning/default-setup --jq .state`
+**Check:** `gh api repos/OWNER/REPO/code-scanning/default-setup --jq .state`. If it is `not-configured`, also check for advanced setup (a CodeQL workflow in `.github/workflows/`, or `gh api "repos/OWNER/REPO/code-scanning/analyses?per_page=1"`). An active advanced setup counts as on; do not enable default setup over it.
 
 **Apply:** `gh api -X PATCH repos/OWNER/REPO/code-scanning/default-setup -f state=configured`
 
