@@ -61,7 +61,7 @@ git log PREV_TAG..END --no-merges --format='%h%x09%s%x09%an'
 # PREV_TAG_TIME and END_TIME are full timestamps (git log -1 --format=%cI PREV_TAG), not dates,
 # so a pull request merged earlier on the tag's day is not listed again
 gh pr list --state merged --base DEFAULT_BRANCH --search "merged:PREV_TAG_TIME..END_TIME" \
-  --json number,title,labels,author,body --limit 200
+  --json number,title,labels,author,body --limit 1000
 ```
 
 Optionally, ask GitHub for its generated draft as a cross-check. It needs write access and saves nothing:

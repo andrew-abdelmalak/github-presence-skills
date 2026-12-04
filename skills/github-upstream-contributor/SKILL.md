@@ -58,6 +58,8 @@ Repeat with `--label "help wanted"`. Use a date about 90 days back. Filter out a
 ```bash
 gh api "repos/OWNER/REPO/issues/NUMBER/timeline?per_page=100" \
   --jq '[.[] | select(.event=="cross-referenced") | .source.issue | select(.pull_request != null) | {number, state, url: .html_url}]'
+# Pull requests linked by hand in the issue sidebar appear only here:
+gh api graphql -F n=NUMBER -f query='query($n:Int!){repository(owner:"OWNER",name:"REPO"){issue(number:$n){closedByPullRequestsReferences(first:10){nodes{number state url}}}}}'
 ```
 
 An open linked pull request, or a recent "I'm working on this" comment, means pick another issue.

@@ -30,12 +30,15 @@ Many projects now state a policy on AI-assisted contributions. Check before writ
 
 ```bash
 for f in CONTRIBUTING.md .github/CONTRIBUTING.md docs/CONTRIBUTING.md AI_POLICY.md .github/AI_POLICY.md docs/AI_POLICY.md AGENTS.md CLAUDE.md README.md .github/pull_request_template.md .github/PULL_REQUEST_TEMPLATE.md pull_request_template.md PULL_REQUEST_TEMPLATE.md docs/pull_request_template.md; do
-  gh api -H "Accept: application/vnd.github.raw+json" "repos/OWNER/REPO/contents/$f" 2>/dev/null \
-    | grep -n -i -E "(^|[^[:alnum:]_])AI([^[:alnum:]_]|$)|LLM|large language|copilot|chatgpt|claude|generated" && echo "  ^ in $f"
+  if ! body=$(gh api -H "Accept: application/vnd.github.raw+json" "repos/OWNER/REPO/contents/$f" 2>&1); then
+    case "$body" in *"HTTP 404"*) ;; *) echo "  ? could not read $f: treat the policy as unknown" ;; esac
+    continue
+  fi
+  printf '%s\n' "$body" | grep -n -i -E "(^|[^[:alnum:]_])AI([^[:alnum:]_]|$)|LLM|large language|copilot|chatgpt|claude|generated" && echo "  ^ in $f"
 done
 ```
 
-The scan only points at candidate lines, and it hides fetch errors. Read CONTRIBUTING and any AI policy file in full before deciding, and if one of them could not be fetched for a reason other than 404, treat the policy as unknown and ask the user. If the project uses several pull request templates, also list `gh api repos/OWNER/REPO/contents/.github/PULL_REQUEST_TEMPLATE --jq '.[].path'` and scan each file the same way.
+The scan only points at candidate lines. Read CONTRIBUTING and any AI policy file in full before deciding, and if one of them could not be fetched for a reason other than 404, treat the policy as unknown and ask the user. If the project uses several pull request templates, also list `gh api repos/OWNER/REPO/contents/.github/PULL_REQUEST_TEMPLATE --jq '.[].path'` and scan each file the same way.
 
 | Policy found | Action |
 |---|---|
