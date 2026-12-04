@@ -58,7 +58,9 @@ The previous release is the newest tag that has a published release (drafts are 
 # END is HEAD, or the tag itself when backfilling notes for an existing tag.
 # For a first release (no PREV_TAG), run git log END instead of PREV_TAG..END.
 git log PREV_TAG..END --no-merges --format='%h%x09%s%x09%an'
-gh pr list --state merged --base DEFAULT_BRANCH --search "merged:PREV_TAG_DATE..END_DATE" \
+# PREV_TAG_TIME and END_TIME are full timestamps (git log -1 --format=%cI PREV_TAG), not dates,
+# so a pull request merged earlier on the tag's day is not listed again
+gh pr list --state merged --base DEFAULT_BRANCH --search "merged:PREV_TAG_TIME..END_TIME" \
   --json number,title,labels,author,body --limit 200
 ```
 

@@ -37,7 +37,7 @@ REF_USE = re.compile(r"\[([^\]]*)\]\[([^\]]*)\]")
 REF_DEF = re.compile(r"^\s{0,3}\[([^\]]+)\]:\s*(<[^>]+>|[^\s>]+)")
 MD_IMG = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)")
 HTML_IMG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
-TOKEN = re.compile(r"\{\{[A-Z0-9_|#: .-]+\}\}")
+TOKEN = re.compile(r"\{\{@?[A-Z][A-Z0-9_|#: .-]*\}\}")  # not Go templates such as {{.ID}}
 TODO = re.compile(r"\b(TODO|FIXME|XXX)\b")
 BADGE = re.compile(
     r"!\[[^\]]*\]\((https://(img\.shields\.io|github\.com/[^)]+/badge\.svg|[^)]*badge)[^)]*)\)"
@@ -202,6 +202,7 @@ def self_test() -> None:
         (repo / "logo.png").write_text("x")
         links = "# T\n\nOne line.\n\n[a](/docs/guide.md) [b](my%20file.md) ![c](logo.png?raw=true)\n"
         assert lint(links, repo, repo) == ([], []), lint(links, repo, repo)
+        assert lint('# T\n\nOne line.\n\n```bash\ndocker ps --format "{{.ID}}"\n```\n', None) == ([], [])
         token = "# T\n\nOne line.\n\n```{{SHELL_LANGUAGE}}\n{{INSTALL_COMMAND}}\n```\n\nSet `{{OPTION}}`.\n"
         assert len(lint(token, None)[0]) == 3, lint(token, None)
         for title in ("Name\n====\n\nOne line.\n", '<h1 align="center">Name</h1>\n\nOne line.\n'):

@@ -86,7 +86,7 @@ Omitted from this table for brevity: C7 (Fix, Nice: no SUPPORT.md); C8, C10, D4 
 3. Critical: write a description and 8 to 12 topics. Run `github-discoverability`.
 4. Important: add SECURITY.md, a code of conduct, and issue forms, and enable private vulnerability reporting. Run `github-community-files`.
 5. Important: stop tracking `tinyqueue.egg-info/`: add it to `.gitignore`, then run `git rm -r --cached tinyqueue.egg-info`.
-6. Nice: add `.github/dependabot.yml` for `pip` and `github-actions`.
+6. Important: pin `tests.yml` actions to commit SHAs with top-level `permissions`, and add `.github/dependabot.yml` for `pip` and `github-actions` (E6, E2). Run `github-repo-hardening`.
 7. Nice: design a social preview. `github-discoverability` writes the brief and an SVG you can export.
 
 **How to check the Unknowns**

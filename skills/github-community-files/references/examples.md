@@ -76,17 +76,17 @@ CI runs the same checks on every pull request. Make sure they pass before you as
 
 ## Commit messages
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary`, for example `fix(worker): stop retrying after max_attempts`. Use `feat` for new features and `fix` for bug fixes, and add `!` after the type for breaking changes. Release notes are generated from these messages.
+This project uses [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary`, for example `fix(worker): stop retrying after max_attempts`. Use `feat` for new features and `fix` for bug fixes, and add `!` after the type for breaking changes.
 
 ## Open a pull request
 
 1. Push your branch to your fork and open a pull request against `main`.
-2. Fill in the pull request template, and link the issue it resolves (`Fixes #123`).
+2. Link the issue it resolves (`Fixes #123`) in the description.
 3. A maintainer will review it. Expect questions; they are part of the process.
 
 ## Report a bug or request a feature
 
-Use the [issue forms](https://github.com/acme-labs/tinyqueue/issues/new/choose). For security problems, follow [SECURITY.md](SECURITY.md) instead. Never report vulnerabilities in a public issue.
+Open an [issue](https://github.com/acme-labs/tinyqueue/issues/new). For security problems, follow [SECURITY.md](SECURITY.md) instead. Never report vulnerabilities in a public issue.
 
 ## License
 

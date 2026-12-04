@@ -23,7 +23,7 @@ Get a repository's short metadata right: the description, topics, website, name,
 
 1. **Current and proposed** metadata, side by side: description, topics, website, and the name if relevant.
 2. **Topic evidence**: for each proposed topic, whether GitHub curates it and how many repositories use it.
-3. **Social preview brief**, and an SVG starter written to `.github/social-preview.svg` if the user wants one.
+3. **Social preview brief**, and an SVG starter written to a scratch folder outside the repository if the user wants one.
 4. **Commands awaiting approval**: one `gh repo edit` command.
 
 ## Workflow
@@ -65,7 +65,7 @@ gh api -X GET search/repositories -f q="topic:CANDIDATE" --jq .total_count
 - **Website:** set it to the docs site, the package registry page, or a live demo, in that order. Never the repository's own URL. If a GitHub Pages site exists or `github-readme-writer` recommended one, use its URL once it is deployed.
 - **Name:** suggest a rename only when the name is misleading or unsearchable, and the project is young. Always list the side effects in [github-facts.md](references/shared/github-facts.md#repository-metadata): Pages project URLs change, and `uses:` references to actions break.
 
-**6. Social preview.** Write the brief from [references/social-preview.md](references/social-preview.md). If the user wants a starter image, fill [templates/social-preview.svg](templates/social-preview.svg) with the real name, description, and colors. Write it to `.github/social-preview.svg`, and give the export command. Upload happens in the Settings UI, so say so.
+**6. Social preview.** Write the brief from [references/social-preview.md](references/social-preview.md). If the user wants a starter image, fill [templates/social-preview.svg](templates/social-preview.svg) with the real name, description, and colors. Write it to `/ABSOLUTE/SCRATCH/social-preview.svg`, outside the repository, and give the export command. Upload happens in the Settings UI, so say so.
 
 **7. Present and apply.** Show the current and proposed table, then the single command:
 
