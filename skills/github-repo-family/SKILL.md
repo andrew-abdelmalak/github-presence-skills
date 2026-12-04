@@ -76,13 +76,13 @@ Or list without `--topic` and filter by name prefix. Show the selected list and 
 - **Repositories only on GitHub:** prefer one pull request per repository. Show the commands, and run them after an explicit yes:
 
   ```bash
-  # A fresh folder and a dated branch, so a re-run never collides with an earlier clone or branch
-  d=$(mktemp -d) && gh repo clone OWNER/REPO "$d/REPO" -- --depth 1
-  git -C "$d/REPO" switch -c docs/related-projects-YYYYMMDD
+  # A fresh scratch folder and a dated branch, so a re-run never collides with an earlier clone or branch
+  gh repo clone OWNER/REPO /ABSOLUTE/SCRATCH/REPO -- --depth 1
+  git -C /ABSOLUTE/SCRATCH/REPO switch -c docs/related-projects-YYYYMMDD
   # edit README_PATH (from step 2: README.md, .github/README.md, or docs/README.md)
-  git -C "$d/REPO" add README_PATH
-  git -C "$d/REPO" commit -m "docs: add related projects section"   # or "docs: update related projects" on a re-run
-  git -C "$d/REPO" push -u origin docs/related-projects-YYYYMMDD
+  git -C /ABSOLUTE/SCRATCH/REPO add README_PATH
+  git -C /ABSOLUTE/SCRATCH/REPO commit -m "docs: add related projects section"   # or "docs: update related projects" on a re-run
+  git -C /ABSOLUTE/SCRATCH/REPO push -u origin docs/related-projects-YYYYMMDD
   gh pr create --repo OWNER/REPO --head docs/related-projects-YYYYMMDD --title "docs: add related projects section" --body "Adds the shared related-projects block for the FAMILY family."
   ```
 

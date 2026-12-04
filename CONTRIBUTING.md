@@ -48,7 +48,7 @@ agy plugin validate .   # if the Antigravity CLI is installed
 d=$(mktemp -d); CODEX_HOME=$d codex plugin marketplace add . && CODEX_HOME=$d codex plugin add github-presence-skills@github-presence-skills   # Codex has no validate command; a throwaway CODEX_HOME tests the install
 ```
 
-CI runs the checker, the README linter, and `bash -n`, plus the official `skills-ref` validator and `reuse lint`. It does not run the Claude, Antigravity, or Codex plugin checks, so run those yourself. Evals call the model, so they are not part of CI. Run the cases for the skill you changed before opening a pull request:
+CI runs the checker, the README linter, and `bash -n`, plus the official `skills-ref` validator and `reuse lint`. It also runs `claude plugin validate`, but not the Antigravity or Codex checks, so run those yourself. Evals call the model, so they are not part of CI. Run the cases for the skill you changed before opening a pull request:
 
 ```bash
 claude plugin eval . --case '<skill-prefix>-*' --runs 1 --ablation none

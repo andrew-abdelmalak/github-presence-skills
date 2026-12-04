@@ -17,6 +17,10 @@ The GitHub release title is the version tag, or follows the repository's earlier
 
 - {{BUG_EFFECT_THAT_IS_NOW_GONE}} (#{{PR}})
 
+## Changed
+
+- {{CHANGED_DEPRECATED_OR_REMOVED_BEHAVIOR}} (#{{PR}})
+
 ## Other changes
 
 <details>
