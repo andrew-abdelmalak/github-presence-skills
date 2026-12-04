@@ -48,7 +48,7 @@ bash "${CLAUDE_SKILL_DIR}/scripts/collect_posture.sh" OWNER/REPO
 
 In agents without `CLAUDE_SKILL_DIR`, replace `${CLAUDE_SKILL_DIR}` with the full path to this skill's folder and keep the user's repository as the working directory.
 
-In a local clone, also read `.github/workflows/*.yml` and `.github/dependabot.yml` directly. The script only samples remote workflow files. Exit code 4 means the repository was not found or is not visible to the signed-in account: confirm the name with the user.
+In a local clone, also read `.github/workflows/*.y*ml` and `.github/dependabot.y*ml` directly. The script only samples remote workflow files. Exit code 4 means the repository was not found or is not visible to the signed-in account: confirm the name with the user.
 
 **3. Check plan limits** in [github-facts.md](references/shared/github-facts.md#rulesets-and-security-features) and [references/controls.md](references/controls.md#plan-limits). Rulesets on private repositories need GitHub Pro, Team, or Enterprise Cloud. Code scanning and secret scanning on private organization repositories need GitHub Code Security or Secret Protection; user-owned private repositories cannot use them. Report these as **Not available on this plan**, with what unlocks them, rather than as failures.
 

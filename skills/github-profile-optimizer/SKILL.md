@@ -55,14 +55,16 @@ If `type` is `Organization`, follow the organization path in [the checklist](ref
 
 ```bash
 # Profile README. Users: repo NAME/NAME. Organizations: profile/README.md in ORG/.github
-gh api -H "Accept: application/vnd.github.raw+json" repos/NAME/NAME/readme
+# Only a public NAME/NAME with README.md at its root is shown (the /readme endpoint also finds .github/ and docs/)
+gh repo view NAME/NAME --json visibility --jq .visibility
+gh api -H "Accept: application/vnd.github.raw+json" repos/NAME/NAME/contents/README.md
 gh api -H "Accept: application/vnd.github.raw+json" repos/ORG/.github/contents/profile/README.md   # organizations
 # Pinned now, and everything pinnable (including repositories they contributed to)
 gh api graphql -f login=NAME -f query='query($login:String!){user(login:$login){
   pinnedItems(first:6,types:[REPOSITORY,GIST]){nodes{...on Repository{nameWithOwner description stargazerCount pushedAt}...on Gist{name description}}}
   pinnableItems(first:100,types:[REPOSITORY]){nodes{...on Repository{nameWithOwner description stargazerCount pushedAt isFork isArchived primaryLanguage{name} owner{login}}}}}}'
-# External merged contributions
-gh search prs --author NAME --merged --limit 100 --json repository,title,url
+# External merged contributions (excluding the user's own repositories)
+gh search prs --author NAME --merged --limit 100 --json repository,title,url -- -user:NAME
 ```
 
 For an organization, replace `user(login:)` with `organization(login:)`. Organizations have `pinnedItems` and `pinnableItems` too. The avatar and the private-contributions setting are not visible through the API, and pinned items are visible only through `gh` GraphQL (not the connector or pasted text). Mark those checks **Check visually** and ask the user to confirm.
