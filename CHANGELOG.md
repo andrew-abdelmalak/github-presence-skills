@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-04
+
 ### Added
 
 - `github-readme-writer`: a `review` mode that reports findings and writes nothing. `lint_readme.py` gains `--readme-dir`, so a draft is checked as if it sat in `.github/` or `docs/`.
@@ -125,7 +127,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OpenSSF Scorecard workflow for this repository.
 - REUSE licensing: MIT for the package, CC0-1.0 for `skills/*/templates/`, CC-BY-SA-4.0 for `CODE_OF_CONDUCT.md`.
 
-[Unreleased]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.3.0...v0.4.0
