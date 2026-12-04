@@ -40,7 +40,7 @@ Community files progress:
 
 **1. Find existing files** in `.github/`, root, and `docs/`. Note which already exist, and do not overwrite them silently. If `gh` works, also check `gh api repos/OWNER/.github/contents --jq '.[].name'` and, for default issue forms and `FUNDING.yml`, `gh api repos/OWNER/.github/contents/.github --jq '.[].name'`, plus `gh api repos/OWNER/.github/contents/docs --jq '.[].name'` (GitHub also reads defaults from `docs/`; a 404 means none). If `gh repo view OWNER/.github --json visibility --jq .visibility` is not `PUBLIC`, its files are not defaults. Files in a public one already act as defaults, and a new per-repository file overrides them. Say which applies.
 
-**2. Choose the file set** from the request, or from the audit's area C fixes. Use [references/file-guide.md](references/file-guide.md#which-files-a-project-needs) to decide on SUPPORT, CODEOWNERS, FUNDING, and CITATION.
+**2. Choose the file set** from the request, or from the audit's area C fixes. If every applicable file already exists, draft nothing new: report the inventory, run the step 6 checks on the existing files to surface drift (stale versions, broken links, missing labels), and propose fixes only for what they find. Use [references/file-guide.md](references/file-guide.md#which-files-a-project-needs) to decide on SUPPORT, CODEOWNERS, FUNDING, and CITATION.
 
 **3. Learn the real workflow.** Detect, never assume:
 - **Setup, test, lint, and build commands.** CI workflow steps are the most reliable source, then the Makefile or justfile, then manifest scripts.
