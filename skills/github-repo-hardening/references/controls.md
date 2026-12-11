@@ -22,6 +22,7 @@ Each control states what it stops, how to check it, how to apply it, and its lim
 | Code scanning (CodeQL) | Free | Organization repositories need GitHub Code Security |
 | Dependabot alerts and updates | Free | Free |
 | Private vulnerability reporting | Free | Not offered |
+| OpenSSF Scorecard action | Free; results and badge are public | Needs GitHub Advanced Security, else use the Scorecard CLI ([scorecard-action README](https://github.com/ossf/scorecard-action)) |
 
 Source: GitHub Docs feature-availability notes (see [github-facts.md](shared/github-facts.md#rulesets-and-security-features)). When an API call returns a plan or availability error, report it and the plan that unlocks the control. Do not retry.
 
@@ -29,7 +30,7 @@ Source: GitHub Docs feature-availability notes (see [github-facts.md](shared/git
 
 **Stops:** direct pushes, force pushes, and deletion of the default branch, and merges that skip CI.
 
-**Why rulesets over classic branch protection:** rulesets apply to admins unless they are listed as bypass actors, several rulesets combine, and `evaluate` mode previews the effect before enforcing (plan permitting).
+**Why rulesets over classic branch protection:** rulesets apply to admins unless they are listed as bypass actors, several rulesets combine, and `evaluate` mode previews the effect before enforcing (GitHub Enterprise Cloud only).
 
 **Check:**
 
@@ -41,7 +42,7 @@ gh ruleset check DEFAULT_BRANCH --repo OWNER/REPO
 **Apply:** fill [../templates/ruleset-default-branch.json](../templates/ruleset-default-branch.json), then:
 
 ```bash
-gh api -X POST repos/OWNER/REPO/rulesets --input ruleset.json
+gh api -X POST repos/OWNER/REPO/rulesets --input /ABSOLUTE/PATH/ruleset.json   # write the filled template outside the repository
 ```
 
 Choices to make with the user:
@@ -107,7 +108,7 @@ Configuration choices:
 
 **Stops:** common vulnerability patterns merging unnoticed, for languages CodeQL supports.
 
-**Check:** `gh api repos/OWNER/REPO/code-scanning/default-setup --jq .state`
+**Check:** `gh api repos/OWNER/REPO/code-scanning/default-setup --jq .state`. If it is `not-configured`, also check for advanced setup (a CodeQL workflow in `.github/workflows/`, or `gh api "repos/OWNER/REPO/code-scanning/analyses?tool_name=CodeQL&per_page=1"`, since Scorecard uploads count as analyses too). An active advanced setup counts as on; do not enable default setup over it.
 
 **Apply:** `gh api -X PATCH repos/OWNER/REPO/code-scanning/default-setup -f state=configured`
 
@@ -117,11 +118,13 @@ Configuration choices:
 
 These are file changes, so they go through the normal file workflow, then a pull request or commit after approval.
 
+Commands inside these tables escape the pipe character as `\|` for Markdown. Type each `\|` as a plain `|` when you run them.
+
 | Practice | Why | How to check |
 |---|---|---|
-| Pin third-party actions to a full commit SHA, with the version in a comment: `uses: owner/action@<40-hex-sha> # v1.2.3` | A moved tag cannot change what runs | `grep -nE 'uses: [^@]+@' .github/workflows/*.yml \| grep -vE '@[0-9a-f]{40}'` |
-| Set `permissions: contents: read` at the top of each workflow, and raise it only per job | Limits what a compromised step can do with `GITHUB_TOKEN` | Workflows with no top-level `permissions:` key |
-| Do not check out pull request code under `pull_request_target` | That trigger runs with secrets and write access | `grep -n pull_request_target .github/workflows/*.yml` |
+| Pin third-party actions to a full commit SHA, with the version in a comment: `uses: owner/action@<40-hex-sha> # v1.2.3` | A moved tag cannot change what runs | `grep -nE "^[[:space:]]*-?[[:space:]]*uses:[[:space:]]+['\"]?[^./'\"[:space:]]" .github/workflows/*.y*ml \| grep -vE '@([0-9a-f]{40}\|sha256:[0-9a-f]{64})'` |
+| Set `permissions: { contents: read }` at the top of each workflow, and raise it only per job | Limits what a compromised step can do with `GITHUB_TOKEN` | Workflows with no top-level `permissions:` key |
+| Do not check out pull request code under `pull_request_target` | That trigger runs with secrets and write access | `grep -n pull_request_target .github/workflows/*.y*ml` |
 | Lint workflows with [actionlint](https://github.com/rhysd/actionlint), and audit them with [zizmor](https://github.com/zizmorcore/zizmor) | Catches syntax errors and dangerous patterns | Suggest it. Install nothing without approval. |
 
 To find a SHA for a tag: `gh api repos/OWNER/ACTION/git/ref/tags/vX.Y.Z --jq .object`. If `type` is `tag`, resolve it once more with `gh api repos/OWNER/ACTION/git/tags/SHA --jq .object.sha`. Pinned SHAs are kept current by Dependabot's `github-actions` ecosystem.
@@ -130,6 +133,7 @@ To find a SHA for a tag: `gh api repos/OWNER/ACTION/git/ref/tags/vX.Y.Z --jq .ob
 
 [OpenSSF Scorecard](https://github.com/ossf/scorecard) scores a repository on checks such as Branch-Protection, Code-Review, Dangerous-Workflow, Dependency-Update-Tool, Pinned-Dependencies, Security-Policy, Signed-Releases, and Token-Permissions.
 
-- **Look up existing results** (read-only, works for any repository Scorecard has scanned): `curl -s https://api.scorecard.dev/projects/github.com/OWNER/REPO | jq '{score, date, checks: [.checks[] | {name, score}]}'`
+- **Look up existing results** (read-only, public repositories only: the call sends the repository name to `api.scorecard.dev`, so never run it for a private repository): `curl -fsS https://api.scorecard.dev/projects/github.com/OWNER/REPO | jq '{score, date, checks: [.checks[] | {name, score}]}'`
+  An HTTP 404 means Scorecard has not scanned the repository yet.
 - **Publish results and a badge:** add [../templates/scorecard.yml](../templates/scorecard.yml). It needs `publish_results: true` and `id-token: write` on the job. The badge is then `[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/OWNER/REPO/badge)](https://scorecard.dev/viewer/?uri=github.com/OWNER/REPO)`.
 - Use the per-check results to choose the next fixes. Do not chase the number itself.

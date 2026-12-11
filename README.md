@@ -148,7 +148,7 @@ Everything runs on your machine with your own credentials. The skills never ask 
 | `gh` commands: reads such as `gh repo view` and `gh api` GET requests, and changes such as `gh repo edit`, `gh pr create`, or `gh release create` after approval | Most skills | GitHub, as your signed-in `gh` account |
 | GitHub connector tools, when `gh` is unavailable | Most skills | GitHub, through the connector you set up |
 | `collect_repo_facts.sh` and `collect_posture.sh` | `github-repo-audit`, `github-repo-hardening` | GitHub through `gh`. `collect_posture.sh` also reads the public OpenSSF Scorecard result from `https://api.scorecard.dev`, sending only the repository's name. |
-| Package registry lookups (`npm view`, `pip index versions`, `cargo search`, `gem search`, `go list -m`) | `github-readme-writer`, to confirm a package is published before writing its install command | The public registry for that ecosystem |
+| Package registry lookups (`npm view`, `pip index versions`, `cargo search`, `gem search`, `go list -m`, `composer show --available`, `dotnet package search`, `brew info`) | `github-readme-writer`, to confirm a package is published before writing its install command | The public registry for that ecosystem |
 | `lint_readme.py` | `github-readme-writer` | Nowhere: it reads local files only |
 
 Nothing else is sent anywhere. The package has no telemetry, hooks, MCP servers, or background processes. `scripts/check_skills.py` and the files in `ci/` are for this repository's own CI and do not run when you use the skills.

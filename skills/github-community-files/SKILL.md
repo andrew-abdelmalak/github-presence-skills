@@ -21,7 +21,7 @@ Write the files that tell people how to use, contribute to, report problems in, 
 
 ## Output
 
-- Each file written to the location in [github-facts.md](references/shared/github-facts.md#community-health-files): `.github/` by default for this skill, except LICENSE and CITATION.cff, which go at the root.
+- Each file written to the location in [github-facts.md](references/shared/github-facts.md#community-health-files): `.github/` by default for this skill, except LICENSE and CITATION.cff, which go at the root. In `--account-defaults` mode, files go in the `OWNER/.github` repository: issue forms and `config.yml` in its `.github/ISSUE_TEMPLATE/`, `FUNDING.yml` in its `.github/`, and the Markdown files at its root.
 - A summary table with file, location, and source of the key facts.
 - Placeholders, and any settings changes (enable private vulnerability reporting, create missing labels) as commands awaiting approval.
 
@@ -38,9 +38,9 @@ Community files progress:
 - [ ] 7. Write files and list settings changes
 ```
 
-**1. Find existing files** in `.github/`, root, and `docs/`. Note which already exist, and do not overwrite them silently. If `gh` works, also check `gh api repos/OWNER/.github/contents --jq '.[].name'`. Files there already act as defaults, and a new per-repository file overrides them. Say which applies.
+**1. Find existing files** in `.github/`, root, and `docs/`. Note which already exist, and do not overwrite them silently. If `gh` works, also check `gh api repos/OWNER/.github/contents --jq '.[].name'` and, for default issue forms and `FUNDING.yml`, `gh api repos/OWNER/.github/contents/.github --jq '.[].name'`, plus `gh api repos/OWNER/.github/contents/docs --jq '.[].name'` (GitHub also reads defaults from `docs/`; a 404 means none). If `gh repo view OWNER/.github --json visibility --jq .visibility` is not `PUBLIC`, its files are not defaults. Files in a public one already act as defaults, and a new per-repository file overrides them. Say which applies.
 
-**2. Choose the file set** from the request, or from the audit's area C fixes. Use [references/file-guide.md](references/file-guide.md#which-files-a-project-needs) to decide on SUPPORT, CODEOWNERS, FUNDING, and CITATION.
+**2. Choose the file set** from the request, or from the audit's area C fixes. If every applicable file already exists, draft nothing new: report the inventory, run the step 6 checks on the existing files to surface drift (stale versions, broken links, missing labels), and propose fixes only for what they find. Use [references/file-guide.md](references/file-guide.md#which-files-a-project-needs) to decide on SUPPORT, CODEOWNERS, FUNDING, and CITATION.
 
 **3. Learn the real workflow.** Detect, never assume:
 - **Setup, test, lint, and build commands.** CI workflow steps are the most reliable source, then the Makefile or justfile, then manifest scripts.
@@ -48,7 +48,7 @@ Community files progress:
 - **Commit convention:** follow [the detection rule in the file guide](references/file-guide.md#commit-convention).
 - **Sign-off requirements:** `Signed-off-by:` trailers mean DCO. A CLA bot in workflows means a CLA.
 - **Maintainers:** `gh api repos/OWNER/REPO/contributors --jq '.[0:5][].login'`, for CODEOWNERS candidates. Confirm them with the user.
-- **Labels:** `gh label list` shows which labels exist for the issue forms.
+- **Labels:** `gh label list -R OWNER/REPO --limit 200` shows which labels exist for the issue forms.
 - **Private vulnerability reporting:** `gh api repos/OWNER/REPO/private-vulnerability-reporting`.
 
 **4. Ask once**, in a single message, for what cannot be detected:
@@ -59,7 +59,7 @@ Community files progress:
 - Citation authors and ORCID iDs.
 - The license choice, if no LICENSE exists.
 
-Offer defaults where sensible. For example, private vulnerability reporting is the default security channel for public repositories. When every open question has a safe default, do not stop: draft the files with the defaults, and list the decisions at the end so the user can change them. Stop and ask first only when a fact has no safe default, such as a private email address, the license choice, or funding handles.
+Offer defaults where sensible. For example, private vulnerability reporting is the default security channel for public repositories. When every open question has a safe default, do not stop: draft the files with the defaults, and list the decisions at the end so the user can change them. Stop and ask first only when a fact has no safe default, such as a private email address, the license choice, or funding handles. Supported versions are a promise to ship fixes, so they have no default: leave a `TODO` unless the user states them.
 
 **5. Draft each file** from `templates/`, following the per-file rules in [references/file-guide.md](references/file-guide.md). Two files are never written from memory:
 - **LICENSE:** `gh api licenses/KEY --jq .body`. Replace `[year]` and `[fullname]`. Read the license guide in the file guide first.
@@ -68,16 +68,16 @@ Offer defaults where sensible. For example, private vulnerability reporting is t
 **6. Validate.**
 - Each issue form parses as YAML and has `name`, `description`, and `body`. If PyYAML exists, check with `python3 -c "import sys, yaml; yaml.safe_load(open(sys.argv[1]))" FILE`.
 - Every label in a form exists, or is listed for creation.
-- Every CODEOWNERS owner exists (`gh api users/NAME` or `gh api orgs/ORG/teams/TEAM`).
+- Every CODEOWNERS owner exists and has write access, or GitHub skips their review requests: `gh api repos/OWNER/REPO/collaborators/NAME/permission --jq .permission` (write, maintain, or admin) for a user, and `gh api -H "Accept: application/vnd.github.v3.repository+json" orgs/ORG/teams/TEAM/repos/OWNER/REPO --jq .role_name` for a team.
 - FUNDING.yml uses only valid keys.
 - Every command in CONTRIBUTING.md appears in CI, a Makefile, or the manifests.
 - No placeholder like `[INSERT` or `[NOTE:` remains unlisted.
 
-**7. Write the files** and print the summary. List remote changes as commands awaiting approval. For example:
+**7. Write the files** and print the summary. If the README links a file you placed in a different folder (for example `CONTRIBUTING.md` now in `.github/`), update that link too. List remote changes as commands awaiting approval. For example:
 
 ```bash
 gh api -X PUT repos/OWNER/REPO/private-vulnerability-reporting
-gh label create "good first issue" --color 7057ff --description "Good for newcomers"
+gh label create "good first issue" -R OWNER/REPO --color 7057ff --description "Good for newcomers"
 ```
 
 ## Hard rules

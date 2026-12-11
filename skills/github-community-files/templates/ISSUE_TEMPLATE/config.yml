@@ -1,7 +1,8 @@
 # Controls the "New issue" template chooser. Takes effect on the default branch.
 # Set blank_issues_enabled to false only when the forms cover every case.
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
+  # Keep this entry only when the repository has Discussions turned on.
   - name: Ask a question
     url: https://github.com/{{OWNER}}/{{REPO}}/discussions
     about: Usage questions and ideas belong in Discussions, not issues.

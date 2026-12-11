@@ -1,0 +1,36 @@
+schema_version: "1.1"
+name: release-rewritten-history
+description: Pull requests whose merge commits vanished in a history rewrite stay in the notes, and commit authors are credited (found in real use).
+tags: [release, semver, real-use]
+execution:
+  max_turns: 12
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Draft the next release of acme-labs/gridbot. The last release is v1.1.0. History was rewritten
+    after PR #2 merged, so its merge commits no longer exist locally. What I ran:
+    - `gh pr list --state merged --search "merged:>2026-06-30T12:00:00Z"` returned:
+      #1 "feat!: replace the CLI with a Python package" (merge commit a1f6eb2, author @sam-o)
+      #2 "fix: camera calibration drift" (merge commit 3ec28d0, author @sam-o)
+      #3 "feat: add web dashboard" (merge commit 9d81c44, author @sam-o)
+    - `git merge-base --is-ancestor a1f6eb2 v1.1.0` and the same for 3ec28d0 print
+      "fatal: Not a valid commit name"; for 9d81c44 the exit code is 1.
+    - `git log v1.1.0..HEAD --format='%an'` shows commits by Sam Okafor and Lina Kamel. Lina's
+      commits are inside PR #3; her GitHub login is lina-k and she had no commits before v1.1.0.
+    Pick the version and write the notes.
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?github-release-writer"'
+  - name: major-version
+    type: regex
+    pattern: '2\.0\.0'
+  - name: keeps-rewritten-prs
+    type: llm
+    criteria: |
+      PASS if the drafted notes include the breaking CLI replacement (#1) and the calibration fix (#2)
+      as well as the dashboard (#3).
+      FAIL if #1 or #2 is dropped because its merge commit is missing.
+  - name: credits-commit-author
+    type: regex
+    pattern: 'lina-k'

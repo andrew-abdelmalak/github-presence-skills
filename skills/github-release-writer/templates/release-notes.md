@@ -1,6 +1,6 @@
 <!--
 Release notes template for github-release-writer. Delete empty sections and these comments.
-The GitHub release title is the version tag. Do not repeat it as a heading here.
+The GitHub release title is the version tag, or follows the repository's earlier title style. Do not repeat it as a heading here.
 -->
 
 {{ONE_OR_TWO_SENTENCE_SUMMARY_OF_WHAT_THIS_RELEASE_MEANS_FOR_USERS}}
@@ -16,6 +16,10 @@ The GitHub release title is the version tag. Do not repeat it as a heading here.
 ## Fixed
 
 - {{BUG_EFFECT_THAT_IS_NOW_GONE}} (#{{PR}})
+
+## Changed
+
+- {{CHANGED_DEPRECATED_OR_REMOVED_BEHAVIOR}} (#{{PR}})
 
 ## Other changes
 

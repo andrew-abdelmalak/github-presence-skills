@@ -16,7 +16,7 @@ Produce a README that tells a first-time visitor what the project is, gets them 
 ## Input
 
 - **Path** (default: the current directory) to a local clone. A remote-only repository can be read through `gh`, but local files give better results.
-- **Mode**: `new` writes from scratch. `improve` keeps accurate content and fixes the rest. Default to `improve` when a README exists, unless the user asks for a rewrite.
+- **Mode**: `new` writes from scratch. `improve` keeps accurate content and fixes the rest. `review` reports findings and writes nothing; use it when the user only asks for feedback. Default to `improve` when a README exists and the user wants changes, unless they ask for a rewrite.
 - **Audience** (optional): end users, developers integrating a library, contributors, researchers, or hiring managers. If it is unclear and changes the outcome, ask once.
 
 ## Output
@@ -24,6 +24,8 @@ Produce a README that tells a first-time visitor what the project is, gets them 
 1. The README content, written to `README.md` at the repository root (or to its existing location).
 2. In `improve` mode, a short change summary before the file: what was kept, changed, added, and removed.
 3. The placeholder list, and a docs-site recommendation if the content outgrows one page.
+
+In `review` mode, the output is the findings only: run steps 1 to 4, lint the existing README in place (step 6, with its real path and `--readme-dir` set to the README's own folder), check it against the outline and the judgment items, and report. Skip drafting (step 5) and writing (step 8); write no file.
 
 ## Workflow
 
@@ -46,7 +48,7 @@ README progress:
 - **Code and tests:** `examples/`, test files
 - **Project files:** `.github/workflows/`, `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`
 
-Run `git remote get-url origin` for the owner and name. Run `gh repo view --json description,homepageUrl,repositoryTopics,latestRelease` if `gh` is available.
+Run `git remote get-url origin` for the owner and name. Run `gh repo view --json description,homepageUrl,repositoryTopics,latestRelease,isTemplate` if `gh` is available.
 
 **2. Classify** the project with [references/project-types.md](references/project-types.md). The type decides which sections appear and in what order.
 
@@ -58,10 +60,10 @@ Run `git remote get-url origin` for the owner and name. Run `gh repo view --json
 
 **5. Draft** from [templates/README.template.md](templates/README.template.md). Follow [writing-style.md](references/shared/writing-style.md) and [badges.md](references/shared/badges.md).
 
-**6. Verify.** First run the bundled linter, which catches mechanical problems (headings, fences, alt text, unfilled tokens, missing files, hype words):
+**6. Verify.** Save the draft to a scratch file outside the repository (the real file is written in step 8), then run the bundled linter on it, which catches mechanical problems (headings, fences, alt text, unfilled tokens, missing files, hype words). `--readme-dir` is the folder the README will live in (`.`, `.github`, or `docs`), so relative links are checked from there:
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/lint_readme.py" README.md --repo-root .
+python3 "${CLAUDE_SKILL_DIR}/scripts/lint_readme.py" /ABSOLUTE/PATH/README.draft.md --repo-root . --readme-dir .
 ```
 
 In agents without `CLAUDE_SKILL_DIR`, replace `${CLAUDE_SKILL_DIR}` with the full path to this skill's folder and keep the user's repository as the working directory.

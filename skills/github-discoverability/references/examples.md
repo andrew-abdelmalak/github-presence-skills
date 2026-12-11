@@ -61,11 +61,11 @@ The description matches the README's first line (written by `github-readme-write
 | Colors | Background #0F172A, accent #38BDF8, text #F8FAFC |
 | URL line | github.com/acme-labs/logslice |
 
-I wrote a filled-in starter to `.github/social-preview.svg`. To export it as a PNG, use the first available tool:
+I wrote a filled-in starter to `/tmp/logslice-preview/social-preview.svg`, outside the repository. To export it as a PNG, use the first available tool:
 ```bash
-rsvg-convert -w 1280 -h 640 .github/social-preview.svg -o preview-1280x640.png
+rsvg-convert -w 1280 -h 640 /tmp/logslice-preview/social-preview.svg -o /tmp/logslice-preview/preview-1280x640.png
 ```
-Upload `preview-1280x640.png` yourself in **Settings → General → Social preview → Edit**. GitHub has no API for this step.
+Upload `/tmp/logslice-preview/preview-1280x640.png` yourself in **Settings → General → Social preview → Edit**. GitHub has no API for this step.
 
 **Command awaiting approval**
 ```bash

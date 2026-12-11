@@ -46,7 +46,8 @@ Profile progress:
 **1. Identify the account and goal.**
 
 ```bash
-gh api users/NAME --jq '{login, id, name, type, bio, company, blog, location, twitter_username, hireable, public_repos, created_at}'
+gh api users/NAME --jq '{login, id, name, type, bio, company, blog, location, email, twitter_username, hireable, public_repos, created_at}'
+gh api users/NAME/social_accounts
 ```
 
 If `type` is `Organization`, follow the organization path in [the checklist](references/profile-checklist.md#organization-profiles).
@@ -54,14 +55,18 @@ If `type` is `Organization`, follow the organization path in [the checklist](ref
 **2. Collect profile data.**
 
 ```bash
-# Profile README (users: repo NAME/NAME; organizations: ORG/.github, file profile/README.md)
-gh api -H "Accept: application/vnd.github.raw+json" repos/NAME/NAME/readme
+# Profile README. Users: repo NAME/NAME. Organizations: profile/README.md in ORG/.github
+# Only a public NAME/NAME with README.md at its root is shown (the /readme endpoint also finds .github/ and docs/)
+gh repo view NAME/NAME --json visibility --jq .visibility
+gh api -H "Accept: application/vnd.github.raw+json" repos/NAME/NAME/contents/README.md
+gh api -H "Accept: application/vnd.github.raw+json" repos/ORG/.github/contents/profile/README.md   # organizations
 # Pinned now, and everything pinnable (including repositories they contributed to)
-gh api graphql -F login=NAME -f query='query($login:String!){user(login:$login){
+gh api graphql -f login=NAME -f query='query($login:String!){user(login:$login){
   pinnedItems(first:6,types:[REPOSITORY,GIST]){nodes{...on Repository{nameWithOwner description stargazerCount pushedAt}...on Gist{name description}}}
   pinnableItems(first:100,types:[REPOSITORY]){nodes{...on Repository{nameWithOwner description stargazerCount pushedAt isFork isArchived primaryLanguage{name} owner{login}}}}}}'
-# External merged contributions
-gh search prs --author NAME --merged --limit 100 --json repository,title,url
+# External merged contributions (excluding the user's own repositories)
+# --visibility public: an authenticated search also returns private repositories, which must never appear on a public profile
+gh search prs --author NAME --merged --visibility public --limit 100 --json repository,title,url -- -user:NAME
 ```
 
 For an organization, replace `user(login:)` with `organization(login:)`. Organizations have `pinnedItems` and `pinnableItems` too. The avatar and the private-contributions setting are not visible through the API, and pinned items are visible only through `gh` GraphQL (not the connector or pasted text). Mark those checks **Check visually** and ask the user to confirm.
@@ -72,13 +77,13 @@ For an organization, replace `user(login:)` with `organization(login:)`. Organiz
 
 **5. Choose the pinned six** with [references/pinned-repos.md](references/pinned-repos.md). Pick from `pinnableItems` only. For each pick that fails basic readiness (no description, no README, no license), list the fix and the sibling skill that makes it.
 
-**6. Draft the profile README.** First pick one style with the user, from [the style guide](references/profile-checklist.md#profile-readme-styles). Mixing styles produces clutter. Then draft from the template. Every project line links to a real repository and states what it does. Numbers (users, stars, downloads) appear only if verified. Keep the README short enough to read in about 30 seconds. If the user has portfolio or blog content worth a site, suggest a personal GitHub Pages site at `NAME.github.io` (one per account; see [github-facts.md](references/shared/github-facts.md#github-pages)).
+**6. Draft the profile README.** Pick one style from [the style guide](references/profile-checklist.md#profile-readme-styles): the user's choice, or else the best fit for their goal, named in the output with an offer to switch. Mixing styles produces clutter. Then draft from the template. Every project line links to a real repository and states what it does. Numbers (users, stars, downloads) appear only if verified. Keep the README short enough to read in about 30 seconds. If the user has portfolio or blog content worth a site, suggest a personal GitHub Pages site at `NAME.github.io` (one per account; see [github-facts.md](references/shared/github-facts.md#github-pages)).
 
 **7. Diagnose the contribution graph** if the user mentions missing contributions, or if their local history clearly outpaces the graph. Follow [references/contributions.md](references/contributions.md). Handle stats-card requests with the policy in the same file.
 
 **8. Present, then apply.** Show the scorecard and the drafts. Then list the changes:
-- **Profile README:** if the `NAME/NAME` repository does not exist, creating it is a remote change: `gh repo create NAME --public --description "Profile README"`. Then clone it, write `README.md`, and commit and push after approval.
-- **Profile fields:** `gh api -X PATCH user -f bio="..." -f blog="..."` needs the `user` token scope. If it fails with 403 or 404, tell the user to edit the fields in **Settings → Public profile**, or to run `gh auth refresh -s user` themselves.
+- **Profile README:** if the `NAME/NAME` repository does not exist, creating it is a remote change: `gh repo create NAME --public --description "Profile README"`. `gh repo create` uses the signed-in account, so propose it only when `NAME` equals `gh api user --jq .login`. Then clone it, write `README.md`, and show the `git add`, `git commit`, and `git push` commands with the rest for approval.
+- **Profile fields:** `gh api -X PATCH user` edits the **signed-in** account, so propose it only when the target login equals `gh api user --jq .login`; otherwise give the user the text to paste. For an organization, use `gh api -X PATCH orgs/ORG -f description="..." -f blog="..."` (needs an owner). `gh api -X PATCH user -f bio="..." -f blog="..."` needs the `user` token scope. If it fails with 403 or 404, tell the user to edit the fields in **Settings → Public profile**, or to run `gh auth refresh -s user` themselves.
 - **Pins:** done in the UI (**Customize your pins** on the profile). List the six in order.
 
 ## Hard rules
@@ -87,6 +92,7 @@ Shared rules: [operating-rules.md](references/shared/operating-rules.md). Additi
 
 - **Refuse fake activity:** backdated commits, commit or streak bots, star or follow exchanges. Explain the policy in one or two sentences ([github-facts.md](references/shared/github-facts.md#platform-policy)), then offer the honest fixes in [contributions.md](references/contributions.md).
 - **No invented claims:** employers, titles, years of experience, user counts, and "expert in" lists come only from the user or verifiable sources.
+- **Nothing private on a public profile:** never name a private repository, or cite its pull requests or issues, in a profile README or pin list.
 - **Personal data is the user's choice.** Location, email, pronouns, and hireable status are suggested, never set by default. Never guess pronouns.
 - **No third-party widgets by default.** Stats cards, visitor counters, and trophies are optional, and only the honest variants in [contributions.md](references/contributions.md#stats-cards) are offered.
 
@@ -99,7 +105,7 @@ Input:
 Output (abridged):
 
 ```markdown
-**Scorecard:** 5 of 11 pass. Biggest gaps: no profile README, pins show 2 forks and a course exercise, and your commits since March are not on the graph.
+**Scorecard:** 3 of 9 applicable checks pass. Biggest gaps: no profile README, pins show 2 forks and a course exercise, and your commits since March are not on the graph.
 
 **Bio**
 Current: "Developer"

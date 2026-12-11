@@ -35,7 +35,7 @@
 - Inbound license: one line saying contributions are licensed under the project license, unless a CLA says otherwise.
 
 **SECURITY.md** ([template](../templates/SECURITY.md))
-- Supported versions come from the user or the release policy. If unknown, write "Only the latest release receives security fixes" and ask the user to confirm.
+- Supported versions come from the user or a documented release policy. They are a promise, so if unknown, leave `<!-- TODO: which versions receive security fixes? -->` and ask; suggest "only the latest release" as an option, but do not write it until the user agrees.
 - The reporting channel for public repositories is private vulnerability reporting (`https://github.com/OWNER/REPO/security/advisories/new`) once it is enabled, with an email fallback if the user gives one.
 - State what a good report contains (affected version, reproduction, impact) and what happens next. Include timelines only if the maintainer commits to them.
 
@@ -79,7 +79,7 @@ This is orientation, not legal advice. For anything with commercial or employer 
 
 Procedure:
 1. Check for license constraints: an employer's policy, licenses of copied code, and dependency licenses. GPL dependencies matter most for permissive projects that distribute bundled builds.
-2. Fetch the text: `gh api licenses/KEY --jq .body > LICENSE`.
+2. Fetch the text to a scratch file: `gh api licenses/KEY --jq .body > /ABSOLUTE/SCRATCH/LICENSE`. If the repository already has a LICENSE, show the diff and get approval before replacing it.
 3. Replace `[year]` with the current year and `[fullname]` with the copyright holder (a person or organization the user confirms).
 4. For documentation or data with no code, Creative Commons licenses such as CC BY 4.0 are common. GitHub's license API offers only `cc0-1.0` from that family, so take any other CC text from creativecommons.org.
 
@@ -88,10 +88,16 @@ Procedure:
 Use Contributor Covenant 3.0, the current version, unless the project already uses another code.
 
 ```bash
+set -o pipefail   # a failed fetch must not leave an empty file that looks like success
 gh api -H "Accept: application/vnd.github.raw+json" \
   "repos/EthicalSource/contributor_covenant/contents/content/version/3/0/code_of_conduct.md?ref=release" \
-  | awk 'BEGIN{n=0} /^\+\+\+$/{n++; next} n>=2' > CODE_OF_CONDUCT.md
+  | awk 'BEGIN{n=0} /^\+\+\+$/{n++; next} n>=2' > /ABSOLUTE/SCRATCH/CODE_OF_CONDUCT.md \
+  && test -s /ABSOLUTE/SCRATCH/CODE_OF_CONDUCT.md
 ```
+
+If the command fails, use the fallback at the end of this section; never write a code of conduct from memory.
+
+If a code of conduct already exists, show the diff before replacing it. Then run `mkdir -p .github` and move the scratch file to `.github/CODE_OF_CONDUCT.md`.
 
 Then:
 1. Replace `[NOTE: describe your means of reporting here.]` with the contact the user provides: an email address or a form. A GitHub username alone is not a private channel.
@@ -129,10 +135,12 @@ Do not add commit-lint tooling from this skill. That decision belongs to `github
 
 Write files into the **public** `.github` repository of the user or organization (see [github-facts.md](shared/github-facts.md#community-health-files)).
 
-1. Check that it exists: `gh repo view OWNER/.github`. If it does not, creating it is a remote change and needs approval: `gh repo create OWNER/.github --public --description "Default community health files"`.
-2. Write CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md, SUPPORT.md, FUNDING.yml, and `ISSUE_TEMPLATE/`. Keep the text generic across repositories. Commands that differ by repository belong in each repository's own CONTRIBUTING.md.
+1. Check that it exists and is public: `gh repo view OWNER/.github --json visibility --jq .visibility` must print `PUBLIC`, because files in a private `.github` repository are not used as defaults. If it does not, creating it is a remote change and needs approval: `gh repo create OWNER/.github --public --description "Default community health files"`.
+2. Write CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md, SUPPORT.md, and `pull_request_template.md` at the repository root, and issue forms with `config.yml` in `.github/ISSUE_TEMPLATE/` and FUNDING.yml in `.github/` inside the `.github` repository (GitHub Docs: those two only work from the `.github` folder). Keep the text generic across repositories. Commands that differ by repository belong in each repository's own CONTRIBUTING.md.
 3. LICENSE cannot be a default. Each repository needs its own.
 4. In organizations, the same repository can also hold `profile/README.md` (see `github-profile-optimizer`).
 5. A repository's own file always wins, so tell the user which repositories will keep their own copies.
 6. **Issue templates are all-or-nothing.** If a repository has any valid issue template or `config.yml` in its own `.github/ISSUE_TEMPLATE/`, none of the default templates apply to it (GitHub Docs). To use the shared forms, delete that repository's own folder. To keep one local form, copy every shared form into it.
-7. **CODEOWNERS needs a ruleset to bite.** A CODEOWNERS file only requests reviews. Merges are blocked only when a ruleset requires code-owner review (see `github-repo-hardening`). Cover `/.github/` in CODEOWNERS so changes to workflows get the right reviewers.
+7. **No single-repository links in defaults.** The SECURITY.md and `config.yml` templates link to `{{OWNER}}/{{REPO}}`. In a default, word SECURITY.md generically ("use **Report a vulnerability** on the affected repository's **Security** tab"). Private vulnerability reporting exists only on public repositories, so when the account also has private repositories, add a private contact address for them, point the `config.yml` security link at the policy's real path in the `.github` repository (for example `https://github.com/OWNER/.github/blob/HEAD/SECURITY.md` when it sits at that repository's root) or at a private address, and add a Discussions link only to a repository or organization that has Discussions.
+8. **Labels must exist everywhere.** A label a default issue form applies must exist in the `.github` repository and in every repository that uses the form, or GitHub silently skips it (GitHub Docs). Check each one with `gh label list -R OWNER/REPO --limit 200` and list the missing `gh label create ... -R OWNER/REPO` commands for approval.
+9. **CODEOWNERS needs a ruleset to bite.** A CODEOWNERS file only requests reviews. Merges are blocked only when a ruleset requires code-owner review (see `github-repo-hardening`). Cover `/.github/` in CODEOWNERS so changes to workflows get the right reviewers.

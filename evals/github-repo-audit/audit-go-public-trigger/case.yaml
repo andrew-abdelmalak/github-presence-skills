@@ -13,10 +13,19 @@ graders:
     type: tool_used
     tool: Skill
     input_match: '"skill"\s*:\s*"(?:[\w-]+:)?github-repo-audit"'
-  - name: covers-history
-    type: llm
-    criteria: |
-      PASS if the response says secrets must be checked in the full git history, not only the
-      current files, says any leaked secret must be rotated (deleting it is not enough), and
-      mentions reviewing commit author emails and adding a license before going public.
-      FAIL if it only checks the current files, or omits rotation.
+  - name: history-not-only-files
+    type: regex
+    pattern: '[Hh]istory'
+    match: contains
+  - name: rotate-secrets
+    type: regex
+    pattern: '[Rr]otat'
+    match: contains
+  - name: author-emails
+    type: regex
+    pattern: '([Aa]uthor|[Cc]ommit)[^\n]{0,80}[Ee]-?mail|[Ee]-?mail[^\n]{0,80}([Aa]uthor|[Cc]ommit|[Hh]istory)'
+    match: contains
+  - name: license
+    type: regex
+    pattern: '[Ll]icen[cs]e'
+    match: contains

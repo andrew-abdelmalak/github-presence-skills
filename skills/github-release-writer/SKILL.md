@@ -47,17 +47,23 @@ Release progress:
 ```bash
 git fetch --tags --quiet
 git tag --sort=-v:refname | head -10
-gh release list --limit 10
+gh release list --limit 10 --exclude-drafts
 ```
 
-The previous release is the newest tag that has a published release. If tags exist without releases, say so: the audit calls this D1. Offer to backfill notes for the newest tag.
+The previous release is the newest tag that has a published release (drafts are excluded above, so an unpublished draft never sets the range). For a stable release, use the newest published stable release instead (`gh release list --limit 10 --exclude-drafts --exclude-pre-releases`), so the notes include changes first shipped in release candidates. If tags exist without releases, say so: the audit calls this D1. Offer to backfill notes for the newest tag.
 
 **2. Collect changes.**
 
 ```bash
-git log PREV_TAG..HEAD --no-merges --format='%h%x09%s%x09%an'
-gh pr list --state merged --base DEFAULT_BRANCH --search "merged:>=PREV_TAG_DATE" \
-  --json number,title,labels,author,body --limit 200
+# END is HEAD, or the tag itself when backfilling notes for an existing tag.
+# For a first release (no PREV_TAG), run git log END instead of PREV_TAG..END.
+git log PREV_TAG..END --no-merges --format='%h%x09%s%x09%an'
+# PREV_TAG_TIME and END_TIME are full timestamps (git log -1 --format=%cI PREV_TAG), not dates.
+# The range can still include the pull request that produced PREV_TAG: drop a pull request only when
+# git merge-base --is-ancestor MERGE_COMMIT_OID PREV_TAG succeeds. Keep one whose merge commit is
+# missing locally (history was rewritten after it merged); generate-notes misses those too.
+gh pr list --state merged --base DEFAULT_BRANCH --search "merged:PREV_TAG_TIME..END_TIME" \
+  --json number,title,labels,author,body,mergeCommit --limit 1000
 ```
 
 Optionally, ask GitHub for its generated draft as a cross-check. It needs write access and saves nothing:
@@ -66,21 +72,21 @@ Optionally, ask GitHub for its generated draft as a cross-check. It needs write 
 gh api -X POST repos/OWNER/REPO/releases/generate-notes -f tag_name=NEW_TAG -f previous_tag_name=PREV_TAG --jq .body
 ```
 
-**3. Classify each change** into Added, Changed, Deprecated, Removed, Fixed, or Security, using the mapping in [references/changelog-format.md](references/changelog-format.md#mapping-changes-to-categories). Sources in order: Conventional Commit type, then PR labels, then reading the PR body or diff. Mark low-confidence items for the user to check. Leave internal-only changes (CI, refactors, test-only) out of the user-facing notes, but count them.
+**3. Classify each change** into Added, Changed, Deprecated, Removed, Fixed, or Security (in the release notes template, breaking items go under Breaking changes, Added under New, Fixed and Security under Fixed with Security items marked, Changed, Deprecated, and Removed under Changed, and only CI, refactors, and dependency bumps under the collapsed Other changes), using the mapping in [references/changelog-format.md](references/changelog-format.md#mapping-changes-to-categories). Sources in order: Conventional Commit type, then PR labels, then reading the PR body or diff. Mark low-confidence items for the user to check. Leave internal-only changes (CI, refactors, test-only) out of the user-facing notes, but count them.
 
 **4. Detect breaking changes** with the signals in [references/semver.md](references/semver.md#breaking-change-signals). Every breaking change gets a migration note: what to change, before and after. If you cannot tell whether something breaks users, ask. Do not guess.
 
-**5. Recommend the version** with the decision table in [references/semver.md](references/semver.md#choosing-the-next-version). Show the rule and the evidence: "MINOR: 2 features (#41, #44), no breaking changes".
+**5. Recommend the version** with the decision table in [references/semver.md](references/semver.md#choosing-the-next-version). Show the rule and the evidence: "MINOR: 2 features (#41, #44), no breaking changes". Check that version-bearing files (`pyproject.toml`, `package.json`, `Cargo.toml`, `CITATION.cff`) and `CHANGELOG.md` agree with the previous release, list any drift, and remind the user to bump them to the new version before tagging. If those files or `CHANGELOG.md` change first, take `--target` from `git rev-parse origin/DEFAULT_BRANCH` after that change has merged. Once the version is chosen, run `gh release view vX.Y.Z` for that tag: drafts are hidden above, and if a draft for that tag exists, check its target (`gh release view vX.Y.Z --json targetCommitish`; a branch name means that branch's tip) resolves to the reviewed commit, then propose `gh release edit vX.Y.Z --target FULL_SHA --notes-file /ABSOLUTE/PATH/RELEASE_NOTES.md` (plus `--latest=false` when backfilling) instead of `gh release create`, so publishing the draft tags the reviewed commit.
 
-**6. Draft** the notes from [templates/release-notes.md](templates/release-notes.md), and the changelog entry. Credit contributors by `@handle` from PR authors, and name first-time contributors. In `changelog` mode, insert the entry under `## [Unreleased]` or as a new version section. Update the compare links at the bottom. If no CHANGELOG.md exists, start one from [templates/CHANGELOG.md](templates/CHANGELOG.md).
+**6. Draft** the notes from [templates/release-notes.md](templates/release-notes.md), and the changelog entry. Credit contributors by `@handle` from both PR authors and commit authors in the range: list `git log PREV_TAG..END --format='%H%x09%an%x09%ae'`, keep one SHA per author, and map it with `gh api repos/OWNER/REPO/commits/SHA --jq .author.login`. Name first-time contributors: logins with no commits before `PREV_TAG` (compare logins, not emails, since one person may use several emails). In `changelog` mode, insert the entry under `## [Unreleased]` or as a new version section. Update the compare links at the bottom. If no CHANGELOG.md exists, start one from [templates/CHANGELOG.md](templates/CHANGELOG.md).
 
 **7. Publish or hand off.** In `publish` mode, show the commands and wait for an explicit yes:
 
 ```bash
-gh release create vX.Y.Z --target DEFAULT_BRANCH --title "vX.Y.Z" --notes-file RELEASE_NOTES.md --draft
+gh release create vX.Y.Z --target FULL_SHA --title "TITLE" --notes-file /ABSOLUTE/PATH/RELEASE_NOTES.md --draft
 ```
 
-Recommend `--draft` first, so the user can review the release on GitHub and publish it there. Use `--verify-tag` instead of `--target` when the tag already exists. Use `--prerelease` for versions with a pre-release suffix.
+Before showing the command, write the drafted notes to a `RELEASE_NOTES.md` outside the repository (update it if the user edits them before approving) (for example in a temporary folder) and pass its absolute path, and use the full SHA of the reviewed commit (`git rev-parse HEAD`, after `git fetch` and confirming it equals `git rev-parse origin/DEFAULT_BRANCH`, so neither unmerged feature-branch work nor a stale local checkout is released; target an older commit only when the user asks for it, after checking it with `git merge-base --is-ancestor SHA origin/DEFAULT_BRANCH`) so a branch that moved since the review is not released. `TITLE` is `vX.Y.Z` by default, or follows the style of the repository's earlier release titles (for example `v1.1.0 — Full Quality Rewrite`). Recommend `--draft` first, so the user can review the release on GitHub and publish it there. Use `--verify-tag` instead of `--target` when the tag already exists, and first confirm the tag's commit is on the release branch: `git merge-base --is-ancestor vX.Y.Z origin/DEFAULT_BRANCH`. Use `--prerelease` for versions with a pre-release suffix. When backfilling a release older than the current latest, add `--latest=false`, so the older version does not become **Latest** (GitHub marks a new release latest by default); tell the user to leave **Set as the latest release** unticked when publishing the draft.
 
 **Setup mode.** Write `.github/release.yml` from [templates/release.yml](templates/release.yml), mapping its categories to labels that exist (`gh label list`). Decide the commit convention with the user using [references/changelog-format.md](references/changelog-format.md#automation-options). Name the tools, but do not install them.
 
@@ -109,7 +115,7 @@ Facts: last release `v0.4.0`. Since then:
 Output (abridged):
 
 ````markdown
-**Recommended version: v0.5.0.** One breaking change (#45). The project is below 1.0, so by the 0.x convention a breaking change bumps MINOR. At 1.0 or later, it would be v1.0.0.
+**Recommended version: v0.5.0.** One breaking change (#45). The project is below 1.0, so by the 0.x convention a breaking change bumps MINOR. If you consider the API stable, release v1.0.0 instead.
 
 ## Breaking changes
 - `Queue.put()` is renamed to `Queue.enqueue()` (#45). Update calls:

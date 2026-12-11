@@ -30,20 +30,20 @@ Layout rules:
 
 ## SVG starter
 
-[../templates/social-preview.svg](../templates/social-preview.svg) is a 1280×640 layout with a name, a tagline, a URL line, and a simple mark. Fill its `{{PLACEHOLDERS}}` and colors, then write the result to `.github/social-preview.svg` in the user's repository. The image does not need to be committed; keeping it in `.github/` just makes later edits easy.
+[../templates/social-preview.svg](../templates/social-preview.svg) is a 1280×640 layout with a name, a tagline, a URL line, and a simple mark. Fill its `{{PLACEHOLDERS}}` and colors, then write the result to `/ABSOLUTE/SCRATCH/social-preview.svg`, outside the repository. The image is uploaded in Settings, never committed, so it does not add an unrelated file to the repository.
 
 Export to PNG with whichever tool is installed. Check with `command -v` first; do not install anything without approval.
 
 ```bash
 # Inkscape
-inkscape .github/social-preview.svg --export-type=png --export-filename=preview-1280x640.png -w 1280 -h 640
+inkscape /ABSOLUTE/SCRATCH/social-preview.svg --export-type=png --export-filename=/ABSOLUTE/SCRATCH/preview-1280x640.png -w 1280 -h 640
 
 # librsvg
-rsvg-convert -w 1280 -h 640 .github/social-preview.svg -o preview-1280x640.png
+rsvg-convert -w 1280 -h 640 /ABSOLUTE/SCRATCH/social-preview.svg -o /ABSOLUTE/SCRATCH/preview-1280x640.png
 
 # Chrome or Chromium (headless)
 google-chrome --headless --disable-gpu --hide-scrollbars --window-size=1280,640 \
-  --screenshot=preview-1280x640.png "file://$(realpath .github/social-preview.svg)"
+  --screenshot=/ABSOLUTE/SCRATCH/preview-1280x640.png "file://$(realpath /ABSOLUTE/SCRATCH/social-preview.svg)"
 ```
 
 **Alternative without design tools:** [Socialify](https://github.com/wei/socialify) is an open-source service that generates a preview image from the repository's name, description, language, and stats. The user picks a theme on its site and downloads the PNG. It suits users who want a consistent card and no custom artwork.

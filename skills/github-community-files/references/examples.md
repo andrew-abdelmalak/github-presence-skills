@@ -29,7 +29,7 @@ Fictional repository: `acme-labs/tinyqueue`, a Python library.
 
 **The one question asked**
 
-> Two things I can't detect. (1) Which versions get security fixes? Default: "only the latest release". (2) Should reports go only through GitHub's private reporting, or also to an email address? I'd enable private reporting either way.
+> Two things I can't detect. (1) Which versions get security fixes? Common option: "only the latest release". (2) Should reports go only through GitHub's private reporting, or also to an email address? I'd enable private reporting either way.
 
 User answer: "Latest only. Also security@acme-labs.example. We reply within a week."
 
@@ -51,8 +51,10 @@ Bug reports, fixes, and documentation improvements are welcome. For new features
 Requirements: Python 3.10 or later, and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/acme-labs/tinyqueue.git
+# Fork the repository on GitHub first (or run: gh repo fork acme-labs/tinyqueue), then:
+git clone https://github.com/YOUR-USERNAME/tinyqueue.git
 cd tinyqueue
+git remote add upstream https://github.com/acme-labs/tinyqueue.git
 uv sync
 ```
 
@@ -63,7 +65,7 @@ uv run pytest -q
 uv run ruff check .
 ```
 
-CI runs the same checks on every pull request. A pull request with failing checks will not be merged.
+CI runs the same checks on every pull request. Make sure they pass before you ask for a review.
 
 ## Make your change
 
@@ -74,17 +76,17 @@ CI runs the same checks on every pull request. A pull request with failing check
 
 ## Commit messages
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary`, for example `fix(worker): stop retrying after max_attempts`. Use `feat` for new features and `fix` for bug fixes, and add `!` after the type for breaking changes. Release notes are generated from these messages.
+This project uses [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary`, for example `fix(worker): stop retrying after max_attempts`. Use `feat` for new features and `fix` for bug fixes, and add `!` after the type for breaking changes.
 
 ## Open a pull request
 
-1. Push your branch and open a pull request against `main`.
-2. Fill in the pull request template, and link the issue it resolves (`Fixes #123`).
+1. Push your branch to your fork and open a pull request against `main`.
+2. Link the issue it resolves (`Fixes #123`) in the description.
 3. A maintainer will review it. Expect questions; they are part of the process.
 
 ## Report a bug or request a feature
 
-Use the [issue forms](https://github.com/acme-labs/tinyqueue/issues/new/choose). For security problems, follow [SECURITY.md](SECURITY.md) instead. Never report vulnerabilities in a public issue.
+Open an [issue](https://github.com/acme-labs/tinyqueue/issues/new). For security problems, follow [SECURITY.md](SECURITY.md) instead. Never report vulnerabilities in a public issue.
 
 ## License
 
@@ -140,7 +142,7 @@ SECURITY.md links to private reporting, so enable it before you merge.
 
 **Input**
 
-> I have 14 repos and none of them have a code of conduct or security policy. Fix all of them at once.
+> I have 14 repos and none of them have a code of conduct or security policy. Fix all of them at once. Only the latest release of each gets security fixes.
 
 **Output**
 
@@ -153,15 +155,17 @@ Your account has no `.github` repository yet. Files placed there apply to every 
 | CODE_OF_CONDUCT.md (Contributor Covenant 3.0) | `acme-labs/.github` | All 14 repositories |
 | SECURITY.md (generic: latest release only, private reporting) | `acme-labs/.github` | 13 repositories. `tinyqueue` keeps its own. |
 | SUPPORT.md | `acme-labs/.github` | All 14 |
-| ISSUE_TEMPLATE/ (bug, feature, config) | `acme-labs/.github` | All 14 |
+| ISSUE_TEMPLATE/ (bug, feature, config) | `acme-labs/.github`, in `.github/ISSUE_TEMPLATE/` | All 14 |
 | LICENSE | Not possible | GitHub does not support a default LICENSE. Three repositories have none: `scratch`, `talk-demos`, `dotfiles`. |
 
 The generic SECURITY.md cannot list per-repository versions, so it says "only the latest release of each project receives security fixes".
+
+Checked first: none of the 14 repositories has its own `.github/ISSUE_TEMPLATE/` folder, and the `bug` and `enhancement` labels the forms apply exist in all 14. `dotfiles` is private, and private vulnerability reporting exists only on public repositories, so the SECURITY.md also needs a private address for it. Which address should reports go to?
 
 **Commands awaiting approval**
 ```bash
 gh repo create acme-labs/.github --public --description "Default community health files for acme-labs"
 git clone https://github.com/acme-labs/.github.git /tmp/acme-labs-dotgithub
 ```
-After you approve, I will write the files into the clone and show you the commit before pushing. Private vulnerability reporting is a per-repository setting, so enabling it on all 14 repositories is a separate list of 14 commands, which I'll show next.
+After you approve, I will write the files into the clone and show you the commit before pushing. Private vulnerability reporting is a per-repository setting, so enabling it on the 13 public repositories is a separate list of 13 commands, which I'll show next.
 ````

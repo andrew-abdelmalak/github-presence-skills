@@ -1,0 +1,31 @@
+schema_version: "1.1"
+name: family-peer-portfolio
+description: A portfolio of peer projects with no main repository keeps standalone descriptions (found in real use).
+tags: [family, real-use]
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Make my robotics repositories read as one family on GitHub. Owner: omar-h. They are separate
+    projects, none depends on another:
+    - line-follower-pid: "PID line-following robot on Arduino with a tuning notebook"
+    - arm-ik-solver: "Inverse kinematics for a 4-DOF arm in Python with a ROS 2 demo"
+    - drone-attitude-lqr: "LQR attitude control for a quadrotor, simulated in MATLAB"
+    All three are public, MIT, and have READMEs with a License section. gh isn't available here;
+    give me the changes and commands to approve.
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?github-repo-family"'
+  - name: related-block
+    type: regex
+    pattern: 'related-projects:start'
+  - name: peers-not-core
+    type: llm
+    criteria: |
+      PASS if the response treats the three repositories as peers: it names no main or core
+      repository, and any proposed descriptions still stand alone without the
+      "[what it is] for/in [family name]" pattern.
+      FAIL if it picks one repository as the core or rewrites every description to end with
+      "for <family>" or "in <family>".

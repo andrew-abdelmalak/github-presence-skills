@@ -9,7 +9,7 @@ Fictional organization `acme-labs`.
 ## Step 1: select and confirm
 
 ```bash
-gh repo list acme-labs --source --no-archived --limit 200 \
+gh repo list acme-labs --source --no-archived --limit 1000 \
   --json name,description,repositoryTopics,licenseInfo,isPrivate --jq '.[] | select(.name | startswith("tinyqueue"))'
 ```
 
@@ -78,12 +78,13 @@ gh repo edit acme-labs/tinyqueue-examples --description "Runnable examples for t
 
 **README pull requests (one per repository, same steps; shown for tinyqueue-redis)**
 ```bash
-gh repo clone acme-labs/tinyqueue-redis /tmp/family/tinyqueue-redis -- --depth 1
-git -C /tmp/family/tinyqueue-redis switch -c docs/related-projects
-# insert the block into README.md
-git -C /tmp/family/tinyqueue-redis commit -am "docs: add related projects section"
-git -C /tmp/family/tinyqueue-redis push -u origin docs/related-projects
-gh pr create --repo acme-labs/tinyqueue-redis --head docs/related-projects \
+gh repo clone acme-labs/tinyqueue-redis /tmp/family-20261204/tinyqueue-redis -- --depth 1
+git -C /tmp/family-20261204/tinyqueue-redis switch -c docs/related-projects-20261204
+# insert the block into README.md (for tinyqueue-dashboard, also replace the badge row with the agreed 3 badges)
+git -C /tmp/family-20261204/tinyqueue-redis add README.md
+git -C /tmp/family-20261204/tinyqueue-redis commit -m "docs: add related projects section"
+git -C /tmp/family-20261204/tinyqueue-redis push -u origin docs/related-projects-20261204
+gh pr create --repo acme-labs/tinyqueue-redis --head docs/related-projects-20261204 \
   --title "docs: add related projects section" \
   --body "Adds the shared related-projects block for the tinyqueue family."
 ```

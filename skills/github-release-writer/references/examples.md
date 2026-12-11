@@ -115,14 +115,20 @@ Thanks to @mtorres and @dana-k. Welcome to our first-time contributor @dana-k.
 
 ---
 
-**Commands awaiting approval**
+**Commands awaiting approval, step 1: land the changelog** (by pull request, because `main` requires one)
 ```bash
+git switch -c docs/changelog-v0.5.0
 git add CHANGELOG.md
 git commit -m "docs: changelog for v0.5.0"
-git push origin main
-gh release create v0.5.0 --target main --title "v0.5.0" --notes-file RELEASE_NOTES.md --draft
+git push -u origin docs/changelog-v0.5.0
+gh pr create --repo acme-labs/tinyqueue --head docs/changelog-v0.5.0 --title "docs: changelog for v0.5.0" --body "Changelog entry for v0.5.0."
 ```
-The release is created as a draft. Review it on GitHub, then click **Publish release**. Publishing creates the `v0.5.0` tag at the tip of `main`.
+
+**Step 2, after the pull request merges:** `git switch main && git pull`, then `git rev-parse HEAD` gives the merge commit (here `9f3c2a1e8b7d6c5f4a3b2c1d0e9f8a7b6c5d4e3f`). Shown for a second approval:
+```bash
+gh release create v0.5.0 --target 9f3c2a1e8b7d6c5f4a3b2c1d0e9f8a7b6c5d4e3f --title "v0.5.0" --notes-file /tmp/tinyqueue-v0.5.0/RELEASE_NOTES.md --draft
+```
+The release is created as a draft. Review it on GitHub, then click **Publish release**. Publishing creates the `v0.5.0` tag at that commit.
 ````
 
 ## Example 2: setup mode

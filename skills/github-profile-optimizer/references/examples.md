@@ -28,7 +28,7 @@ Both accounts are fictional: the user `dmitri-v` and the organization `acme-labs
 **Output**
 
 ````markdown
-**Scorecard (goal: job-search):** 5 of 11 pass.
+**Scorecard (goal: job-search):** 3 of 9 applicable checks pass.
 | ID | Check | Verdict |
 |---|---|---|
 | P1 | Profile README | Fix: repository `dmitri-v/dmitri-v` does not exist |
@@ -38,7 +38,8 @@ Both accounts are fictional: the user `dmitri-v` and the organization `acme-labs
 | P9 | Pins chosen | Fix: automatic "Popular repositories" show a fork and a course exercise |
 | P10 | Pins ready | Fix: `qrate` has no README and no license |
 | P11 | Graph reflects work | Fix: 212 commits since March use an email that is not on your account |
-| P2, P3, P4, P6, P12, P13 | | Pass or user's choice |
+| P2, P3, P4 | Profile README content | N/A until the profile README exists |
+| P6, P12, P13 | | Pass or user's choice |
 
 **Bio** (113 characters)
 Current: "Developer"
@@ -95,8 +96,12 @@ Looking for backend roles, remote, in EU time zones.
 
 **Commands awaiting approval**
 ```bash
-gh repo create dmitri-v --public --description "Profile README"
+gh repo create dmitri-v --public --description "Profile README" --clone
 git config --global user.email "48151623+dmitri-v@users.noreply.github.com"
+# write README.md into ./dmitri-v from the draft above
+git -C dmitri-v add README.md
+git -C dmitri-v commit -m "Add profile README"
+git -C dmitri-v push -u origin HEAD
 gh api -X PATCH user -f bio="Backend engineer: Go and PostgreSQL. I build reliable job queues and monitoring tools. Remote, EU time zones."
 ```
 If the last command fails with 403, your token lacks the `user` scope. Paste the bio in **Settings → Public profile** instead.

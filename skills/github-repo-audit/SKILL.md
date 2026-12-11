@@ -1,6 +1,6 @@
 ---
 name: github-repo-audit
-description: "Checks a repository before it is shared or made public, then audits how it presents itself and returns a scored checklist with ranked fixes: README, license, community health files, description, topics, social preview, releases, CI and security signals, and root layout, plus a pre-public secrets and history check. Read-only. Make sure to use this skill whenever the user asks what is missing from a repository, wants a repo reviewed or audited, asks whether a project is ready to share, launch, open source, or make public (including a private repository about to go public, where it checks for leaked secrets first), or asks how to improve a repository without naming one specific file. Not for writing the fixes: each fix names the skill that writes it."
+description: "Checks a repository before it is shared or made public, then audits how it presents itself and returns a scored checklist with ranked fixes: README, license, community health files, description, topics, social preview, releases, CI and security signals, and root layout, plus a pre-public secrets and history check. Read-only. Make sure to use this skill whenever the user asks what is missing from a repository, wants a repository's presentation reviewed or audited (not a code review), asks whether a project is ready to share, launch, open source, or make public (including a private repository about to go public, where it checks for leaked secrets first), or asks how to improve a repository without naming one specific file. Not for writing the fixes: each fix names the skill that writes it."
 ---
 
 # GitHub repository audit
@@ -23,7 +23,7 @@ Score a repository against what visitors, contributors, and GitHub itself look f
 ## Output
 
 1. A summary line: `N of M applicable checks pass. Critical: X open.` If GitHub reports a community health percentage, show it too, labeled as GitHub's number.
-2. A results table grouped by area, with **Pass**, **Fix**, or **N/A**, and the evidence for each verdict.
+2. A results table grouped by area, with **Pass**, **Fix**, **Unknown**, or **N/A**, and the evidence for each verdict.
 3. **Top fixes**, ranked: at most seven, critical first. Each names its sibling skill and the exact first action.
 4. In `pre-public` mode: a separate **Before going public** block with blocking findings.
 
@@ -31,7 +31,7 @@ Use the format in [references/examples.md](references/examples.md).
 
 ## Workflow
 
-Copy this checklist into your response and tick items off as you go:
+Track progress with this checklist while you work (it is not part of the final report):
 
 ```
 Audit progress:
@@ -54,9 +54,9 @@ bash "${CLAUDE_SKILL_DIR}/scripts/collect_repo_facts.sh" OWNER/REPO
 
 In agents without `CLAUDE_SKILL_DIR`, replace `${CLAUDE_SKILL_DIR}` with the full path to this skill's folder and keep the user's repository as the working directory.
 
-A `null` field means the call failed or needs more permission (branch rules, for example). Report it as **Unknown**, never as **Fix**. If the script exits with code 3, `gh` is unavailable. Continue with local files and, if they are available, the GitHub connector tools ([data sources](references/shared/operating-rules.md#data-sources)), and say which checks you could not run. If it exits with code 4, the repository was not found or is not visible to the signed-in account. Confirm the name with the user instead of reporting every check as Unknown.
+A `null` field means the call failed: not found, no permission, a network error, or a rate limit. Report it as **Unknown**, never as **Fix**. If the script exits with code 3, `gh` is unavailable. Continue with local files and, if they are available, the GitHub connector tools ([data sources](references/shared/operating-rules.md#data-sources)), and say which checks you could not run. If it exits with code 4, the repository was not found or is not visible to the signed-in account. Confirm the name with the user instead of reporting every check as Unknown.
 
-**3. Scan local files.** Search and read files in the working tree. Look for the README in `.github/`, root, and `docs/`, community files in their supported locations, `.github/workflows/`, manifests, `.gitignore`, and large or generated files. Run `git ls-files | head -200` to see what is tracked. Read only the parts of large files you need.
+**3. Scan local files.** If the target was named as `OWNER/REPO`, first confirm the working tree is that repository (`git remote get-url origin`). If it is not, clone it to a scratch folder (`gh repo clone OWNER/REPO /ABSOLUTE/SCRATCH/REPO`, adding `-- --depth 1` unless the mode is `pre-public`, which needs full history) and scan there; never clear a pre-public check from a different tree. Search and read files in the working tree. Look for the README in `.github/`, root, and `docs/`, community files in their supported locations, `.github/workflows/`, manifests, `.gitignore`, and large or generated files. Run `git ls-files | head -200` to see what is tracked. Read only the parts of large files you need.
 
 **4. Score every check** in [references/checklist.md](references/checklist.md). For each check, record the verdict and one line of evidence: a path, a field value, or a command result. Mark a check **N/A** when it does not fit the project type. For example, `CITATION.cff` applies only to research software and datasets. Adjust severity to the stated goal as the checklist describes.
 
@@ -64,7 +64,7 @@ A `null` field means the call failed or needs more permission (branch rules, for
 
 **6. Pre-public checks.** In `pre-public` mode, run the "Before going public" checks in the checklist. Anything that could leak a secret or personal data blocks publishing until it is resolved. When `gitleaks` or `trufflehog` is installed, suggest running it and show the command. Do not install either tool.
 
-**7. Report** in the output shape from [operating-rules.md](references/shared/operating-rules.md#output-shape). This skill has no commands awaiting approval. When checks are Unknown because the data tier cannot see them, close the **Result** part (before **Next step**) with a **How to check the Unknowns** list that gives the user one exact read-only command or settings path for each. For example: rulesets with `gh api repos/OWNER/REPO/rules/branches/BRANCH`, security features with `gh api repos/OWNER/REPO --jq .security_and_analysis` (or **Settings → Advanced Security**), and the social preview in **Settings → General → Social preview**.
+**7. Report** in the output shape from [operating-rules.md](references/shared/operating-rules.md#output-shape). This skill has no commands awaiting approval. When checks are Unknown because the data tier cannot see them, close the **Result** part (before **Next step**) with a **How to check the Unknowns** list that gives the user one exact read-only command or settings path for each. For example: rulesets with `gh api repos/OWNER/REPO/rules/branches/BRANCH` and classic branch protection with `gh api repos/OWNER/REPO/branches/BRANCH --jq .protected`, security features with `gh api repos/OWNER/REPO --jq .security_and_analysis` (or **Settings → Security and quality → Advanced Security**), and the social preview in **Settings → Social preview → Edit**.
 
 ## Hard rules
 
@@ -77,12 +77,12 @@ Shared rules: [operating-rules.md](references/shared/operating-rules.md). Additi
 
 ## Example
 
-Input: `/github-repo-audit acme-labs/tinyqueue`
+Input: `/github-repo-audit acme-labs/tinyqueue`, goal: a library for other developers (so B3, B4, and D1 are raised to Critical)
 
 Output (abridged):
 
 ```markdown
-**tinyqueue audit:** 16 of 30 applicable checks pass. Critical: 4 open (A1, B3, B4, D1). (GitHub community health: 57%.)
+**tinyqueue audit:** 16 of 32 applicable checks pass. Critical: 4 open (A1, B3, B4, D1). (GitHub community health: 57%.)
 
 | Area | Check | Verdict | Evidence |
 |---|---|---|---|

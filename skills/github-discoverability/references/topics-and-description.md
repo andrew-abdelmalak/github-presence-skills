@@ -83,5 +83,5 @@ A good repository name is lowercase, hyphen-separated, pronounceable, and matche
 Renaming has costs (see [github-facts.md](shared/github-facts.md#repository-metadata)): GitHub Pages project URLs change, and other repositories' `uses:` references to actions in this repository break. Recommend a rename only for young or misleadingly named projects, and list these costs with the recommendation. Renaming is a remote change that needs approval:
 
 ```bash
-gh repo rename NEW-NAME --repo OWNER/OLD-NAME
+gh repo rename NEW-NAME --repo OWNER/OLD-NAME --yes   # --yes skips gh's own prompt; the user's approval comes first
 ```

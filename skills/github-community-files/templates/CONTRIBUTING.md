@@ -13,15 +13,17 @@ Delete sections that do not apply and all instruction comments before writing.
 - Search [existing issues](https://github.com/{{OWNER}}/{{REPO}}/issues) to avoid duplicates.
 - For anything larger than a small fix, open an issue first and describe the change you plan.
 - Issues labeled [`good first issue`](https://github.com/{{OWNER}}/{{REPO}}/labels/good%20first%20issue) are scoped for newcomers.
-- By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+- By participating, you agree to follow the [Code of Conduct]({{CODE_OF_CONDUCT_PATH}}).<!-- Path relative to this file: CODE_OF_CONDUCT.md when both sit in .github/, ../CODE_OF_CONDUCT.md when it is at the root. -->
 
 ## Set up your environment
 
 Requirements: {{RUNTIME_AND_TOOLS_WITH_VERSIONS}}
 
 ```bash
-git clone https://github.com/{{OWNER}}/{{REPO}}.git
+# Fork the repository on GitHub first (or run: gh repo fork {{OWNER}}/{{REPO}}), then:
+git clone https://github.com/YOUR-USERNAME/{{REPO}}.git
 cd {{REPO}}
+git remote add upstream https://github.com/{{OWNER}}/{{REPO}}.git
 {{SETUP_COMMANDS}}
 ```
 
@@ -32,7 +34,7 @@ cd {{REPO}}
 {{LINT_COMMAND}}
 ```
 
-CI runs the same checks on every pull request. A pull request with failing checks will not be merged.
+CI runs the same checks on every pull request. Make sure they pass before you ask for a review.
 
 ## Make your change
 
@@ -65,7 +67,7 @@ Sign off every commit (`git commit -s`) to certify the [Developer Certificate of
 
 ## Report a bug or request a feature
 
-Use the [issue forms](https://github.com/{{OWNER}}/{{REPO}}/issues/new/choose). For security problems, follow [SECURITY.md](SECURITY.md) instead. Never report vulnerabilities in a public issue.
+Use the [issue forms](https://github.com/{{OWNER}}/{{REPO}}/issues/new/choose). For security problems, follow [SECURITY.md]({{SECURITY_PATH}}) instead. Never report vulnerabilities in a public issue.
 
 ## License
 

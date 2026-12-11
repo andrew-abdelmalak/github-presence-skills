@@ -29,11 +29,14 @@ Both examples use a fictional repository, `acme-labs/tinyqueue`: a small Python 
   },
   "community": {"health_percentage": 57, "files": {"readme": true, "license": true, "contributing": true, "code_of_conduct": false, "issue_template": false, "pull_request_template": false}},
   "private_vulnerability_reporting": {"enabled": false},
+  "security_and_analysis": {"secret_scanning": {"status": "enabled"}, "secret_scanning_push_protection": {"status": "disabled"}},
+  "dependabot_alerts": false,
   "releases": [],
   "tags": ["v0.4.0", "v0.3.0", "v0.2.0", "v0.1.0"],
   "workflows": [{"name": "tests", "path": ".github/workflows/tests.yml", "state": "active"}],
   "github_dir": [{"name": "workflows", "type": "dir"}],
-  "branch_rules": null
+  "branch_rules": null,
+  "branch_protected": null
 }
 ```
 
@@ -42,7 +45,7 @@ Local scan: `README.md` (41 lines, no install section). `pyproject.toml` declare
 **Output**
 
 ```markdown
-**tinyqueue audit:** 16 of 30 applicable checks pass. Critical: 4 open (A1, B3, B4, D1). (GitHub community health: 57%.)
+**tinyqueue audit:** 16 of 32 applicable checks pass. Critical: 4 open (A1, B3, B4, D1). (GitHub community health: 57%.)
 Goal: library for other developers, so B3, B4, and D1 are raised to Critical.
 Omitted from this table for brevity: C7 (Fix, Nice: no SUPPORT.md); C8, C10, D4 (N/A); E5, F1, F3, F4, F5 (Pass).
 
@@ -73,8 +76,10 @@ Omitted from this table for brevity: C7 (Fix, Nice: no SUPPORT.md); C8, C10, D4 
 | Releases | D3 Version scheme | Pass | Tags follow SemVer |
 | Trust | E1 CI | Pass | `tests.yml` active |
 | Trust | E2 Dependency updates | Fix | No `dependabot.yml` or Renovate config |
-| Trust | E3 Branch rules | Unknown | Rules endpoint returned no data (needs admin) |
+| Trust | E3 Branch rules | Unknown | `branch_rules` and `branch_protected` are `null`: both calls failed (rate limited) |
 | Trust | E4 No tracked secrets | Pass | No matches in tracked files |
+| Trust | E6 Workflow safety | Fix | `tests.yml` pins `actions/checkout@v4` by tag and sets no `permissions` |
+| Trust | E7 Security features | Fix | Push protection is disabled and `dependabot_alerts` is `false` |
 | Layout | F2 Build output untracked | Fix | `tinyqueue.egg-info/` is tracked |
 
 **Top fixes**
@@ -83,8 +88,11 @@ Omitted from this table for brevity: C7 (Fix, Nice: no SUPPORT.md); C8, C10, D4 
 3. Critical: write a description and 8 to 12 topics. Run `github-discoverability`.
 4. Important: add SECURITY.md, a code of conduct, and issue forms, and enable private vulnerability reporting. Run `github-community-files`.
 5. Important: stop tracking `tinyqueue.egg-info/`: add it to `.gitignore`, then run `git rm -r --cached tinyqueue.egg-info`.
-6. Nice: add `.github/dependabot.yml` for `pip` and `github-actions`.
+6. Important: pin `tests.yml` actions to commit SHAs with top-level `permissions`, and add `.github/dependabot.yml` for `pip` and `github-actions` (E6, E2). Run `github-repo-hardening`.
 7. Nice: design a social preview. `github-discoverability` writes the brief and an SVG you can export.
+
+**How to check the Unknowns**
+- E3 Branch rules: `gh api repos/acme-labs/tinyqueue/rules/branches/main` for rulesets and `gh api repos/acme-labs/tinyqueue/branches/main --jq .protected` for classic protection, or **Settings → Rules → Rulesets**.
 
 **Next step:** start with fix 1 by running `github-readme-writer`.
 ```
@@ -107,11 +115,11 @@ A private repository with no remote yet, about to be published. The local scan f
 **Output**
 
 ```markdown
-**Before going public: 4 blocking findings.** Do not publish until each one is resolved.
+**Before going public: 4 blocking findings** (the G1 and G2 hits were confirmed with you as real credentials). Do not publish until each one is resolved.
 
 | ID | Finding | Location | Action |
 |---|---|---|---|
-| G1 | Tracked file contains a credential assignment (`password=`) | `config/dev.env` line 3 | Rotate the credential. Delete the file, add `*.env` to `.gitignore`, and commit `config/dev.env.example` with placeholder values. |
+| G1 | Tracked file contains a credential assignment (`password=`) | `config/dev.env` | Rotate the credential. Delete the file, add `*.env` to `.gitignore`, and commit `config/dev.env.example` with placeholder values. |
 | G2 | An AWS access key ID pattern exists in history | commit `4f2a9c1`, `deploy/aws.sh` | Deactivate the key in AWS first. Then either rewrite history with `git filter-repo`, or publish a fresh repository without the old history. Deleting the line in a new commit is not enough. |
 | G4 | Internal hostname in documentation | `docs/setup.md` line 12 | Replace it with a placeholder such as `http://localhost:8080` |
 | G5 | No license | repository root | Choose a license. Run `github-community-files` (LICENSE). |

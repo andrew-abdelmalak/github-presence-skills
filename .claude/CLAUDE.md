@@ -27,6 +27,16 @@ This file lives in `.claude/` rather than at the repository root on purpose: the
 - Each case has a `skill-fired` grader (`tool_used` on `Skill`) plus at least one grader on the result.
 - Prompts must contain all facts the skill needs. Eval runs start in an empty workspace with read-only tools, so this also tests the "pasted text" data tier.
 
+## Fixing a skill after real use
+
+Real runs on real repositories find the failures that matter; open-ended reviews mostly find edge cases. When a skill fails in real use:
+
+1. Confirm the failure with evidence: the command output or the real file, not a guess.
+2. Make the smallest change that fixes it, and keep the skill's existing structure. Do not add rules for cases nobody has hit.
+3. If the fix touches a command, run it against a real repository. If it touches a pattern or a script, add a self-test or an eval case that would have caught it.
+4. Run the checks in "Before every push", and the skill's eval cases when its behavior changed.
+5. Add a changelog entry under `## [Unreleased]`.
+
 ## Skill names are public
 
 Renaming a skill breaks users' habits and their eval filters. If you must rename one, update:
@@ -41,7 +51,7 @@ Renaming a skill breaks users' habits and their eval filters. If you must rename
 
 - `version` in `.claude-plugin/plugin.json`, in the `marketplace.json` entry, in `.antigravity-plugin/plugin.json`, and in `.codex-plugin/plugin.json` must match, and the three `plugin.json` files and the Codex marketplace entry in `.agents/plugins/marketplace.json` share one `name`. `check_skills.py` enforces this.
 - Follow SemVer. Removing or renaming a skill, or changing its approval behavior, is a breaking change.
-- Release with the package's own `github-release-writer` skill: update CHANGELOG.md, then `gh release create vX.Y.Z --draft`.
+- Release with the package's own `github-release-writer` skill: update CHANGELOG.md, merge it, then `gh release create vX.Y.Z --target FULL_SHA --notes-file /ABSOLUTE/PATH/notes.md --draft`.
 
 ## Before every push
 

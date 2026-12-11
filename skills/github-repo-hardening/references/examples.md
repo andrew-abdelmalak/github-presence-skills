@@ -14,10 +14,11 @@ Fictional repository `acme-labs/tinyqueue`: public, one maintainer, CI workflow 
            "security_and_analysis": {"secret_scanning": {"status": "enabled"},
                                      "secret_scanning_push_protection": {"status": "disabled"}}},
   "rulesets": [],
+  "branch_protected": false,
   "classic_protection": null,
   "dependabot_alerts": true,
   "dependabot_security_updates": false,
-  "dependabot_config": null,
+  "dependabot_config": false,
   "private_vulnerability_reporting": false,
   "codeql_default_setup": "not-configured",
   "workflows": [{"file": "tests.yml", "unpinned_uses": 2, "top_level_permissions": false, "pull_request_target": false}],
@@ -32,7 +33,7 @@ Fictional repository `acme-labs/tinyqueue`: public, one maintainer, CI workflow 
 
 | # | Control | Status | Evidence |
 |---|---|---|---|
-| 1 | Default-branch ruleset | Missing | no rulesets, no classic protection |
+| 1 | Default-branch ruleset | Missing | `rulesets: []`, `branch_protected: false` |
 | 2 | Secret scanning | Active | `security_and_analysis.secret_scanning` |
 | 2 | Push protection | Missing | `secret_scanning_push_protection: disabled` |
 | 3 | Dependabot alerts | Active | `vulnerability-alerts` 204 |
@@ -49,15 +50,18 @@ Fictional repository `acme-labs/tinyqueue`: public, one maintainer, CI workflow 
 3. **Dependabot security updates** on, plus `.github/dependabot.yml` for `github-actions` and `pip`: weekly, grouped, `cooldown.default-days: 7`.
 4. **Private vulnerability reporting** on. Your SECURITY.md already links to it.
 5. **CodeQL default setup** on.
-6. **`tests.yml`:** pin `actions/checkout` and `actions/setup-python` to commit SHAs with version comments, and add `permissions: contents: read` at the top. I'll show the diff.
+6. **`tests.yml`:** pin `actions/checkout` and `actions/setup-python` to commit SHAs with version comments, and add `permissions: { contents: read }` at the top. I'll show the diff.
 
 **Commands awaiting approval**
 ```bash
-gh api -X POST repos/acme-labs/tinyqueue/rulesets --input ruleset.json
+gh api -X POST repos/acme-labs/tinyqueue/rulesets --input /tmp/tinyqueue-hardening/ruleset.json
 gh api -X PATCH repos/acme-labs/tinyqueue -f "security_and_analysis[secret_scanning_push_protection][status]=enabled"
 gh api -X PUT repos/acme-labs/tinyqueue/automated-security-fixes
 gh api -X PUT repos/acme-labs/tinyqueue/private-vulnerability-reporting
 gh api -X PATCH repos/acme-labs/tinyqueue/code-scanning/default-setup -f state=configured
+git switch -c chore/harden-actions
+git add .github/dependabot.yml .github/workflows/tests.yml
+git commit -m "ci: pin actions and add dependabot.yml"
 git push -u origin chore/harden-actions
 gh pr create --repo acme-labs/tinyqueue --head chore/harden-actions --title "ci: pin actions and add dependabot.yml" --body "Pins actions to commit SHAs, sets read-only workflow permissions, and adds grouped Dependabot updates."
 ```
@@ -68,7 +72,7 @@ The two file changes (`dependabot.yml`, `tests.yml`) go through a pull request, 
 
 ## After approval
 
-The skill runs the commands, opens the pull request for the file changes, and runs `collect_posture.sh` again. The result is 9 of 9 active. The ruleset shows in `gh ruleset list --repo acme-labs/tinyqueue`.
+The skill runs the commands, opens the pull request for the file changes, and runs `collect_posture.sh` again. The settings show 7 of 9 active; `dependabot.yml` and the pinned actions show **Pending merge of the pull request** until it lands on the default branch, then 9 of 9. The ruleset shows in `gh ruleset list --repo acme-labs/tinyqueue`.
 
 ## A private repository on GitHub Free, for contrast
 

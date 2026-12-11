@@ -73,13 +73,7 @@ logslice app.log --from "2026-03-14T09:55:00Z" --to "2026-03-14T10:00:00Z" -o in
 logslice app.log --request-id 7f3c2a91
 ```
 
-### Read from standard input
-
-```bash
-zcat app.log.gz | logslice - --from "2026-03-14T09:55:00Z"
-```
-
-<!-- TODO: confirm that "-" reads standard input; cli.py passes the path to open(), so this example needs checking before release -->
+<!-- TODO: reading from standard input ("-") is not shown: cli.py passes the path to open(), so it does not work yet -->
 
 ### Force the log format
 
@@ -119,7 +113,7 @@ Released under the [Apache License 2.0](LICENSE).
 **Placeholders to fill**
 - A demo GIF of the quick start (optional, but it helps a CLI).
 - The PyPI install line, once the package is published.
-- Confirm that `-` reads standard input. The code passes the path straight to `open()`, so the example may be wrong. Fix the code or drop the example.
+- Standard input (`-`): left out because the code passes the path straight to `open()`. Add the example once the code supports it.
 - A CONTRIBUTING.md to link from the Contributing section.
 
 **Next step:** run `github-discoverability` to set the description to the README's first line and add topics.
@@ -171,4 +165,4 @@ Note how the skill handled facts:
 Write README.md and docs/api.md now?
 ```
 
-The skill then writes the files, after the user agrees, through Claude Code's normal permission prompt.
+The skill then writes the files, after the user agrees, through the agent's normal permission prompt.

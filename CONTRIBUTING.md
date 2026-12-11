@@ -12,7 +12,8 @@ Bug reports, fixes to skill behavior, better examples, and corrections to GitHub
 Requirements: Claude Code, Python 3.10 or later with PyYAML (`pip install pyyaml`), and the GitHub CLI for testing skills that call `gh`.
 
 ```bash
-git clone https://github.com/andrew-abdelmalak/github-presence-skills.git
+# Fork the repository on GitHub first (or run: gh repo fork andrew-abdelmalak/github-presence-skills), then:
+git clone https://github.com/YOUR-USERNAME/github-presence-skills.git
 cd github-presence-skills
 python3 scripts/check_skills.py
 ```
@@ -47,7 +48,7 @@ agy plugin validate .   # if the Antigravity CLI is installed
 d=$(mktemp -d); CODEX_HOME=$d codex plugin marketplace add . && CODEX_HOME=$d codex plugin add github-presence-skills@github-presence-skills   # Codex has no validate command; a throwaway CODEX_HOME tests the install
 ```
 
-CI runs these checks, plus the official `skills-ref` validator and `reuse lint`. Evals call the model, so they are not part of CI. Run the cases for the skill you changed before opening a pull request:
+CI runs the checker, the README linter, and `bash -n`, plus the official `skills-ref` validator and `reuse lint`. It also runs `claude plugin validate`, but not the Antigravity or Codex checks, so run those yourself. Evals call the model, so they are not part of CI. Run the cases for the skill you changed before opening a pull request:
 
 ```bash
 claude plugin eval . --case '<skill-prefix>-*' --runs 1 --ablation none
@@ -59,7 +60,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), for 
 
 ## Open a pull request
 
-1. Branch from `main`.
+1. Branch from `main`, and push the branch to your fork.
 2. Fill in the pull request template, and link the issue (`Fixes #12`).
 3. Add an entry under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 

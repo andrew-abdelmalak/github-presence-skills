@@ -4,6 +4,7 @@ Insert the block below (from the start marker to the end marker) into each famil
 - In each copy, bold the current repository's row name instead of linking it, and add "(this repository)".
 - Keep the same rows, in the same order, in every copy.
 - On later runs, replace only the content between the markers.
+- If the family topic is shared with unrelated repositories, link https://github.com/search?q=user%3A{{OWNER}}+topic%3A{{FAMILY_TOPIC}}&type=repositories instead of the topic page.
 Delete this comment before inserting.
 -->
 <!-- related-projects:start -->
