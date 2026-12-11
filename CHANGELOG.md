@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Eval cases from real-use failures: `profile-no-private-repos`, `release-rewritten-history`, and `family-peer-portfolio`. `audit-go-public-trigger` now uses deterministic graders.
 - `github-readme-writer`: a `review` mode that reports findings and writes nothing. `lint_readme.py` gains `--readme-dir`, so a draft is checked as if it sat in `.github/` or `docs/`.
 - `github-repo-audit` and `github-repo-hardening`: the collectors report `branch_protected`, which covers classic branch protection that the rules endpoint does not show.
 
