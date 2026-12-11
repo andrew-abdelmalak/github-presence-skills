@@ -35,6 +35,8 @@ LINKED_IMG = re.compile(r"\[!\[[^\]]*\]\([^)\s]+\)\]\(([^)\s]+)\)")
 # Reference-style links: [text][label] or [text][], defined by a "[label]: target" line.
 REF_USE = re.compile(r"\[([^\]]*)\]\[([^\]]*)\]")
 REF_DEF = re.compile(r"^\s{0,3}\[([^\]]+)\]:\s*(<[^>]+>|[^\s>]+)")
+# The label alone: a definition may put its destination on the next line.
+REF_LABEL = re.compile(r"^\s{0,3}\[([^\]]+)\]:")
 MD_IMG = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)")
 HTML_IMG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
 TOKEN = re.compile(r"\{\{@?[A-Z][A-Z0-9_|#: .-]*\}\}")  # not Go templates such as {{.ID}}
@@ -125,7 +127,7 @@ def lint(
     ref_defs = {
         " ".join(m.group(1).lower().split())
         for _, line in prose
-        if (m := REF_DEF.match(line))
+        if (m := REF_LABEL.match(line))
     }
     for n, line in prose:
         clean = re.sub(r"`[^`]*`", "", line)
@@ -223,6 +225,8 @@ def self_test() -> None:
         html = '# T\n\nOne line.\n\n<img src="logo.png" alt="Logo"> <img alt="x" src="nope.png">\n'
         errs = lint(html, repo, repo)[0]
         assert len(errs) == 1 and "nope.png" in errs[0], errs
+        nextline = "# T\n\nOne line.\n\n[Link][ref]\n\n[ref]:\n  https://example.com/\n"
+        assert lint(nextline, repo, repo) == ([], []), lint(nextline, repo, repo)
         note = "# T\n\nOne line.[^1]\n\n[^1]: This is the note.\n"
         assert lint(note, repo, repo) == ([], []), lint(note, repo, repo)
         nested = "# T\n\nOne line.\n\n[a](guide.md)\n"

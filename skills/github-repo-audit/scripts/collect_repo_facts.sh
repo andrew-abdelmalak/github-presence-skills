@@ -64,9 +64,11 @@ printf '"community":%s,' "$(fetch gh api "repos/${repo}/community/profile" \
   --jq '{health_percentage, files: (.files | with_entries(.value |= (. != null)))}')"
 printf '"private_vulnerability_reporting":%s,' "$(fetch gh api "repos/${repo}/private-vulnerability-reporting")"
 # Security settings are visible to admins only; for others both fields are null (Unknown).
-repo_api=$(fetch gh api "repos/${repo}" --jq '{s: .security_and_analysis, admin: .permissions.admin}')
-printf '"security_and_analysis":%s,' "$(printf '%s' "$repo_api" | jq -c '.s // null' 2>/dev/null || echo null)"
-if [[ "$(printf '%s' "$repo_api" | jq -r '.admin // false' 2>/dev/null)" == "true" ]]; then
+# gh's built-in --jq only: a standalone jq is not a requirement. Line 1 is the JSON, line 2 the admin flag.
+repo_api=$(gh api "repos/${repo}" --jq '(.security_and_analysis | tojson), (.permissions.admin // false | tostring)' 2>/dev/null)
+sa=$(printf '%s\n' "$repo_api" | sed -n 1p)
+printf '"security_and_analysis":%s,' "${sa:-null}"
+if [[ "$(printf '%s\n' "$repo_api" | sed -n 2p)" == "true" ]]; then
   # 204 means enabled, 404 means disabled (for an admin).
   va_err=$(mktemp)
   if gh api "repos/${repo}/vulnerability-alerts" --silent 2>"$va_err"; then va=true
