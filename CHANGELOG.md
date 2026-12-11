@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `github-repo-hardening`: the Scorecard template pins `ossf/scorecard-action` v2.6.0 and `github/codeql-action/upload-sarif` v4.39.5.
+
 ## [0.6.0] - 2026-12-04
 
 ### Added
