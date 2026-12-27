@@ -2,7 +2,7 @@
 
 Nine skills for OpenCode, Claude Code, Antigravity, and OpenAI Codex to audit and improve your GitHub repositories and profile.
 
-![The bundled README linter checks this README and reports 0 errors and 0 warnings.](assets/readme-check.gif)
+![The github-repo-audit skill checks this repository: 30 checks pass, 2 need a fix, and it lists the top fixes.](assets/audit-demo.gif)
 
 [![validate](https://github.com/andrew-abdelmalak/github-presence-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/andrew-abdelmalak/github-presence-skills/actions/workflows/validate.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/andrew-abdelmalak/github-presence-skills/badge)](https://scorecard.dev/viewer/?uri=github.com/andrew-abdelmalak/github-presence-skills)

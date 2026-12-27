@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Project-local installation and discovery in OpenCode for all nine skills.
-- A README demo showing actual output from the bundled README linter.
+- A README demo showing an excerpt of a real `github-repo-audit` run on this repository.
 - `github-repo-audit`: launch checks for demos, one-command installs, default-branch CI results, secret history, support routes, issue triage, and Show HN readiness.
 - `github-profile-optimizer`: optional GitKoi animation with a reviewed commit pin and read-only generation guidance.
 
