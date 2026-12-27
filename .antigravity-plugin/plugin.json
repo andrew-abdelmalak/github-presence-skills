@@ -1,8 +1,8 @@
 {
   "name": "github-presence-skills",
   "displayName": "GitHub presence skills",
-  "version": "0.6.0",
-  "description": "Agent skills for a stronger GitHub presence: repository audit, README writer, community health files, discoverability, release notes, repository hardening, profile optimizer, repository families, and upstream contributions.",
+  "version": "0.7.0",
+  "description": "Skills for OpenCode, Claude Code, Antigravity, and OpenAI Codex: repository audits, READMEs, community files, discoverability, release notes, hardening, profiles, repository families, and upstream contributions.",
   "logo": "assets/icon.svg",
   "suggestedPrompts": [
     "Audit this repository before I make it public",
@@ -20,6 +20,7 @@
     "release-notes",
     "github-profile",
     "antigravity",
+    "opencode",
     "skills"
   ],
   "author": {

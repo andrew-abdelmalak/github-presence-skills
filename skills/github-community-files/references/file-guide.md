@@ -130,6 +130,7 @@ Do not add commit-lint tooling from this skill. That decision belongs to `github
 - New GitHub repositories include `good first issue` and `help wanted` among their default labels. Older or imported repositories may not, so check with `gh label list`.
 - Issue forms reference `bug` and `enhancement`. Create missing labels only with approval.
 - A `good first issue` label only helps when open issues carry it and each one says where to start.
+- For launch triage, agree who watches the issue queue and whether they can acknowledge new issues within one day. Promise only what maintainers confirm. Send usage questions to a staffed Discussions category or other support channel, and link it from the README or issue forms.
 
 ## Account-wide defaults
 

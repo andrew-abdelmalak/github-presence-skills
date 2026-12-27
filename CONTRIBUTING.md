@@ -9,7 +9,7 @@ Bug reports, fixes to skill behavior, better examples, and corrections to GitHub
 
 ## Set up
 
-Requirements: Claude Code, Python 3.10 or later with PyYAML (`pip install pyyaml`), and the GitHub CLI for testing skills that call `gh`.
+Requirements: Python 3.10 or later with PyYAML (`pip install pyyaml`), and the GitHub CLI for testing skills that call `gh`. Use OpenCode to test project skill discovery or Claude Code to run the plugin checks and evals.
 
 ```bash
 # Fork the repository on GitHub first (or run: gh repo fork andrew-abdelmalak/github-presence-skills), then:
@@ -22,6 +22,12 @@ To try your changes, start Claude Code in a test repository with the plugin load
 
 ```bash
 claude --plugin-dir /path/to/github-presence-skills
+```
+
+To test an OpenCode install from your clone, run this in a separate test project with Node.js and `npx` available, then open that project in OpenCode and try `@github-repo-audit`:
+
+```bash
+npx skills add /path/to/github-presence-skills -a opencode -s '*' -y
 ```
 
 ## Conventions

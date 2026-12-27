@@ -79,7 +79,7 @@ For an organization, replace `user(login:)` with `organization(login:)`. Organiz
 
 **6. Draft the profile README.** Pick one style from [the style guide](references/profile-checklist.md#profile-readme-styles): the user's choice, or else the best fit for their goal, named in the output with an offer to switch. Mixing styles produces clutter. Then draft from the template. Every project line links to a real repository and states what it does. Numbers (users, stars, downloads) appear only if verified. Keep the README short enough to read in about 30 seconds. If the user has portfolio or blog content worth a site, suggest a personal GitHub Pages site at `NAME.github.io` (one per account; see [github-facts.md](references/shared/github-facts.md#github-pages)).
 
-**7. Diagnose the contribution graph** if the user mentions missing contributions, or if their local history clearly outpaces the graph. Follow [references/contributions.md](references/contributions.md). Handle stats-card requests with the policy in the same file.
+**7. Diagnose the contribution graph** if the user mentions missing contributions, or if their local history clearly outpaces the graph. Follow [references/contributions.md](references/contributions.md). Use the same policy for requested stats cards or decorative contribution animations such as GitKoi.
 
 **8. Present, then apply.** Show the scorecard and the drafts. Then list the changes:
 - **Profile README:** if the `NAME/NAME` repository does not exist, creating it is a remote change: `gh repo create NAME --public --description "Profile README"`. `gh repo create` uses the signed-in account, so propose it only when `NAME` equals `gh api user --jq .login`. Then clone it, write `README.md`, and show the `git add`, `git commit`, and `git push` commands with the rest for approval.
@@ -94,7 +94,7 @@ Shared rules: [operating-rules.md](references/shared/operating-rules.md). Additi
 - **No invented claims:** employers, titles, years of experience, user counts, and "expert in" lists come only from the user or verifiable sources.
 - **Nothing private on a public profile:** never name a private repository, or cite its pull requests or issues, in a profile README or pin list.
 - **Personal data is the user's choice.** Location, email, pronouns, and hireable status are suggested, never set by default. Never guess pronouns.
-- **No third-party widgets by default.** Stats cards, visitor counters, and trophies are optional, and only the honest variants in [contributions.md](references/contributions.md#stats-cards) are offered.
+- **No third-party widgets by default.** Stats cards and decorative animations are optional. Offer only the honest variants in [contributions.md](references/contributions.md#stats-cards).
 
 ## Example
 

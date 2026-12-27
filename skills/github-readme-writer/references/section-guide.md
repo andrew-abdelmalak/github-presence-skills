@@ -62,7 +62,7 @@ A two-row table is a sentence. A table with one meaningful column is a list.
 ## Visuals
 
 - **Screenshots:** crop to the relevant part, keep under about 1 MB, and store in `docs/images/` or `.github/assets/`.
-- **Terminal demos:** a GIF or SVG recording works. Describe what it shows in a sentence nearby, for screen readers and for readers who skip images.
+- **Demos:** put one short GIF or screenshot just after the one-line purpose when it helps readers understand the project. Capture real output from the documented example and describe what it shows in alt text or a nearby sentence. If there is a deployed demo, try it before linking it. Skip hosting when the local example is enough.
 - **Light and dark themes:** use a `<picture>` element with `prefers-color-scheme` sources when a diagram is unreadable on one theme.
 - **Diagrams:** GitHub renders Mermaid code blocks, which stay editable and diffable. An architecture diagram should show 3 to 6 real components found in the code, label the direction of data flow, and draw planned parts dashed and labeled "planned". Never add boxes (a cache, a queue, an AI service) the repository does not contain.
 

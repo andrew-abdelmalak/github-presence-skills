@@ -5,14 +5,14 @@
     "url": "https://github.com/andrew-abdelmalak"
   },
   "metadata": {
-    "description": "Claude Code skills that audit and improve how your GitHub repositories and profile present your work."
+    "description": "Skills for OpenCode, Claude Code, Antigravity, and OpenAI Codex to audit and improve GitHub repositories and profiles."
   },
   "plugins": [
     {
       "name": "github-presence-skills",
       "source": "./",
-      "description": "Claude Code skills for a stronger GitHub presence: repository audit, README writer, community health files, discoverability, release notes, repository hardening, profile optimizer, repository families, and upstream contributions.",
-      "version": "0.6.0",
+      "description": "Skills for OpenCode, Claude Code, Antigravity, and OpenAI Codex: repository audits, READMEs, community files, discoverability, release notes, hardening, profiles, repository families, and upstream contributions.",
+      "version": "0.7.0",
       "author": {
         "name": "Andrew Abdelmalak",
         "url": "https://github.com/andrew-abdelmalak"
@@ -25,6 +25,7 @@
         "open-source",
         "developer-experience",
         "claude-code",
+        "opencode",
         "skills"
       ],
       "category": "development"

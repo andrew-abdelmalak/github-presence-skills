@@ -11,6 +11,7 @@ Every check the audit scores. **Severity** is the default; adjust it with the go
 - [E. Trust signals](#e-trust-signals)
 - [F. Layout](#f-layout)
 - [G. Before going public](#g-before-going-public-pre-public-mode)
+- [H. Launch readiness](#h-launch-readiness)
 - [Adjusting severity to the goal](#adjusting-severity-to-the-goal)
 
 Severity levels:
@@ -98,11 +99,27 @@ Any confirmed finding here **blocks** publishing until resolved. Report the file
 | ID | Check | How |
 |---|---|---|
 | G1 | No secrets in tracked files | Search tracked files with `git grep -lIE -e '<pattern>'` (the `-e` keeps a pattern that starts with dashes from being read as an option), which prints file names only, never the match, for high-signal patterns: `-----BEGIN .*PRIVATE KEY-----`, `AKIA[0-9A-Z]{16}`, `ghp_[A-Za-z0-9]{36}`, `github_pat_`, `xox[baprs]-`, `sk-[A-Za-z0-9]{20,}`, `AIza[0-9A-Za-z_-]{35}`, and assignments of literal values to names containing `password`, `secret`, or `token`, as a separate case-insensitive search: `git grep -lIiE "(password\|secret\|token)[a-z0-9_]*(=[^[:space:]'\"\\\$()]{6,}$\|['\"]?[[:space:]]*:[[:space:]]+[^[:space:]'\"\\\$()]{6,}$\|['\"]?[[:space:]]*[:=][[:space:]]*['\"][^'\"]{6,}['\"][[:space:]]*,?$)"` (it matches `DB_PASSWORD=hunter2xyz`, `api_token = 'abc123456'`, and `password: hunter2xyz`, and skips code such as `token = re.compile(...)`, `os.getenv(...)`, and `$VARIABLE` references). If `gitleaks` is installed, offer `gitleaks detect --source . --redact`. |
-| G2 | No secrets in history | Secrets deleted from the current tree remain in history. Offer `gitleaks detect --source . --log-opts="--all" --redact` if installed. Otherwise sample with `git log --all -E -i -G "<pattern>" --format='%h %an %ad' --name-only` for the patterns above. It lists commits and files without printing the matched values; never use `git log -p` here. A confirmed hit means: rotate the secret first, then rewrite history or start a fresh repository. |
+| G2 | No secrets in history | Secrets deleted from the current tree remain in history. Offer `gitleaks detect --source . --log-opts="--all" --redact` if installed. Otherwise check all locally reachable refs with `git log --all --full-history -m -E -i -G "<pattern>" --format='%h' --name-only` for the patterns above. It lists commits and files without printing matched values; never use `git log -p` here. Pattern checks can miss unknown token formats, binary data, and secrets outside fetched refs. A confirmed hit means: rotate the secret first, then rewrite history or start a fresh repository. |
 | G3 | Author emails the owner is comfortable publishing | `git log --all --format='%ae' \| sort -u`. Flag personal or work emails, and suggest the GitHub `noreply` address for future commits. |
 | G4 | No internal references | Search for internal hostnames, `localhost` with ports in docs, absolute home paths (`/home/`, `/Users/`, `C:\Users\`), private IP ranges, and internal ticket IDs |
 | G5 | License chosen and present | C1 must pass before publishing |
 | G6 | Settings decided | Issues on or off, Discussions on or off, and wiki on or off, matching what the README promises |
+
+## H. Launch readiness
+
+Score these for a launch or announcement. Keep the existing description, topics, social preview, license, contribution guide, issue forms, and newcomer issue checks. Recommend a tagged release and changelog for versioned projects (D1 and D2).
+
+| ID | Check | Severity | Verify with | Fix with |
+|---|---|---|---|---|
+| H1 | A short demo near the top of the README shows actual output | Nice | Open the GIF, screencast, or screenshot and compare it with a real run. **N/A** when there is nothing useful to show. | `github-readme-writer` |
+| H2 | The README leads with one verified install command after prerequisites, where supported | Important | Compare B3's evidence with the shortest supported setup path. **N/A** when several steps are necessary. | `github-readme-writer` |
+| H3 | The README links to a working live demo when there is one to share | Nice | Open the deployed URL and try the main path. **N/A** when a hosted demo does not fit; do not prescribe hosting for libraries or local tools. | `github-readme-writer` and `github-discoverability` |
+| H4 | The default-branch tip has passing build and test checks | Important | Compare the tip SHA with the latest results for the build and test workflows (`gh run list -R OWNER/REPO --branch BRANCH --commit FULL_SHA --json workflowName,status,conclusion,url`), or check the equivalent external CI service. An older green run, a badge, or an unrelated successful workflow does not prove it. Report a pending run as pending (**Unknown**). | Out of scope. Point to the failing check or missing run. |
+| H5 | The available history has been checked for secrets | Critical | Follow G2. A shallow clone, unavailable history, or a scan that did not complete is **Unknown**. State refs and scan limits; use one verdict for G2/H5 when both apply. | Out of scope. Rotate confirmed secrets first. |
+| H6 | Questions have a staffed home | Nice | `repo.hasDiscussionsEnabled` plus README or issue-form routing to a working Discussions category or another support channel. **N/A** if the maintainers do not offer public support. | `github-community-files` |
+| H7 | Someone owns issue triage after launch | Important if accepting issues | A maintainer confirms who monitors launch issues and when. Aim for first acknowledgment within one day if they can staff it; this is not a promise to resolve issues in a day. **N/A** when issues are closed by design. | Maintainer scheduling; `github-community-files` for any agreed public support expectations. |
+
+**Announcement (unscored).** Show HN is optional. Check the current [Show HN rules](https://news.ycombinator.com/showhn.html) and [HN guidelines](https://news.ycombinator.com/newsguidelines.html). Recommend it only for a substantial project the submitter worked on personally, that readers can try, and that the submitter can discuss. Share the original project directly, make trying it easy, and start the title with `Show HN`. The submitter writes the post and comments themselves and submits manually. Give facts and questions to prepare, not generated submission copy; never solicit votes or comments. A minor update alone usually does not qualify.
 
 ## Adjusting severity to the goal
 
