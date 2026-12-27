@@ -298,6 +298,7 @@ def main(sync: bool = False) -> int:
     for manifest_rel in (
         ".antigravity-plugin/plugin.json",
         ".codex-plugin/plugin.json",
+        "package.json",
     ):
         manifest_path = ROOT / manifest_rel
         if not manifest_path.is_file():

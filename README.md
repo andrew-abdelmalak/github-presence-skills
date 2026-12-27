@@ -14,7 +14,15 @@ Ask your agent to "audit this repo" or "write a README", and the matching skill 
 
 ### In OpenCode
 
-With [OpenCode](https://opencode.ai/docs/), Git, and Node.js with `npx` installed, run this from the project where you want all nine skills:
+With [OpenCode](https://opencode.ai/docs/) installed, add the [plugin](https://opencode.ai/v2/docs/build/plugins) from GitHub:
+
+```bash
+opencode plugin add github:andrew-abdelmalak/github-presence-skills
+```
+
+The plugin registers all nine skills and stays on the installed version until you update it. Ask for an audit, or load `@github-repo-audit` explicitly.
+
+To copy the skills into one project instead, with Git and Node.js installed, run this there:
 
 ```bash
 npx skills add andrew-abdelmalak/github-presence-skills -a opencode -s '*' -y
@@ -155,7 +163,7 @@ Everything runs on your machine with your own credentials. The skills never ask 
 | Package registry lookups (`npm view`, `pip index versions`, `cargo search`, `gem search`, `go list -m`, `composer show --available`, `dotnet package search`, `brew info`) | `github-readme-writer`, to confirm a package is published before writing its install command | The public registry for that ecosystem |
 | `lint_readme.py` | `github-readme-writer` | Nowhere: it reads local files only |
 
-Nothing else is sent anywhere. The package has no telemetry, hooks, MCP servers, or background processes. `scripts/check_skills.py` and the files in `ci/` are for this repository's own CI and do not run when you use the skills.
+Nothing else is sent anywhere. The package has no telemetry, hooks, MCP servers, or background processes. The OpenCode plugin only reads the skill files in its own folder and registers them. `scripts/check_skills.py` and the files in `ci/` are for this repository's own CI and do not run when you use the skills.
 
 ## Package layout
 
@@ -165,6 +173,8 @@ github-presence-skills/
 ├── .antigravity-plugin/     plugin.json (Antigravity plugin manifest)
 ├── .codex-plugin/           plugin.json (OpenAI Codex plugin manifest)
 ├── .agents/plugins/         marketplace.json (OpenAI Codex marketplace)
+├── opencode/                OpenCode plugin (registers the skills)
+├── package.json             OpenCode plugin manifest
 ├── .claude/
 │   ├── CLAUDE.md            conventions for agents working on this repository
 │   └── skills/              symlinks to skills/ (so a clone works without the plugin)
@@ -187,6 +197,7 @@ github-presence-skills/
 ```bash
 python3 scripts/check_skills.py --self-test
 python3 scripts/check_skills.py
+node scripts/check_opencode_plugin.mjs
 claude plugin validate .claude-plugin/plugin.json --strict
 agy plugin validate .
 ```
