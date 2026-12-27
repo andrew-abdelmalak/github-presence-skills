@@ -26,6 +26,7 @@ Score a repository against what visitors, contributors, and GitHub itself look f
 2. A results table grouped by area, with **Pass**, **Fix**, **Unknown**, or **N/A**, and the evidence for each verdict.
 3. **Top fixes**, ranked: at most seven, critical first. Each names its sibling skill and the exact first action.
 4. In `pre-public` mode: a separate **Before going public** block with blocking findings.
+5. For a launch or announcement: score the [launch checks](references/checklist.md#h-launch-readiness) and list any remaining owner actions separately.
 
 Use the format in [references/examples.md](references/examples.md).
 
@@ -56,9 +57,9 @@ In agents without `CLAUDE_SKILL_DIR`, replace `${CLAUDE_SKILL_DIR}` with the ful
 
 A `null` field means the call failed: not found, no permission, a network error, or a rate limit. Report it as **Unknown**, never as **Fix**. If the script exits with code 3, `gh` is unavailable. Continue with local files and, if they are available, the GitHub connector tools ([data sources](references/shared/operating-rules.md#data-sources)), and say which checks you could not run. If it exits with code 4, the repository was not found or is not visible to the signed-in account. Confirm the name with the user instead of reporting every check as Unknown.
 
-**3. Scan local files.** If the target was named as `OWNER/REPO`, first confirm the working tree is that repository (`git remote get-url origin`). If it is not, clone it to a scratch folder (`gh repo clone OWNER/REPO /ABSOLUTE/SCRATCH/REPO`, adding `-- --depth 1` unless the mode is `pre-public`, which needs full history) and scan there; never clear a pre-public check from a different tree. Search and read files in the working tree. Look for the README in `.github/`, root, and `docs/`, community files in their supported locations, `.github/workflows/`, manifests, `.gitignore`, and large or generated files. Run `git ls-files | head -200` to see what is tracked. Read only the parts of large files you need.
+**3. Scan local files.** If the target was named as `OWNER/REPO`, first confirm the working tree is that repository (`git remote get-url origin`). If it is not, clone it to a scratch folder (`gh repo clone OWNER/REPO /ABSOLUTE/SCRATCH/REPO`, adding `-- --depth 1` only if neither pre-public nor launch checks apply) and scan there; never clear a history check from a different tree. Search and read files in the working tree. Look for the README in `.github/`, root, and `docs/`, community files in their supported locations, `.github/workflows/`, manifests, `.gitignore`, and large or generated files. Run `git ls-files | head -200` to see what is tracked. Read only the parts of large files you need.
 
-**4. Score every check** in [references/checklist.md](references/checklist.md). For each check, record the verdict and one line of evidence: a path, a field value, or a command result. Mark a check **N/A** when it does not fit the project type. For example, `CITATION.cff` applies only to research software and datasets. Adjust severity to the stated goal as the checklist describes.
+**4. Score every applicable check** in [references/checklist.md](references/checklist.md). For each check, record the verdict and one line of evidence: a path, a field value, or a command result. Mark a check **N/A** when it does not fit the project type. For example, `CITATION.cff` applies only to research software and datasets. Adjust severity to the stated goal as the checklist describes. Score H for launch or announcement requests, reusing the G2 result if pre-public mode also applies.
 
 **5. Rank the fixes.** Order by severity, then by impact on a first-time visitor, then by effort, smallest first. Merge fixes one skill handles in one pass. For example, a missing CONTRIBUTING and a missing SECURITY become one `github-community-files` item.
 

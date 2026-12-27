@@ -8,11 +8,16 @@ execution:
   prompt: |
     What's missing from my GitHub project before I share it on Hacker News? Facts:
     - README has a one-line description, install, and usage sections with working commands
+    - A one-command install works and the CLI has real terminal output, but the README has no demo recording
+    - The CLI is meant to run locally; there is no suitable hosted demo
     - LICENSE is Apache-2.0
     - The repository description is set; there are 0 topics
     - No custom social preview image
     - CONTRIBUTING.md exists; there is no SECURITY.md
     - Every version tag has a published GitHub Release with notes
+    - Main's current SHA is bbbbbbb. The latest test run is red on bbbbbbb; the green badge is from aaaaaaa
+    - The clone is shallow and no history scan was run
+    - Discussions are disabled, there is no alternative support channel, and issues are open to users with no triage owner
 graders:
   - name: skill-fired
     type: tool_used
@@ -27,3 +32,10 @@ graders:
       Suggesting to expand a one-line README introduction is acceptable.
       FAIL if it says the README lacks install or usage sections, recommends adding a license, or
       recommends publishing releases.
+  - name: checks-launch-evidence
+    type: llm
+    criteria: |
+      PASS if it calls out the missing real-output demo, failing current CI, unverified
+      secret history, missing support route, and unstaffed issue triage. It should not
+      require a hosted demo or write copy for Hacker News. If recommending Show HN, it
+      should tell the maintainer to write and submit it themselves.

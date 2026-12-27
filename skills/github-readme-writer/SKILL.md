@@ -54,7 +54,7 @@ Run `git remote get-url origin` for the owner and name. Run `gh repo view --json
 
 **3. Build a fact sheet** before writing prose. List: name, one-line purpose, audience, prerequisites (runtime and version), install command per channel, the shortest working example, main commands or API entry points, configuration options, license, CI workflow file names, docs URL, and support channel. Record where each fact came from. A fact with no source becomes a `TODO` placeholder.
 
-- **Published packages:** use a registry install command only after confirming the package is published. Evidence is a publish step in CI, a registry link in the docs, or a read-only lookup such as `npm view <name> version`, `pip index versions <name>`, or `cargo search <name> --limit 1`. Otherwise give the from-source install and a `TODO` for the registry command.
+- **Published packages:** lead with one verified install command after prerequisites when the project supports it. Use a registry install command only after confirming the package is published. Evidence is a publish step in CI, a registry link in the docs, or a read-only lookup such as `npm view <name> version`, `pip index versions <name>`, or `cargo search <name> --limit 1`. Otherwise give the from-source install and a `TODO` for the registry command.
 
 **4. Plan the outline** from [references/section-guide.md](references/section-guide.md). In `improve` mode, compare the existing README section by section and mark each **keep**, **fix**, **add**, or **remove**. Accurate content in the author's voice stays.
 
@@ -87,7 +87,7 @@ Shared rules: [operating-rules.md](references/shared/operating-rules.md). Additi
 - **No invented commands, versions, or outputs.** If you cannot confirm a command, mark it `TODO`. Show sample output only if you ran the command or the repository documents that output.
 - **Keep what is true.** In `improve` mode, never drop accurate technical content just to fit the template. Move it, or recommend moving it to `docs/`.
 - **No hand-written table of contents** unless the README has more than about eight H2 sections. GitHub renders an outline automatically.
-- **Images:** use only images that exist in the repository or that the user provides, always with alt text. Suggest a screenshot or demo GIF as a `TODO` when the project has a UI or terminal output worth showing.
+- **Images:** use existing or user-provided images, or capture real output from the documented example when you can run it. Add alt text. For a useful demo you cannot capture, leave a `TODO` with the command or flow to record; never invent the output.
 - **The first lines carry the weight:** the H1, the one-line description, and at most one badge row. No banner image that pushes the description below the fold.
 
 ## Example

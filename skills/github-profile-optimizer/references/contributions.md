@@ -5,6 +5,7 @@
 - [Diagnose missing contributions](#diagnose-missing-contributions)
 - [Fixes](#fixes)
 - [Stats cards](#stats-cards)
+- [Optional GitKoi animation](#optional-gitkoi-animation)
 - [What to refuse](#what-to-refuse)
 
 The counting rules are in [github-facts.md](shared/github-facts.md#contribution-graph). In short, a commit counts only when its author email is linked to the account and it lands on the default or `gh-pages` branch of a repository that is not a fork.
@@ -73,6 +74,14 @@ Rules when adding one:
 - **Tokens go in Actions secrets.** A personal access token used for private stats belongs in a repository secret, never in the README or a workflow file. Use the smallest scope the tool documents.
 - **At most one card,** placed after the projects section, never above it.
 - **Freshness:** a scheduled workflow that regenerates the card stops after 60 days with no activity in the repository (see [github-facts.md](shared/github-facts.md#github-actions)). The card then silently shows old numbers. Tell the user, and suggest re-enabling the workflow from the Actions tab when that happens.
+
+## Optional GitKoi animation
+
+If the user asks for a decorative contribution animation, [GitKoi](https://github.com/yalongwastaken/git-koi) renders a GIF from existing GitHub activity. It does not create contributions or repair missing ones. Put it after the projects and count it toward the one-widget limit.
+
+- Reviewed [v1.1.1 at `82da0b7a5264df01db40e462073ab09d1b254575`](https://github.com/yalongwastaken/git-koi/tree/82da0b7a5264df01db40e462073ab09d1b254575) on 2026-12-28: MIT license. The composite Action downloads and verifies the versioned, immutable GitHub release archive against the upstream release workflow's build attestation before running it. Its collector reads GitHub's GraphQL API for the public repositories and contribution calendar seen by the workflow token. Review new pins before updating.
+- Use `yalongwastaken/git-koi@82da0b7a5264df01db40e462073ab09d1b254575` with the built-in `GITHUB_TOKEN`, `permissions: {contents: read}`, and credential persistence disabled on checkout. Leave `readme-path` unset and publish only the GIF, not the underlying data. Pin checkout and any artifact action to reviewed full SHAs too.
+- Start with a manually triggered read-only job and commit the reviewed GIF yourself. If the user wants automation, keep repository write permissions in a separate publishing job that does not run GitKoi, and use bot authorship for image-only updates. Do not use image updates to maintain a contribution streak. Show the workflow and seek approval before any remote change.
 
 ## What to refuse
 

@@ -20,7 +20,7 @@ With [OpenCode](https://opencode.ai/docs/), Git, and Node.js with `npx` installe
 npx skills add andrew-abdelmalak/github-presence-skills -a opencode -s '*' -y
 ```
 
-OpenCode discovers the installed folders and their bundled references through the [project skill paths](https://opencode.ai/docs/skills/#discovery). Open that project in OpenCode and ask for an audit, or load `@github-repo-audit` explicitly.
+The installer puts the skills and their references in `.agents/skills/`, which OpenCode [discovers automatically](https://opencode.ai/docs/skills/#discovery). Open that project in OpenCode and ask for an audit, or load `@github-repo-audit` explicitly.
 
 For any agent below, the [GitHub CLI](https://cli.github.com/) (`gh`), signed in with `gh auth login`, gives the skills access to GitHub data. Without it, the skills use local files, text you paste, and a GitHub connector if one is available. The connector can read files, issues, and releases, but not repository settings.
 
