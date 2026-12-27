@@ -1,10 +1,8 @@
-<p align="center">
-  <img src="assets/social-preview.png" alt="github-presence-skills" width="720">
-</p>
-
 # github-presence-skills
 
 Nine skills for OpenCode, Claude Code, Antigravity, and OpenAI Codex to audit and improve your GitHub repositories and profile.
+
+![The bundled README linter checks this README and reports 0 errors and 0 warnings.](assets/readme-check.gif)
 
 [![validate](https://github.com/andrew-abdelmalak/github-presence-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/andrew-abdelmalak/github-presence-skills/actions/workflows/validate.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/andrew-abdelmalak/github-presence-skills/badge)](https://scorecard.dev/viewer/?uri=github.com/andrew-abdelmalak/github-presence-skills)
@@ -180,7 +178,7 @@ github-presence-skills/
 ├── evals/<name>/<case>/     claude plugin eval cases, three or more per skill
 ├── scripts/check_skills.py  structural checks run in CI
 ├── ci/                     CI-only tool versions, locked by hash
-├── assets/                  icon and social preview
+├── assets/                  README demo, icon, and social preview
 └── .github/                 CI, issue forms, PR template, release notes config
 ```
 

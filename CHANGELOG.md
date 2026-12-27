@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Project-local installation and discovery in OpenCode for all nine skills.
+- A README demo showing actual output from the bundled README linter.
 
 ### Changed
 
