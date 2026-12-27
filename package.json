@@ -1,0 +1,19 @@
+{
+  "name": "github-presence-skills",
+  "version": "0.8.0",
+  "description": "Skills for OpenCode, Claude Code, Antigravity, and OpenAI Codex: repository audits, READMEs, community files, discoverability, release notes, hardening, profiles, repository families, and upstream contributions.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrew-abdelmalak/github-presence-skills.git"
+  },
+  "exports": {
+    ".": "./opencode/index.mjs"
+  },
+  "files": [
+    "opencode/",
+    "skills/"
+  ]
+}
