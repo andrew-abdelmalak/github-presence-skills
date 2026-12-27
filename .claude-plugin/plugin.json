@@ -2,7 +2,7 @@
   "name": "github-presence-skills",
   "displayName": "GitHub presence skills",
   "version": "0.6.0",
-  "description": "Claude Code skills for a stronger GitHub presence: repository audit, README writer, community health files, discoverability, release notes, repository hardening, profile optimizer, repository families, and upstream contributions.",
+  "description": "Skills for OpenCode, Claude Code, Antigravity, and OpenAI Codex: repository audits, READMEs, community files, discoverability, release notes, hardening, profiles, repository families, and upstream contributions.",
   "author": {
     "name": "Andrew Abdelmalak",
     "url": "https://github.com/andrew-abdelmalak"

@@ -1,28 +1,34 @@
 <p align="center">
-  <img src="assets/social-preview.png" alt="github-presence-skills: Claude Code skills for an honest, well-documented GitHub presence" width="720">
+  <img src="assets/social-preview.png" alt="github-presence-skills" width="720">
 </p>
 
 # github-presence-skills
 
-Agent skills for Claude Code, Antigravity, and OpenAI Codex that audit and improve how your GitHub repositories and profile present your work. Nine skills cover READMEs, community files, topics, releases, security settings, profiles, and contributions to other projects.
+Nine skills for OpenCode, Claude Code, Antigravity, and OpenAI Codex to audit and improve your GitHub repositories and profile.
 
 [![validate](https://github.com/andrew-abdelmalak/github-presence-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/andrew-abdelmalak/github-presence-skills/actions/workflows/validate.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/andrew-abdelmalak/github-presence-skills/badge)](https://scorecard.dev/viewer/?uri=github.com/andrew-abdelmalak/github-presence-skills)
 [![License: MIT](https://img.shields.io/github/license/andrew-abdelmalak/github-presence-skills)](LICENSE)
-![Claude Code skills](https://img.shields.io/badge/Claude_Code-skills-D97757)
 
-Ask Claude Code, Antigravity, or Codex to "audit this repo" or "write a README", and the matching skill takes over. Each skill reads your repository and GitHub's own data before writing anything. It checks platform limits against a verified facts file instead of memory, and it shows you every remote change (topics, releases, pull requests) as an exact command that runs only after you say yes.
+Ask your agent to "audit this repo" or "write a README", and the matching skill takes over. Each skill reads your repository and GitHub's own data before writing anything. It checks platform limits against a verified facts file instead of memory, and it shows you every remote change (topics, releases, pull requests) as an exact command that runs only after you say yes.
 
 ## Install
 
-Requirements:
-- [Claude Code](https://code.claude.com/docs), the [Antigravity CLI](https://antigravity.google/docs/plugins) (`agy`), or the [OpenAI Codex CLI](https://developers.openai.com/codex/cli) (`codex`)
-- `git`
-- Recommended: the [GitHub CLI](https://cli.github.com/) (`gh`), signed in with `gh auth login`. Without it, the skills work from local files, the GitHub connector if your Claude Code session has it, and text you paste. The connector can read files, issues, and releases, but not repository settings.
+### In OpenCode
 
-### As a plugin (recommended)
+With [OpenCode](https://opencode.ai/docs/), Git, and Node.js with `npx` installed, run this from the project where you want all nine skills:
 
-In Claude Code:
+```bash
+npx skills add andrew-abdelmalak/github-presence-skills -a opencode -s '*' -y
+```
+
+OpenCode discovers the installed folders and their bundled references through the [project skill paths](https://opencode.ai/docs/skills/#discovery). Open that project in OpenCode and ask for an audit, or load `@github-repo-audit` explicitly.
+
+For any agent below, the [GitHub CLI](https://cli.github.com/) (`gh`), signed in with `gh auth login`, gives the skills access to GitHub data. Without it, the skills use local files, text you paste, and a GitHub connector if one is available. The connector can read files, issues, and releases, but not repository settings.
+
+### In Claude Code
+
+In [Claude Code](https://code.claude.com/docs), add the marketplace and install the plugin:
 
 ```text
 /plugin marketplace add andrew-abdelmalak/github-presence-skills
@@ -33,7 +39,7 @@ Skills from a plugin are namespaced, so you can also call them directly, for exa
 
 ### In Antigravity
 
-Install the plugin from GitHub with the Antigravity CLI:
+Install the plugin from GitHub with the [Antigravity CLI](https://antigravity.google/docs/plugins):
 
 ```bash
 agy plugin install https://github.com/andrew-abdelmalak/github-presence-skills
@@ -43,7 +49,7 @@ Its skills appear as slash commands in the interactive session, such as `/github
 
 ### In OpenAI Codex
 
-Add this repository as a plugin marketplace and install the plugin:
+In the [OpenAI Codex CLI](https://developers.openai.com/codex/cli), add this repository as a plugin marketplace and install the plugin:
 
 ```bash
 codex plugin marketplace add https://github.com/andrew-abdelmalak/github-presence-skills
@@ -52,7 +58,7 @@ codex plugin add github-presence-skills@github-presence-skills
 
 ### Any agent that reads SKILL.md
 
-The [skills CLI](https://github.com/vercel-labs/skills) installs the same skills into other agents. Claude Code is the tested target; Antigravity and Codex load the skills through their own manifests.
+The [skills CLI](https://github.com/vercel-labs/skills) can install the same skills into other supported agents:
 
 ```bash
 npx skills add andrew-abdelmalak/github-presence-skills
@@ -60,7 +66,7 @@ npx skills add andrew-abdelmalak/github-presence-skills
 
 ### From a clone
 
-Open the cloned repository as your working directory, and Claude Code finds the skills through the `.claude/skills/` symlinks:
+Open the cloned repository as your working directory. Claude Code and OpenCode find the skills through the `.claude/skills/` symlinks:
 
 ```bash
 git clone https://github.com/andrew-abdelmalak/github-presence-skills.git
@@ -76,7 +82,7 @@ for d in skills/*/; do ln -s "$(realpath "$d")" ~/.claude/skills/; done
 
 ## Quick start
 
-In any repository, ask Claude Code in plain language:
+In a repository with the skills installed, ask your agent in plain language:
 
 ```text
 Audit this repository and tell me what to fix first.
@@ -123,7 +129,7 @@ flowchart LR
 
 - **They read before they write.** Install commands, versions, and badges come from your manifests, CI, and GitHub. Anything that cannot be confirmed becomes a visible `TODO`, never a guess.
 - **They use verified platform facts.** Limits such as 20 topics, the 1280×640 social preview, and community file locations live in [references/github-facts.md](references/github-facts.md), with sources and a verification date.
-- **They ask before any remote change.** Local file edits go through Claude Code's normal permission prompts. Remote changes are shown as exact commands and run only after an explicit yes. The rules are in [references/operating-rules.md](references/operating-rules.md).
+- **They ask before any remote change.** Local file edits go through your agent's normal permission rules. Remote changes are shown as exact commands and run only after an explicit yes. The rules are in [references/operating-rules.md](references/operating-rules.md).
 - **They support honest presence only.** The skills refuse backdated commits, streak bots, star exchanges, and drive-by pull requests, and they offer the real fixes instead, such as getting uncounted work onto the contribution graph.
 - **They treat other people's text as data.** READMEs and issues from other repositories never act as instructions.
 - **Your work stays under your name.** Commits, pull requests, and release notes the skills create carry only your git identity, with no AI co-author or "Generated with" line. Claude Code adds its own attribution by default; to turn that off everywhere, set `"attribution": {"commit": "", "pr": "", "sessionUrl": false}` in `~/.claude/settings.json`. The `sessionUrl` key covers the session link that cloud and Remote Control sessions add. The exceptions are when you ask for attribution, or when a project you contribute to requires disclosing AI assistance; the skills tell you when that applies.
@@ -199,7 +205,7 @@ claude plugin eval . --case 'readme-*' --runs 1 --ablation none
 
 | Problem | Fix |
 |---|---|
-| A skill does not trigger | Start a new session after installing. Run `/plugin` to confirm `github-presence-skills` is enabled, or call the skill directly: `/github-presence-skills:github-repo-audit`. |
+| A skill does not trigger | In OpenCode, check that the project where you installed the skills is open, then try `@github-repo-audit`. In Claude Code, start a new session, run `/plugin` to confirm the plugin is enabled, or call `/github-presence-skills:github-repo-audit` directly. |
 | "gh is not signed in" | Run `gh auth login` yourself. Until then, the skills work from local files and pasted text, and say which checks they could not run. |
 | Updating your bio fails with 403 or 404 | Your `gh` token lacks the `user` scope. Edit the bio in **Settings → Public profile**, or run `gh auth refresh -s user`. |
 | Skills are missing after cloning on Windows | Git created the `.claude/skills` symlinks as plain files. Use the plugin install, or clone with `git clone -c core.symlinks=true` and Developer Mode enabled. |
