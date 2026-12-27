@@ -7,14 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-28
+
 ### Added
 
 - Project-local installation and discovery in OpenCode for all nine skills.
 - A README demo showing actual output from the bundled README linter.
+- `github-repo-audit`: launch checks for demos, one-command installs, default-branch CI results, secret history, support routes, issue triage, and Show HN readiness.
+- `github-profile-optimizer`: optional GitKoi animation with a reviewed commit pin and read-only generation guidance.
 
 ### Changed
 
 - `github-repo-hardening`: the Scorecard template pins `ossf/scorecard-action` v2.6.0 and `github/codeql-action/upload-sarif` v4.39.5.
+- `github-readme-writer` and `github-community-files`: guidance for verified demos and install commands, and for setting realistic launch triage expectations.
 
 ## [0.6.0] - 2026-12-04
 
@@ -137,7 +142,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OpenSSF Scorecard workflow for this repository.
 - REUSE licensing: MIT for the package, CC0-1.0 for `skills/*/templates/`, CC-BY-SA-4.0 for `CODE_OF_CONDUCT.md`.
 
-[Unreleased]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/andrew-abdelmalak/github-presence-skills/compare/v0.4.0...v0.5.0

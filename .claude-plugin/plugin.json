@@ -1,7 +1,7 @@
 {
   "name": "github-presence-skills",
   "displayName": "GitHub presence skills",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Skills for OpenCode, Claude Code, Antigravity, and OpenAI Codex: repository audits, READMEs, community files, discoverability, release notes, hardening, profiles, repository families, and upstream contributions.",
   "author": {
     "name": "Andrew Abdelmalak",
@@ -20,6 +20,7 @@
     "release-notes",
     "github-profile",
     "claude-code",
+    "opencode",
     "skills"
   ],
   "supportUrl": "https://github.com/andrew-abdelmalak/github-presence-skills/discussions/categories/q-a",
