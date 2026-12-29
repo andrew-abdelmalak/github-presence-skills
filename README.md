@@ -194,6 +194,8 @@ github-presence-skills/
 
 ## Testing
 
+Follow the [contributor setup](CONTRIBUTING.md#set-up) first. Even the self-test requires Python 3.10 or later with PyYAML. The remaining checks use Node.js, Claude Code and the `agy` CLI.
+
 ```bash
 python3 scripts/check_skills.py --self-test
 python3 scripts/check_skills.py
