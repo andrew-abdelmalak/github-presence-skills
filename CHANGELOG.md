@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The package checker now reports missing local Codex skill, logo and marketplace paths.
+
 ## [0.8.0] - 2026-12-28
 
 ### Added

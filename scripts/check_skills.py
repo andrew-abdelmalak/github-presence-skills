@@ -194,6 +194,19 @@ def check_links(md: Path, problems: list[str]) -> None:
                 )
 
 
+def check_codex_path(
+    value: object, field: str, problems: list[str], *, directory: bool
+) -> None:
+    """Require a package-relative Codex reference to the right kind of file."""
+    if isinstance(value, str) and value.startswith("./"):
+        path = (ROOT / value).resolve()
+        if path.is_relative_to(ROOT) and (
+            path.is_dir() if directory else path.is_file()
+        ):
+            return
+    problems.append(f"{field}: invalid or missing local path {value!r}")
+
+
 def check_shared(skills: list[str], problems: list[str], sync: bool) -> None:
     """Check, or rewrite, each skill's copy of the shared references.
 
@@ -305,6 +318,18 @@ def main(sync: bool = False) -> int:
             problems.append(f"{manifest_rel}: file is missing")
             continue
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest_rel == ".codex-plugin/plugin.json":
+            check_codex_path(
+                manifest.get("skills"),
+                f"{manifest_rel}:skills",
+                problems,
+                directory=True,
+            )
+            interface = manifest.get("interface")
+            logo = interface.get("logo") if isinstance(interface, dict) else None
+            check_codex_path(
+                logo, f"{manifest_rel}:interface.logo", problems, directory=False
+            )
         for field in ("name", "version"):
             if manifest.get(field) != plugin.get(field):
                 problems.append(
@@ -332,6 +357,16 @@ def main(sync: bool = False) -> int:
                 f"version mismatch: plugin.json {plugin.get('version')} vs .agents/plugins/marketplace.json {codex_entry.get('version')}"
             )
 
+        if codex_entry is not None:
+            source = codex_entry.get("source")
+            path = source.get("path") if isinstance(source, dict) else None
+            check_codex_path(
+                path,
+                ".agents/plugins/marketplace.json:source.path",
+                problems,
+                directory=True,
+            )
+
     for p in problems:
         print(p)
     print(f"{len(skills)} skills checked, {len(problems)} problem(s)")
@@ -347,6 +382,12 @@ def self_test() -> None:
     stripped = strip_code(code)
     assert "missing.md" not in stripped and "z.md" in stripped, stripped
     assert strip_code("see `[a](b)` here") == "see  here"
+    problems: list[str] = []
+    check_codex_path("./skills/", "skills", problems, directory=True)
+    assert not problems
+    for bad in ("./missing-logo.svg", "./skills/", "./../", None):
+        check_codex_path(bad, "logo", problems, directory=False)
+    assert len(problems) == 4
     print("self-test passed")
 
 
